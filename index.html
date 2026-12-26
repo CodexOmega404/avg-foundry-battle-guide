@@ -6015,6 +6015,24 @@
       /* ====================================================================
          6. RENDER: TAB 2 (INTERACTIVE 960x920 BATTLE MAP)
          ==================================================================== */
+      /* "WEST · GROUP 1" sign in the empty corner outside the wall. When zoomed in it
+         moves up beside the wall, so that the West and East views still show it. */
+      function buildGroupSign(label, side, color) {
+        var parts = label.split(' · ');
+        var zoomed = state.zoom > 1;
+        var scale = zoomed ? 1 / 1.75 : 1;
+        var w = 152;
+        var x = side === 'left' ? 8 : 952 - w * scale;
+        var y = zoomed ? 664 : 800;
+        return (
+          '<g pointer-events="none" transform="translate(' + x.toFixed(1) + ',' + y + ') scale(' + scale.toFixed(3) + ')">' +
+            '<rect width="' + w + '" height="64" rx="12" fill="' + color + '" stroke="#FFFFFF" stroke-width="2.8"/>' +
+            '<text x="' + w / 2 + '" y="25" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">' + escapeHtml(parts[0]) + '</text>' +
+            '<text x="' + w / 2 + '" y="51" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">' + escapeHtml(parts[1] || '') + '</text>' +
+          '</g>'
+        );
+      }
+
       function buildMapSvgMarkup(isFull) {
         var stage = BATTLE_STAGES[state.stageIndex];
         var mapLoc = getMapLocale();
@@ -6136,10 +6154,8 @@
               '<polygon points="480,165 675,235 795,460 675,685 480,755 285,685 165,460 285,235"/>' +
               '<circle cx="480" cy="460" r="118"/>' +
             '</g>' +
-            '<g opacity="0.65" pointer-events="none">' +
-              '<text x="58" y="460" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="1.6" fill="#57534E" transform="rotate(-90 58 460)">' + escapeHtml(mapLoc.westGroup) + '</text>' +
-              '<text x="902" y="497" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="1.6" fill="#57534E" transform="rotate(90 902 497)">' + escapeHtml(mapLoc.eastGroup) + '</text>' +
-            '</g>' +
+            buildGroupSign(mapLoc.westGroup, 'left', '#0F766E') +
+            buildGroupSign(mapLoc.eastGroup, 'right', '#B45309') +
             proximityHalosSvg +
             workshopsSvg +
             arrowsSvg +
