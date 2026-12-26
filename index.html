@@ -1292,6 +1292,100 @@
     }
 
     /* ======================================================================
+       BEFORE THE BATTLE: CITY BUFFS & PET BUFFS
+       ====================================================================== */
+    .prep-when {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .prep-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; font-size: 1.08rem; font-weight: 700; }
+    .prep-heading + .body-text, .prep-hint { margin-top: 8px; }
+    .prep-how { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .prep-shot { position: relative; flex: 0 0 auto; width: 100%; max-width: 300px; }
+    .prep-shot img { display: block; width: 100%; height: auto; border-radius: 9px; }
+    .prep-ring {
+      position: absolute;
+      left: 0.5%;
+      top: 70%;
+      width: 22%;
+      height: 29%;
+      border: 3px solid var(--captured-red);
+      border-radius: 10px;
+    }
+    .prep-group { margin-top: 12px; }
+    .prep-leader { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+    .prep-rows, .prep-pets { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .prep-pets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prep-pets > li { display: flex; }
+    .prep-row, .prep-pet {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-cream);
+      text-align: start;
+    }
+    .prep-row.is-on, .prep-pet.is-on { background: var(--team-b-soft); border-color: var(--team-b-border); }
+    .prep-row img { flex: 0 0 auto; border-radius: 8px; }
+    .prep-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+    .prep-name strong { display: block; font-size: 0.84rem; line-height: 1.3; }
+    .prep-name > span { display: block; margin-top: 2px; font-size: 0.76rem; line-height: 1.35; color: var(--ink-muted); }
+    .prep-buttons { flex: 0 0 auto; display: flex; gap: 6px; }
+    .prep-level {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 66px;
+      min-height: 44px;
+      padding: 4px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-card);
+      font-size: 0.74rem;
+      line-height: 1.25;
+    }
+    .prep-level b { display: block; font-size: 0.86rem; }
+    .prep-level.is-on { background: var(--team-b); border-color: var(--team-b); color: #FFFFFF; }
+    .prep-check { width: 14px; height: 14px; flex: 0 0 auto; }
+    .prep-box {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: #FFFFFF;
+    }
+    .prep-pet.is-on .prep-box { background: var(--team-b); border-color: var(--team-b); }
+    .prep-boost { margin-top: 18px; padding: 12px; border-radius: 9px; background: var(--team-b-soft); border: 1px solid var(--team-b-border); }
+    .prep-boost ul { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .prep-boost li { padding: 4px 9px; border-radius: 7px; background: var(--bg-card); font-size: 0.8rem; line-height: 1.4; }
+    .prep-levels-title { font-size: 0.9rem; }
+    .prep-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .prep-levels > div { padding: 10px; border: 1px solid var(--border-strong); border-radius: 9px; font-size: 0.82rem; line-height: 1.45; }
+    .prep-levels strong { display: block; font-size: 0.92rem; }
+    .prep-levels b { display: block; margin-top: 2px; font-weight: 700; color: var(--gold); }
+    .prep-levels p { margin-top: 5px; }
+    @media (min-width: 640px) {
+      .prep-how { flex-direction: row; align-items: center; gap: 16px; }
+      .prep-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ======================================================================
        FLOATING SCROLL-TO-TOP BUTTON
        ====================================================================== */
     .scroll-top-btn {
@@ -1445,6 +1539,9 @@
 
         <!-- Personal Battle Plan Container -->
         <div id="personalPlanContainer"></div>
+
+        <!-- Before the Battle: City Buffs & Pet Buffs -->
+        <div id="prepCard" class="card"></div>
 
         <!-- 3 Golden Rules for Beginners -->
         <div class="card">
@@ -4648,6 +4745,7 @@
         var pill = (dict.stagePills && dict.stagePills[idx]) || I18N.en.stagePills[idx];
         var title = (dict.stageTitles && dict.stageTitles[idx]) || I18N.en.stageTitles[idx];
         var bullets = (dict.stageBullets && dict.stageBullets[idx]) || I18N.en.stageBullets[idx];
+        if (idx === 0) bullets = getPrepLocale().stage.concat(bullets);
         return { pill: pill, title: title, bullets: bullets };
       }
 
@@ -4664,6 +4762,441 @@
           role: (loc && loc.role) || b.role
         };
       }
+
+      /* ====================================================================
+         BEFORE THE BATTLE: CITY BUFFS AND PET BUFFS (12 LANGUAGES)
+         buffs: Counter-recon, Lethality, Attack, Defense, Health,
+                Enemy Attack, Enemy Defense, Deployment Capacity
+         petNames / petEffects follow the order of PREP_PETS
+         ==================================================================== */
+      var PREP_BUFF_KEYS = ['recon', 'lethality', 'attack', 'defense', 'health', 'enemyAttack', 'enemyDefense', 'capacity'];
+      var PREP_PETS = ['Cave Lion', 'Saber-tooth Tiger', 'Mammoth', 'Frost Gorilla', 'Titan Roc', 'Frostscale Chameleon', 'Snow Leopard', 'Snow Ape', 'Iron Rhino'];
+      var PREP_I18N = {
+        en: {
+          title: 'Before the Battle',
+          when: 'Have these on 5 minutes before the battle starts. Turning them on right at the start is fine too, and your buffs then last longer after the battle.',
+          cityTitle: 'City Buffs',
+          how: 'Tap the arrow under your profile picture. In City Bonus, stay on the Wars tab, tap a buff, then tap Use next to the level you want.',
+          everyone: 'Everyone', leaders: 'Team Leaders only',
+          buffs: ['Counter-recon', 'Troops’ Lethality', 'Troops’ Attack', 'Troops’ Defense', 'Troops’ Health', 'Enemy Attack', 'Enemy Defense', 'Deployment Capacity'],
+          recon: '2-hour version',
+          levels: 'Which level?',
+          lv1: 'Level 1', lv1Facts: '10% for 2 hours · 2,000 gems', lv1Note: 'Enough for everyone. Best value if you have to buy it.',
+          lv2: 'Level 2', lv2Facts: '20% for 12 hours · 20,000 gems', lv2Note: 'Recommended if you already have one. Buy it only if you can spare the gems.',
+          petTitle: 'Pet Buffs',
+          petHow: 'Use the skill of every combat pet you have. It costs no gems and lasts 2 hours. It needs 20 hours to recharge, so save it for the battle.',
+          petNames: ['Cave Lion', 'Saber-tooth Tiger', 'Mammoth', 'Frost Gorilla', 'Titan Roc', 'Frostscale Chameleon', 'Snow Leopard', 'Snow Ape', 'Iron Rhino'],
+          petEffects: ['Attack up to +10%', 'Lethality up to +10%', 'Defense up to +10%', 'Health up to +10%', 'Enemy Health up to -5%', 'Enemy Defense up to -10%', 'Faster marches, Enemy Lethality up to -5%', 'Up to +15,000 troops per march', 'Up to +150,000 troops per rally'],
+          step: 'Turn on the 2-hour Counter-recon and the six combat city buffs: Level 1, or Level 2 if you have it. Then use your combat pet skills.',
+          stepLeader: 'As a Team Leader, also turn on Deployment Capacity and use Iron Rhino.',
+          boost: 'Your boost so far', hint: 'Tick each buff when it is on in the game.', ready: 'You are ready for battle!', clear: 'Clear checklist', on: 'On', noScout: 'Enemies cannot scout your city', see: 'Open my checklist',
+          stage: [{ lead: 'City Buffs:', text: 'Counter-recon and all combat buffs on, 5 minutes before the start. Team Leaders add Deployment Capacity.' }, { lead: 'Pet Buffs:', text: 'Use every combat pet skill you have.' }],
+          chatTitle: 'Before the Battle — City & Pet Buffs',
+          chat: ['5 MINUTES BEFORE BATTLE', 'CITY BUFFS:', '2-hour Counter-recon', 'Level 1: Lethality, Attack, Defense, Health, Enemy Attack, Enemy Defense', 'Have Level 2? Use it.', 'Team Leaders: add Deployment Capacity', 'PET BUFFS:', 'Use all your combat pet skills', 'Team Leaders: add Iron Rhino']
+        },
+        ko: {
+          title: '전투 전 준비',
+          when: '전투 시작 5분 전까지 모두 켜 두세요. 시작과 동시에 켜도 괜찮으며, 그러면 전투가 끝난 뒤에도 버프가 더 오래 남습니다.',
+          cityTitle: '도시 버프',
+          how: '프로필 사진 아래의 화살표를 누르세요. 도시 버프 화면의 전쟁 탭에서 버프를 누른 뒤, 원하는 레벨 옆의 사용 버튼을 누르세요.',
+          everyone: '전원', leaders: '팀장 전용',
+          buffs: ['정찰 방지', '부대 파괴력', '부대 공격력', '부대 방어력', '부대 생명력', '적군 공격력', '적군 방어력', '출정 부대 용량'],
+          recon: '2시간짜리',
+          levels: '어떤 레벨을 쓸까요?',
+          lv1: '레벨 1', lv1Facts: '10%, 2시간 · 보석 2,000개', lv1Note: '누구에게나 충분합니다. 새로 사야 한다면 가성비가 가장 좋습니다.',
+          lv2: '레벨 2', lv2Facts: '20%, 12시간 · 보석 20,000개', lv2Note: '이미 가지고 있다면 추천합니다. 보석에 여유가 있을 때만 구매하세요.',
+          petTitle: '펫 버프',
+          petHow: '보유한 모든 전투 펫의 스킬을 사용하세요. 보석이 들지 않고 2시간 지속됩니다. 재사용까지 20시간이 걸리니 전투를 위해 아껴 두세요.',
+          petNames: ['동굴 사자', '검치호', '매머드', '프로스트 고릴라', '타이탄 로크', '서리비늘 카멜레온', '눈표범', '눈원숭이', '아이언 라이노'],
+          petEffects: ['공격력 최대 +10%', '파괴력 최대 +10%', '방어력 최대 +10%', '생명력 최대 +10%', '적군 생명력 최대 -5%', '적군 방어력 최대 -10%', '행군 속도 증가, 적군 파괴력 최대 -5%', '행군당 병력 최대 +15,000', '집결당 병력 최대 +150,000'],
+          step: '2시간 정찰 방지와 전투용 도시 버프 6종을 켜세요. 레벨 1이면 되고, 레벨 2가 있으면 레벨 2를 쓰세요. 그다음 전투 펫 스킬을 사용하세요.',
+          stepLeader: '팀장은 출정 부대 용량도 켜고 아이언 라이노도 사용하세요.',
+          boost: '지금까지의 강화 효과', hint: '게임에서 켠 버프를 하나씩 체크하세요.', ready: '전투 준비 완료!', clear: '체크리스트 초기화', on: '켜짐', noScout: '적이 내 도시를 정찰할 수 없음', see: '내 체크리스트 열기',
+          stage: [{ lead: '도시 버프:', text: '시작 5분 전까지 정찰 방지와 모든 전투 버프를 켜세요. 팀장은 출정 부대 용량도 추가합니다.' }, { lead: '펫 버프:', text: '보유한 모든 전투 펫 스킬을 사용하세요.' }],
+          chatTitle: '전투 전 준비 — 도시 & 펫 버프',
+          chat: ['전투 시작 5분 전', '도시 버프:', '2시간 정찰 방지', '레벨 1: 파괴력, 공격력, 방어력, 생명력, 적군 공격력, 적군 방어력', '레벨 2가 있으면 레벨 2 사용', '팀장: 출정 부대 용량 추가', '펫 버프:', '모든 전투 펫 스킬 사용', '팀장: 아이언 라이노 추가']
+        },
+        id: {
+          title: 'Sebelum Pertempuran',
+          when: 'Pastikan semuanya aktif 5 menit sebelum pertempuran dimulai. Mengaktifkannya tepat saat mulai juga boleh, dan buff akan bertahan lebih lama setelah pertempuran.',
+          cityTitle: 'Buff Kota',
+          how: 'Ketuk tanda panah di bawah foto profil Anda. Di City Bonus, tetap di tab Wars, ketuk sebuah buff, lalu ketuk Use di samping level yang diinginkan.',
+          everyone: 'Semua orang', leaders: 'Khusus Ketua Tim',
+          buffs: ['Counter-recon', 'Lethality Pasukan', 'Attack Pasukan', 'Defense Pasukan', 'Health Pasukan', 'Attack Musuh', 'Defense Musuh', 'Deployment Capacity'],
+          recon: 'Versi 2 jam',
+          levels: 'Level yang mana?',
+          lv1: 'Level 1', lv1Facts: '10% selama 2 jam · 2.000 gem', lv1Note: 'Cukup untuk semua orang. Paling hemat jika harus membeli.',
+          lv2: 'Level 2', lv2Facts: '20% selama 12 jam · 20.000 gem', lv2Note: 'Disarankan jika sudah punya. Beli hanya jika gem Anda berlebih.',
+          petTitle: 'Buff Pet',
+          petHow: 'Gunakan skill semua pet tempur yang Anda miliki. Tidak memakai gem dan bertahan 2 jam. Perlu 20 jam untuk siap lagi, jadi simpan untuk pertempuran.',
+          petNames: ['Cave Lion', 'Saber-tooth Tiger', 'Mammoth', 'Frost Gorilla', 'Titan Roc', 'Frostscale Chameleon', 'Snow Leopard', 'Snow Ape', 'Iron Rhino'],
+          petEffects: ['Attack hingga +10%', 'Lethality hingga +10%', 'Defense hingga +10%', 'Health hingga +10%', 'Health musuh hingga -5%', 'Defense musuh hingga -10%', 'March lebih cepat, Lethality musuh hingga -5%', 'Hingga +15.000 pasukan per march', 'Hingga +150.000 pasukan per rally'],
+          step: 'Aktifkan Counter-recon 2 jam dan enam buff kota untuk tempur: Level 1, atau Level 2 jika punya. Lalu gunakan skill pet tempur Anda.',
+          stepLeader: 'Sebagai Ketua Tim, aktifkan juga Deployment Capacity dan gunakan Iron Rhino.',
+          boost: 'Peningkatan Anda sejauh ini', hint: 'Tandai setiap buff setelah aktif di dalam game.', ready: 'Anda siap bertempur!', clear: 'Hapus checklist', on: 'Aktif', noScout: 'Musuh tidak bisa mengintai kota Anda', see: 'Buka checklist saya',
+          stage: [{ lead: 'Buff Kota:', text: 'Counter-recon dan semua buff tempur aktif 5 menit sebelum mulai. Ketua Tim menambah Deployment Capacity.' }, { lead: 'Buff Pet:', text: 'Gunakan semua skill pet tempur yang Anda miliki.' }],
+          chatTitle: 'Sebelum Pertempuran — Buff Kota & Pet',
+          chat: ['5 MENIT SEBELUM PERTEMPURAN', 'BUFF KOTA:', 'Counter-recon 2 jam', 'Level 1: Lethality, Attack, Defense, Health, Attack Musuh, Defense Musuh', 'Punya Level 2? Gunakan.', 'Ketua Tim: tambah Deployment Capacity', 'BUFF PET:', 'Gunakan semua skill pet tempur', 'Ketua Tim: tambah Iron Rhino']
+        },
+        ja: {
+          title: '開戦前の準備',
+          when: '開戦の5分前までにすべて有効にしておきましょう。開始と同時に使っても問題なく、その場合は戦闘後もバフが長く残ります。',
+          cityTitle: '都市バフ',
+          how: 'プロフィール画像の下にある矢印をタップします。都市バフ画面の戦争タブでバフをタップし、使いたいレベルの横の「使用」をタップします。',
+          everyone: '全員', leaders: 'リーダーのみ',
+          buffs: ['偵察防止', '部隊殺傷力', '部隊攻撃力', '部隊防御力', '部隊HP', '敵部隊攻撃力', '敵部隊防御力', '出撃部隊容量'],
+          recon: '2時間版',
+          levels: 'どのレベルを使う?',
+          lv1: 'レベル1', lv1Facts: '10%・2時間 · ダイヤ2,000', lv1Note: '全員これで十分です。購入する場合は一番お得です。',
+          lv2: 'レベル2', lv2Facts: '20%・12時間 · ダイヤ20,000', lv2Note: 'すでに持っているならおすすめです。購入はダイヤに余裕がある場合だけにしましょう。',
+          petTitle: 'ペットバフ',
+          petHow: '持っている戦闘ペットのスキルをすべて使いましょう。ダイヤは不要で、2時間続きます。再使用まで20時間かかるので、戦闘のために温存してください。',
+          petNames: ['ホラアナライオン', 'サーベルタイガー', 'マンモス', '霧氷の古猿', '巨鳥タイタン', '霜鱗カメレオン', 'ユキヒョウ', '雪猿', 'エラスモテリウム'],
+          petEffects: ['攻撃力 最大+10%', '殺傷力 最大+10%', '防御力 最大+10%', 'HP 最大+10%', '敵のHP 最大-5%', '敵の防御力 最大-10%', '行軍速度アップ、敵の殺傷力 最大-5%', '1部隊の兵士数 最大+15,000', '集結の兵士数 最大+150,000'],
+          step: '2時間の偵察防止と、戦闘用の都市バフ6種を有効にしましょう。レベル1で十分ですが、レベル2があれば使ってください。続けて戦闘ペットのスキルを使います。',
+          stepLeader: 'リーダーは出撃部隊容量も有効にし、エラスモテリウムも使いましょう。',
+          boost: '現在の強化効果', hint: 'ゲーム内で有効にしたバフにチェックを入れましょう。', ready: '戦闘準備完了!', clear: 'チェックをすべて外す', on: '有効', noScout: '敵に都市を偵察されない', see: 'チェックリストを開く',
+          stage: [{ lead: '都市バフ:', text: '開始5分前までに偵察防止と戦闘バフをすべて有効に。リーダーは出撃部隊容量も追加。' }, { lead: 'ペットバフ:', text: '持っている戦闘ペットのスキルをすべて使います。' }],
+          chatTitle: '開戦前の準備 — 都市バフ & ペットバフ',
+          chat: ['開戦5分前', '都市バフ:', '2時間の偵察防止', 'レベル1: 殺傷力、攻撃力、防御力、HP、敵攻撃力、敵防御力', 'レベル2があれば使用', 'リーダー: 出撃部隊容量も追加', 'ペットバフ:', '戦闘ペットのスキルをすべて使用', 'リーダー: エラスモテリウムも使用']
+        },
+        de: {
+          title: 'Vor der Schlacht',
+          when: 'Alles sollte 5 Minuten vor Beginn aktiv sein. Du kannst es auch direkt zum Start aktivieren, dann halten deine Buffs nach der Schlacht länger an.',
+          cityTitle: 'Stadt-Buffs',
+          how: 'Tippe auf den Pfeil unter deinem Profilbild. Bleib im Stadtbonus auf dem Reiter Kriege, tippe auf einen Buff und dann auf Benutzen neben der gewünschten Stufe.',
+          everyone: 'Alle', leaders: 'Nur Teamleiter',
+          buffs: ['Aufklärungsabwehr', 'Truppen-Letalität', 'Truppen-Angriff', 'Truppen-Verteidigung', 'Truppen-Gesundheit', 'Feindlicher Angriff', 'Feindliche Verteidigung', 'Einsatzkapazität'],
+          recon: '2-Stunden-Version',
+          levels: 'Welche Stufe?',
+          lv1: 'Stufe 1', lv1Facts: '10 % für 2 Stunden · 2.000 Edelsteine', lv1Note: 'Reicht für alle. Am günstigsten, wenn du kaufen musst.',
+          lv2: 'Stufe 2', lv2Facts: '20 % für 12 Stunden · 20.000 Edelsteine', lv2Note: 'Empfohlen, wenn du sie schon hast. Kaufe sie nur, wenn du genug Edelsteine übrig hast.',
+          petTitle: 'Haustier-Buffs',
+          petHow: 'Nutze die Fähigkeit jedes Kampf-Haustiers, das du hast. Das kostet keine Edelsteine und hält 2 Stunden. Die Abklingzeit beträgt 20 Stunden, also spare sie für die Schlacht auf.',
+          petNames: ['Höhlenlöwe', 'Säbelzahntiger', 'Mammut', 'Frostgorilla', 'Titan-Roch', 'Frostschuppen-Chamäleon', 'Schneeleopard', 'Schneeaffe', 'Eisennashorn'],
+          petEffects: ['Angriff bis zu +10 %', 'Letalität bis zu +10 %', 'Verteidigung bis zu +10 %', 'Gesundheit bis zu +10 %', 'Feindliche Gesundheit bis zu -5 %', 'Feindliche Verteidigung bis zu -10 %', 'Schnellere Märsche, feindliche Letalität bis zu -5 %', 'Bis zu +15.000 Truppen pro Marsch', 'Bis zu +150.000 Truppen pro Rallye'],
+          step: 'Aktiviere die 2-Stunden-Aufklärungsabwehr und die sechs Kampf-Buffs der Stadt: Stufe 1, oder Stufe 2, falls du sie hast. Nutze dann die Fähigkeiten deiner Kampf-Haustiere.',
+          stepLeader: 'Als Teamleiter aktivierst du auch die Einsatzkapazität und nutzt das Eisennashorn.',
+          boost: 'Dein bisheriger Bonus', hint: 'Hake jeden Buff ab, sobald er im Spiel aktiv ist.', ready: 'Du bist bereit für die Schlacht!', clear: 'Checkliste leeren', on: 'Aktiv', noScout: 'Feinde können deine Stadt nicht ausspähen', see: 'Meine Checkliste öffnen',
+          stage: [{ lead: 'Stadt-Buffs:', text: 'Aufklärungsabwehr und alle Kampf-Buffs 5 Minuten vor Beginn aktivieren. Teamleiter zusätzlich Einsatzkapazität.' }, { lead: 'Haustier-Buffs:', text: 'Nutze die Fähigkeiten aller deiner Kampf-Haustiere.' }],
+          chatTitle: 'Vor der Schlacht — Stadt- & Haustier-Buffs',
+          chat: ['5 MINUTEN VOR DER SCHLACHT', 'STADT-BUFFS:', '2 Std. Aufklärungsabwehr', 'Stufe 1: Letalität, Angriff, Verteidigung, Gesundheit, feindl. Angriff, feindl. Verteidigung', 'Stufe 2 vorhanden? Nutzen.', 'Teamleiter: auch Einsatzkapazität', 'HAUSTIER-BUFFS:', 'Alle Kampf-Haustiere einsetzen', 'Teamleiter: auch Eisennashorn']
+        },
+        fr: {
+          title: 'Avant la bataille',
+          when: 'Activez tout 5 minutes avant le début de la bataille. Vous pouvez aussi le faire juste au début : vos bonus dureront alors plus longtemps après la bataille.',
+          cityTitle: 'Bonus de ville',
+          how: 'Touchez la flèche sous votre photo de profil. Dans Bonus de ville, restez sur l’onglet Guerres, touchez un bonus, puis Utiliser à côté du niveau voulu.',
+          everyone: 'Tout le monde', leaders: 'Chefs d’équipe uniquement',
+          buffs: ['Contre-reconnaissance', 'Létalité des troupes', 'Attaque des troupes', 'Défense des troupes', 'Santé des troupes', 'Attaque ennemie', 'Défense ennemie', 'Capacité de déploiement'],
+          recon: 'Version 2 heures',
+          levels: 'Quel niveau ?',
+          lv1: 'Niveau 1', lv1Facts: '10 % pendant 2 heures · 2 000 gemmes', lv1Note: 'Suffisant pour tous. Le plus rentable si vous devez l’acheter.',
+          lv2: 'Niveau 2', lv2Facts: '20 % pendant 12 heures · 20 000 gemmes', lv2Note: 'Recommandé si vous l’avez déjà. Achetez-le seulement si vous avez des gemmes en trop.',
+          petTitle: 'Bonus des familiers',
+          petHow: 'Utilisez la compétence de chaque familier de combat que vous avez. Elle ne coûte aucune gemme et dure 2 heures. Elle se recharge en 20 heures, alors gardez-la pour la bataille.',
+          petNames: ['Lion des cavernes', 'Tigre à dents de sabre', 'Mammouth', 'Gorille de givre', 'Roc titan', 'Caméléon à écailles de givre', 'Léopard des neiges', 'Singe des neiges', 'Rhinocéros de fer'],
+          petEffects: ['Attaque jusqu’à +10 %', 'Létalité jusqu’à +10 %', 'Défense jusqu’à +10 %', 'Santé jusqu’à +10 %', 'Santé ennemie jusqu’à -5 %', 'Défense ennemie jusqu’à -10 %', 'Marches plus rapides, létalité ennemie jusqu’à -5 %', 'Jusqu’à +15 000 troupes par marche', 'Jusqu’à +150 000 troupes par ralliement'],
+          step: 'Activez la Contre-reconnaissance de 2 heures et les six bonus de combat de la ville : niveau 1, ou niveau 2 si vous l’avez. Utilisez ensuite les compétences de vos familiers de combat.',
+          stepLeader: 'En tant que chef d’équipe, activez aussi la Capacité de déploiement et utilisez le Rhinocéros de fer.',
+          boost: 'Vos bonus actuels', hint: 'Cochez chaque bonus une fois activé dans le jeu.', ready: 'Vous êtes prêt pour la bataille !', clear: 'Effacer la liste', on: 'Activé', noScout: 'Les ennemis ne peuvent pas espionner votre ville', see: 'Ouvrir ma liste',
+          stage: [{ lead: 'Bonus de ville :', text: 'Contre-reconnaissance et tous les bonus de combat activés 5 minutes avant le début. Les chefs d’équipe ajoutent la Capacité de déploiement.' }, { lead: 'Bonus des familiers :', text: 'Utilisez toutes les compétences de vos familiers de combat.' }],
+          chatTitle: 'Avant la bataille — Bonus de ville & familiers',
+          chat: ['5 MINUTES AVANT LA BATAILLE', 'BONUS DE VILLE :', 'Contre-reconnaissance 2 heures', 'Niveau 1 : Létalité, Attaque, Défense, Santé, Attaque ennemie, Défense ennemie', 'Niveau 2 en stock ? Utilisez-le.', 'Chefs d’équipe : + Capacité de déploiement', 'BONUS DES FAMILIERS :', 'Utilisez tous vos familiers de combat', 'Chefs d’équipe : + Rhinocéros de fer']
+        },
+        zh: {
+          title: '开战前准备',
+          when: '请在开战前5分钟全部开启。开战时立即开启也可以，这样战斗结束后增益还能持续更久。',
+          cityTitle: '城市增益',
+          how: '点击头像下方的箭头，在城市增益的战争页签中点击一个增益，再点击所需等级旁的“使用”。',
+          everyone: '所有人', leaders: '仅限队长',
+          buffs: ['反侦察', '部队穿透力', '部队攻击力', '部队防御力', '部队生命值', '敌军攻击力', '敌军防御力', '出征上限'],
+          recon: '2小时版',
+          levels: '用哪个等级？',
+          lv1: '1级', lv1Facts: '10%，持续2小时 · 2,000钻石', lv1Note: '所有人用这个就够了。如需购买，性价比最高。',
+          lv2: '2级', lv2Facts: '20%，持续12小时 · 20,000钻石', lv2Note: '如果已有库存，推荐使用。钻石充裕时才购买。',
+          petTitle: '宠物增益',
+          petHow: '使用您拥有的所有战斗宠物技能。不消耗钻石，持续2小时。冷却需要20小时，请留到开战时使用。',
+          petNames: ['洞狮', '剑齿虎', '猛犸象', '霜猿', '泰坦巨鸟', '霜鳞变色龙', '雪豹', '雪猿', '板齿犀'],
+          petEffects: ['攻击力最高+10%', '穿透力最高+10%', '防御力最高+10%', '生命值最高+10%', '敌军生命值最高-5%', '敌军防御力最高-10%', '行军加速，敌军穿透力最高-5%', '每队兵力最高+15,000', '集结兵力最高+150,000'],
+          step: '开启2小时反侦察和六种战斗类城市增益：用1级即可，有2级就用2级。然后使用战斗宠物技能。',
+          stepLeader: '队长还需开启出征上限，并使用板齿犀。',
+          boost: '当前加成', hint: '在游戏中开启后，请逐项勾选。', ready: '战斗准备就绪！', clear: '清空清单', on: '已开启', noScout: '敌人无法侦察您的城市', see: '打开我的清单',
+          stage: [{ lead: '城市增益：', text: '开战前5分钟开启反侦察和所有战斗增益，队长再加出征上限。' }, { lead: '宠物增益：', text: '使用您拥有的所有战斗宠物技能。' }],
+          chatTitle: '开战前准备 — 城市与宠物增益',
+          chat: ['开战前5分钟', '城市增益：', '2小时反侦察', '1级：穿透力、攻击力、防御力、生命值、敌军攻击力、敌军防御力', '有2级就用2级', '队长：再加出征上限', '宠物增益：', '使用所有战斗宠物技能', '队长：再用板齿犀']
+        },
+        es: {
+          title: 'Antes de la batalla',
+          when: 'Ten todo activado 5 minutos antes de que empiece la batalla. También puedes activarlo justo al empezar: así tus mejoras durarán más después de la batalla.',
+          cityTitle: 'Mejoras de ciudad',
+          how: 'Toca la flecha bajo tu foto de perfil. En Bonificación de ciudad, quédate en la pestaña Guerras, toca una mejora y luego Usar junto al nivel que quieras.',
+          everyone: 'Todos', leaders: 'Solo líderes de equipo',
+          buffs: ['Contrarreconocimiento', 'Letalidad de tropas', 'Ataque de tropas', 'Defensa de tropas', 'Salud de tropas', 'Ataque enemigo', 'Defensa enemiga', 'Capacidad de despliegue'],
+          recon: 'Versión de 2 horas',
+          levels: '¿Qué nivel?',
+          lv1: 'Nivel 1', lv1Facts: '10 % durante 2 horas · 2,000 gemas', lv1Note: 'Suficiente para todos. Lo más rentable si tienes que comprarlo.',
+          lv2: 'Nivel 2', lv2Facts: '20 % durante 12 horas · 20,000 gemas', lv2Note: 'Recomendado si ya lo tienes. Cómpralo solo si te sobran gemas.',
+          petTitle: 'Mejoras de mascotas',
+          petHow: 'Usa la habilidad de cada mascota de combate que tengas. No cuesta gemas y dura 2 horas. Tarda 20 horas en recargarse, así que guárdala para la batalla.',
+          petNames: ['León de las cavernas', 'Tigre dientes de sable', 'Mamut', 'Gorila de escarcha', 'Roc titán', 'Camaleón de escamas de escarcha', 'Leopardo de las nieves', 'Simio de las nieves', 'Rinoceronte de hierro'],
+          petEffects: ['Ataque hasta +10 %', 'Letalidad hasta +10 %', 'Defensa hasta +10 %', 'Salud hasta +10 %', 'Salud enemiga hasta -5 %', 'Defensa enemiga hasta -10 %', 'Marchas más rápidas, letalidad enemiga hasta -5 %', 'Hasta +15,000 tropas por marcha', 'Hasta +150,000 tropas por rally'],
+          step: 'Activa el Contrarreconocimiento de 2 horas y las seis mejoras de combate de la ciudad: nivel 1, o nivel 2 si lo tienes. Luego usa las habilidades de tus mascotas de combate.',
+          stepLeader: 'Como líder de equipo, activa también la Capacidad de despliegue y usa el Rinoceronte de hierro.',
+          boost: 'Tu mejora hasta ahora', hint: 'Marca cada mejora cuando esté activa en el juego.', ready: '¡Todo listo para la batalla!', clear: 'Borrar lista', on: 'Activa', noScout: 'Los enemigos no pueden explorar tu ciudad', see: 'Abrir mi lista',
+          stage: [{ lead: 'Mejoras de ciudad:', text: 'Contrarreconocimiento y todas las mejoras de combate activas 5 minutos antes del inicio. Los líderes de equipo añaden Capacidad de despliegue.' }, { lead: 'Mejoras de mascotas:', text: 'Usa todas las habilidades de tus mascotas de combate.' }],
+          chatTitle: 'Antes de la batalla — Mejoras de ciudad y mascotas',
+          chat: ['5 MINUTOS ANTES DE LA BATALLA', 'MEJORAS DE CIUDAD:', 'Contrarreconocimiento de 2 horas', 'Nivel 1: Letalidad, Ataque, Defensa, Salud, Ataque enemigo, Defensa enemiga', '¿Tienes nivel 2? Úsalo.', 'Líderes de equipo: + Capacidad de despliegue', 'MEJORAS DE MASCOTAS:', 'Usa todas tus mascotas de combate', 'Líderes de equipo: + Rinoceronte de hierro']
+        },
+        tr: {
+          title: 'Savaştan Önce',
+          when: 'Hepsi savaş başlamadan 5 dakika önce açık olsun. Tam başlangıçta açmak da olur; böylece güçlendirmeler savaştan sonra daha uzun sürer.',
+          cityTitle: 'Şehir Güçlendirmeleri',
+          how: 'Profil resminizin altındaki oka dokunun. Şehir Bonusu ekranında Savaşlar sekmesinde kalın, bir güçlendirmeye, ardından istediğiniz seviyenin yanındaki Kullan düğmesine dokunun.',
+          everyone: 'Herkes', leaders: 'Yalnızca Takım Liderleri',
+          buffs: ['Keşif Önleme', 'Birlik Ölümcüllüğü', 'Birlik Saldırısı', 'Birlik Savunması', 'Birlik Sağlığı', 'Düşman Saldırısı', 'Düşman Savunması', 'Konuşlandırma Kapasitesi'],
+          recon: '2 saatlik sürüm',
+          levels: 'Hangi seviye?',
+          lv1: 'Seviye 1', lv1Facts: '2 saat boyunca %10 · 2.000 elmas', lv1Note: 'Herkes için yeterli. Satın almanız gerekiyorsa en hesaplısı.',
+          lv2: 'Seviye 2', lv2Facts: '12 saat boyunca %20 · 20.000 elmas', lv2Note: 'Elinizde varsa önerilir. Yalnızca elmasınız bolsa satın alın.',
+          petTitle: 'Evcil Hayvan Güçlendirmeleri',
+          petHow: 'Sahip olduğunuz her savaş hayvanının becerisini kullanın. Elmas harcamaz ve 2 saat sürer. Yeniden dolması 20 saat alır, bu yüzden savaşa saklayın.',
+          petNames: ['Mağara Aslanı', 'Kılıç Dişli Kaplan', 'Mamut', 'Buz Gorili', 'Titan Rok', 'Buz Pullu Bukalemun', 'Kar Leoparı', 'Kar Maymunu', 'Demir Gergedan'],
+          petEffects: ['Saldırı en fazla +%10', 'Ölümcüllük en fazla +%10', 'Savunma en fazla +%10', 'Sağlık en fazla +%10', 'Düşman sağlığı en fazla -%5', 'Düşman savunması en fazla -%10', 'Daha hızlı yürüyüş, düşman ölümcüllüğü en fazla -%5', 'Yürüyüş başına en fazla +15.000 birlik', 'Ralli başına en fazla +150.000 birlik'],
+          step: '2 saatlik Keşif Önleme ile altı savaş güçlendirmesini açın: Seviye 1, varsa Seviye 2. Ardından savaş hayvanlarınızın becerilerini kullanın.',
+          stepLeader: 'Takım Lideri olarak Konuşlandırma Kapasitesini de açın ve Demir Gergedanı kullanın.',
+          boost: 'Şu ana kadarki kazancınız', hint: 'Oyunda açtığınız her güçlendirmeyi işaretleyin.', ready: 'Savaşa hazırsınız!', clear: 'Listeyi temizle', on: 'Açık', noScout: 'Düşmanlar şehrinizi keşfedemez', see: 'Listemi aç',
+          stage: [{ lead: 'Şehir Güçlendirmeleri:', text: 'Başlangıçtan 5 dakika önce Keşif Önleme ve tüm savaş güçlendirmeleri açık olsun. Takım Liderleri Konuşlandırma Kapasitesini de ekler.' }, { lead: 'Evcil Hayvanlar:', text: 'Tüm savaş hayvanlarınızın becerilerini kullanın.' }],
+          chatTitle: 'Savaştan Önce — Şehir & Evcil Hayvan Güçlendirmeleri',
+          chat: ['SAVAŞTAN 5 DAKİKA ÖNCE', 'ŞEHİR GÜÇLENDİRMELERİ:', '2 saatlik Keşif Önleme', 'Seviye 1: Ölümcüllük, Saldırı, Savunma, Sağlık, Düşman Saldırısı, Düşman Savunması', 'Seviye 2 varsa onu kullanın', 'Takım Liderleri: + Konuşlandırma Kapasitesi', 'EVCİL HAYVANLAR:', 'Tüm savaş hayvanı becerilerini kullanın', 'Takım Liderleri: + Demir Gergedan']
+        },
+        pt: {
+          title: 'Antes da batalha',
+          when: 'Deixe tudo ativado 5 minutos antes do início da batalha. Ativar bem no início também funciona, e assim seus buffs duram mais depois da batalha.',
+          cityTitle: 'Buffs da cidade',
+          how: 'Toque na seta abaixo da sua foto de perfil. Em Bônus da cidade, fique na aba Guerras, toque em um buff e depois em Usar ao lado do nível desejado.',
+          everyone: 'Todos', leaders: 'Somente líderes de equipe',
+          buffs: ['Contrarreconhecimento', 'Letalidade das tropas', 'Ataque das tropas', 'Defesa das tropas', 'Saúde das tropas', 'Ataque inimigo', 'Defesa inimiga', 'Capacidade de envio'],
+          recon: 'Versão de 2 horas',
+          levels: 'Qual nível?',
+          lv1: 'Nível 1', lv1Facts: '10% por 2 horas · 2.000 gemas', lv1Note: 'Suficiente para todos. O melhor custo-benefício se você precisar comprar.',
+          lv2: 'Nível 2', lv2Facts: '20% por 12 horas · 20.000 gemas', lv2Note: 'Recomendado se você já tem. Compre só se tiver gemas sobrando.',
+          petTitle: 'Buffs dos mascotes',
+          petHow: 'Use a habilidade de cada mascote de combate que você tem. Não custa gemas e dura 2 horas. Leva 20 horas para recarregar, então guarde para a batalha.',
+          petNames: ['Leão das cavernas', 'Tigre-dentes-de-sabre', 'Mamute', 'Gorila de gelo', 'Roca titã', 'Camaleão de escamas de gelo', 'Leopardo-das-neves', 'Macaco-das-neves', 'Rinoceronte de ferro'],
+          petEffects: ['Ataque até +10%', 'Letalidade até +10%', 'Defesa até +10%', 'Saúde até +10%', 'Saúde inimiga até -5%', 'Defesa inimiga até -10%', 'Marchas mais rápidas, letalidade inimiga até -5%', 'Até +15.000 tropas por marcha', 'Até +150.000 tropas por rali'],
+          step: 'Ative o Contrarreconhecimento de 2 horas e os seis buffs de combate da cidade: nível 1, ou nível 2 se você tiver. Depois use as habilidades dos seus mascotes de combate.',
+          stepLeader: 'Como líder de equipe, ative também a Capacidade de envio e use o Rinoceronte de ferro.',
+          boost: 'Seu bônus até agora', hint: 'Marque cada buff quando estiver ativo no jogo.', ready: 'Tudo pronto para a batalha!', clear: 'Limpar lista', on: 'Ativo', noScout: 'Os inimigos não podem espionar sua cidade', see: 'Abrir minha lista',
+          stage: [{ lead: 'Buffs da cidade:', text: 'Contrarreconhecimento e todos os buffs de combate ativos 5 minutos antes do início. Líderes de equipe adicionam Capacidade de envio.' }, { lead: 'Buffs dos mascotes:', text: 'Use todas as habilidades dos seus mascotes de combate.' }],
+          chatTitle: 'Antes da batalha — Buffs da cidade e dos mascotes',
+          chat: ['5 MINUTOS ANTES DA BATALHA', 'BUFFS DA CIDADE:', 'Contrarreconhecimento de 2 horas', 'Nível 1: Letalidade, Ataque, Defesa, Saúde, Ataque inimigo, Defesa inimiga', 'Tem nível 2? Use.', 'Líderes de equipe: + Capacidade de envio', 'BUFFS DOS MASCOTES:', 'Use todos os mascotes de combate', 'Líderes de equipe: + Rinoceronte de ferro']
+        },
+        ar: {
+          title: 'قبل المعركة',
+          when: 'فعّل كل ما يلي قبل بداية المعركة بـ 5 دقائق. يمكنك أيضًا تفعيله مع بداية المعركة مباشرة، وعندها تستمر التعزيزات مدة أطول بعد المعركة.',
+          cityTitle: 'تعزيزات المدينة',
+          how: 'اضغط على السهم أسفل صورة ملفك الشخصي. في صفحة مكافآت المدينة ابقَ في تبويب الحروب، واضغط على التعزيز، ثم على زر الاستخدام بجانب المستوى الذي تريده.',
+          everyone: 'الجميع', leaders: 'لقادة الفرق فقط',
+          buffs: ['منع الاستطلاع', 'فتك القوات', 'هجوم القوات', 'دفاع القوات', 'صحة القوات', 'هجوم العدو', 'دفاع العدو', 'سعة الإرسال'],
+          recon: 'نسخة الساعتين',
+          levels: 'أي مستوى؟',
+          lv1: 'المستوى 1', lv1Facts: '\u206610%\u2069 لمدة ساعتين · \u20662,000\u2069 جوهرة', lv1Note: 'يكفي الجميع، وهو الأوفر إذا اضطررت للشراء.',
+          lv2: 'المستوى 2', lv2Facts: '\u206620%\u2069 لمدة 12 ساعة · \u206620,000\u2069 جوهرة', lv2Note: 'يُنصح به إذا كان لديك. لا تشتره إلا إذا كانت لديك جواهر فائضة.',
+          petTitle: 'تعزيزات الحيوانات الأليفة',
+          petHow: 'استخدم مهارة كل حيوان قتالي لديك. لا تكلف أي جواهر وتستمر ساعتين. تحتاج 20 ساعة لتعود، لذا احتفظ بها للمعركة.',
+          petNames: ['أسد الكهوف', 'النمر ذو الأنياب السيفية', 'الماموث', 'غوريلا الصقيع', 'الرخ العملاق', 'حرباء الصقيع', 'نمر الثلوج', 'قرد الثلوج', 'وحيد القرن الحديدي'],
+          petEffects: ['الهجوم حتى \u2066+10%\u2069', 'الفتك حتى \u2066+10%\u2069', 'الدفاع حتى \u2066+10%\u2069', 'الصحة حتى \u2066+10%\u2069', 'صحة العدو حتى \u2066-5%\u2069', 'دفاع العدو حتى \u2066-10%\u2069', 'مسيرات أسرع، وفتك العدو حتى \u2066-5%\u2069', 'حتى \u2066+15,000\u2069 جندي لكل مسيرة', 'حتى \u2066+150,000\u2069 جندي لكل حشد'],
+          step: 'فعّل منع الاستطلاع لمدة ساعتين وتعزيزات المدينة القتالية الستة: المستوى 1، أو المستوى 2 إذا كان لديك. ثم استخدم مهارات حيواناتك القتالية.',
+          stepLeader: 'بصفتك قائد فريق، فعّل أيضًا سعة الإرسال واستخدم وحيد القرن الحديدي.',
+          boost: 'تعزيزاتك حتى الآن', hint: 'ضع علامة على كل تعزيز بعد تفعيله في اللعبة.', ready: 'أنت جاهز للمعركة!', clear: 'مسح القائمة', on: 'مفعّل', noScout: 'لا يستطيع الأعداء استطلاع مدينتك', see: 'افتح قائمتي',
+          stage: [{ lead: 'تعزيزات المدينة:', text: 'فعّل منع الاستطلاع وكل التعزيزات القتالية قبل البداية بـ 5 دقائق. ويضيف قادة الفرق سعة الإرسال.' }, { lead: 'تعزيزات الحيوانات الأليفة:', text: 'استخدم كل مهارات حيواناتك القتالية.' }],
+          chatTitle: 'قبل المعركة — تعزيزات المدينة والحيوانات الأليفة',
+          chat: ['قبل المعركة بـ 5 دقائق', 'تعزيزات المدينة:', 'منع الاستطلاع لمدة ساعتين', 'المستوى 1: الفتك، الهجوم، الدفاع، الصحة، هجوم العدو، دفاع العدو', 'لديك المستوى 2؟ استخدمه.', 'قادة الفرق: أضيفوا سعة الإرسال', 'تعزيزات الحيوانات الأليفة:', 'استخدم كل مهارات حيواناتك القتالية', 'قادة الفرق: أضيفوا وحيد القرن الحديدي']
+        },
+        it: {
+          title: 'Prima della battaglia',
+          when: 'Attiva tutto 5 minuti prima dell’inizio della battaglia. Va bene anche attivarlo proprio all’inizio: così i bonus durano di più dopo la battaglia.',
+          cityTitle: 'Bonus città',
+          how: 'Tocca la freccia sotto la tua foto profilo. In Bonus città resta nella scheda Guerre, tocca un bonus e poi Usa accanto al livello che vuoi.',
+          everyone: 'Tutti', leaders: 'Solo Capi Squadra',
+          buffs: ['Contro-ricognizione', 'Letalità truppe', 'Attacco truppe', 'Difesa truppe', 'Salute truppe', 'Attacco nemico', 'Difesa nemica', 'Capacità di schieramento'],
+          recon: 'Versione da 2 ore',
+          levels: 'Quale livello?',
+          lv1: 'Livello 1', lv1Facts: '10% per 2 ore · 2.000 gemme', lv1Note: 'Basta per tutti. Il più conveniente se devi comprarlo.',
+          lv2: 'Livello 2', lv2Facts: '20% per 12 ore · 20.000 gemme', lv2Note: 'Consigliato se lo hai già. Compralo solo se hai gemme in più.',
+          petTitle: 'Bonus animali',
+          petHow: 'Usa l’abilità di ogni animale da combattimento che hai. Non costa gemme e dura 2 ore. Si ricarica in 20 ore, quindi conservala per la battaglia.',
+          petNames: ['Leone delle caverne', 'Tigre dai denti a sciabola', 'Mammut', 'Gorilla del gelo', 'Roc titano', 'Camaleonte scaglie di gelo', 'Leopardo delle nevi', 'Scimmia delle nevi', 'Rinoceronte di ferro'],
+          petEffects: ['Attacco fino a +10%', 'Letalità fino a +10%', 'Difesa fino a +10%', 'Salute fino a +10%', 'Salute nemica fino a -5%', 'Difesa nemica fino a -10%', 'Marce più veloci, letalità nemica fino a -5%', 'Fino a +15.000 truppe per marcia', 'Fino a +150.000 truppe per raduno'],
+          step: 'Attiva la Contro-ricognizione da 2 ore e i sei bonus città da combattimento: livello 1, o livello 2 se lo hai. Poi usa le abilità dei tuoi animali da combattimento.',
+          stepLeader: 'Come Capo Squadra, attiva anche la Capacità di schieramento e usa il Rinoceronte di ferro.',
+          boost: 'I tuoi bonus finora', hint: 'Spunta ogni bonus quando è attivo nel gioco.', ready: 'Tutto pronto per la battaglia!', clear: 'Svuota la lista', on: 'Attivo', noScout: 'I nemici non possono spiare la tua città', see: 'Apri la mia lista',
+          stage: [{ lead: 'Bonus città:', text: 'Contro-ricognizione e tutti i bonus da combattimento attivi 5 minuti prima dell’inizio. I Capi Squadra aggiungono la Capacità di schieramento.' }, { lead: 'Bonus animali:', text: 'Usa tutte le abilità dei tuoi animali da combattimento.' }],
+          chatTitle: 'Prima della battaglia — Bonus città e animali',
+          chat: ['5 MINUTI PRIMA DELLA BATTAGLIA', 'BONUS CITTÀ:', 'Contro-ricognizione da 2 ore', 'Livello 1: Letalità, Attacco, Difesa, Salute, Attacco nemico, Difesa nemica', 'Hai il livello 2? Usalo.', 'Capi Squadra: + Capacità di schieramento', 'BONUS ANIMALI:', 'Usa tutti gli animali da combattimento', 'Capi Squadra: + Rinoceronte di ferro']
+        }
+      };
+
+      function getPrepLocale() {
+        return PREP_I18N[state.lang] || PREP_I18N.en;
+      }
+
+      function buildPrepChatMessage() {
+        var c = getPrepLocale().chat;
+        return {
+          id: 'msg-prep',
+          title: getPrepLocale().chatTitle,
+          content: [
+            '🔔 ' + c[0] + ' 🔔', '',
+            '💪 ' + c[1], '• ' + c[2], '• ' + c[3], '• ' + c[4], '• 👑 ' + c[5], '',
+            '🐾 ' + c[6], '• ' + c[7], '• 👑 ' + c[8]
+          ].join('\n')
+        };
+      }
+
+      /* Checklist: { b0..b7: 1 or 2 (buff level), p0..p8: 1 (pet skill used) }.
+         Kept on this device only, and cleared 12 hours after the last tick (the longest buff). */
+      var PREP_STORAGE_KEY = 'wos_foundry_prep_v1';
+      var PREP_KEEP_MS = 12 * 60 * 60 * 1000;
+      var PREP_LEADER_ITEMS = { b7: true, p8: true };
+      var prepTicks = loadPrepTicks();
+
+      function loadPrepTicks() {
+        var ticks = {};
+        try {
+          var saved = JSON.parse(localStorage.getItem(PREP_STORAGE_KEY));
+          if (saved && saved.ticks && Date.now() - saved.at < PREP_KEEP_MS) {
+            Object.keys(saved.ticks).forEach(function (key) {
+              var level = saved.ticks[key];
+              if (/^b[1-7]$/.test(key) && (level === 1 || level === 2)) ticks[key] = level;
+              if (/^(b0|p[0-8])$/.test(key) && level === 1) ticks[key] = level;
+            });
+          }
+        } catch (e) {}
+        return ticks;
+      }
+
+      function savePrepTicks() {
+        try {
+          localStorage.setItem(PREP_STORAGE_KEY, JSON.stringify({ at: Date.now(), ticks: prepTicks }));
+        } catch (e) {}
+      }
+
+      function togglePrepTick(key, level) {
+        if (prepTicks[key] === level) delete prepTicks[key];
+        else prepTicks[key] = level;
+        savePrepTicks();
+        renderPrepCard();
+        var btn = document.querySelector('#prepCard [data-prep-key="' + key + '"][data-prep-level="' + level + '"]');
+        if (btn) btn.focus({ preventScroll: true });
+      }
+
+      function prepPercent(i, level) {
+        return '\u2066' + (i === 5 || i === 6 ? '-' : '+') + (level * 10) + '%\u2069';
+      }
+
+      function renderPrepCard() {
+        var host = byId('prepCard');
+        if (!host) return;
+        var p = getPrepLocale();
+        var isLeader = !!state.selectedPlayer && state.selectedPlayer.role === 'Team Leader';
+        var check = '<svg class="prep-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg>';
+
+        function count(prefix, total) {
+          var done = 0;
+          var needed = 0;
+          for (var i = 0; i < total; i++) {
+            if (PREP_LEADER_ITEMS[prefix + i] && !isLeader) continue;
+            needed++;
+            if (prepTicks[prefix + i]) done++;
+          }
+          return { done: done, needed: needed, text: '\u2066' + done + ' / ' + needed + '\u2069' };
+        }
+
+        function levelButton(i, level, top, bottom) {
+          var on = prepTicks['b' + i] === level;
+          return '<button type="button" class="prep-level' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-prep-key="b' + i + '" data-prep-level="' + level + '" aria-label="' + escapeHtml(p.buffs[i] + ', ' + top + (bottom ? ', ' + bottom : '')) + '">' +
+            (on ? check : '') + '<span>' + escapeHtml(top) + (bottom ? '<b>' + bottom + '</b>' : '') + '</span></button>';
+        }
+
+        function buffRow(i) {
+          var buttons = i === 0
+            ? levelButton(0, 1, p.on, '')
+            : levelButton(i, 1, p.lv1, prepPercent(i, 1)) + levelButton(i, 2, p.lv2, prepPercent(i, 2));
+          return '<li class="prep-row' + (prepTicks['b' + i] ? ' is-on' : '') + '">' +
+            '<img src="' + PREP_IMAGES[PREP_BUFF_KEYS[i]] + '" width="44" height="44" alt="" />' +
+            '<div class="prep-name"><strong>' + escapeHtml(p.buffs[i]) + '</strong>' + (i === 0 ? '<span>' + escapeHtml(p.recon) + '</span>' : '') + '</div>' +
+            '<div class="prep-buttons">' + buttons + '</div></li>';
+        }
+
+        function petRow(i) {
+          var on = !!prepTicks['p' + i];
+          var name = p.petNames[i];
+          var label = name === PREP_PETS[i] ? name : name + ' · \u2068' + PREP_PETS[i] + '\u2069';
+          return '<li><button type="button" class="prep-pet' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-prep-key="p' + i + '" data-prep-level="1">' +
+            '<span class="prep-box">' + (on ? check : '') + '</span>' +
+            '<span class="prep-name"><strong>' + escapeHtml(p.petEffects[i]) + '</strong><span>' + escapeHtml(label) + '</span></span></button></li>';
+        }
+
+        function group(label, forLeaders, cls, list, make) {
+          return '<div class="prep-group"><span class="badge' + (forLeaders ? ' prep-leader' : ' badge-dark') + '">' + escapeHtml(label) + '</span>' +
+            '<ul class="' + cls + '">' + list.map(make).join('') + '</ul></div>';
+        }
+
+        var city = count('b', PREP_BUFF_KEYS.length);
+        var pets = count('p', PREP_PETS.length);
+        var ready = city.done === city.needed && pets.done === pets.needed;
+        var gains = PREP_BUFF_KEYS.map(function (key, i) {
+          var level = prepTicks['b' + i];
+          if (!level) return '';
+          return '<li>' + escapeHtml(i === 0 ? p.noScout : p.buffs[i]) + (i === 0 ? '' : ' <b>' + prepPercent(i, level) + '</b>') + '</li>';
+        }).concat(p.petEffects.map(function (effect, i) {
+          return prepTicks['p' + i] ? '<li>🐾 ' + escapeHtml(effect) + '</li>' : '';
+        })).join('');
+
+        host.innerHTML =
+          '<h3 class="section-title">' + escapeHtml(p.title) + '</h3>' +
+          '<p class="prep-when">' + escapeHtml(p.when) + '</p>' +
+          '<p class="body-text prep-hint">' + escapeHtml(p.hint) + '</p>' +
+
+          '<h4 class="prep-heading"><span>1. ' + escapeHtml(p.cityTitle) + '</span><span class="badge">' + city.text + '</span></h4>' +
+          '<div class="prep-how">' +
+            '<div class="prep-shot"><img src="' + PREP_IMAGES.path + '" width="380" height="215" alt="" /><span class="prep-ring"></span></div>' +
+            '<p class="body-text">' + escapeHtml(p.how) + '</p>' +
+          '</div>' +
+          '<div class="prep-group"><strong class="prep-levels-title">' + escapeHtml(p.levels) + '</strong>' +
+            '<div class="prep-levels">' +
+              '<div><strong>' + escapeHtml(p.lv1) + '</strong><b>' + escapeHtml(p.lv1Facts) + '</b><p>' + escapeHtml(p.lv1Note) + '</p></div>' +
+              '<div><strong>' + escapeHtml(p.lv2) + '</strong><b>' + escapeHtml(p.lv2Facts) + '</b><p>' + escapeHtml(p.lv2Note) + '</p></div>' +
+            '</div>' +
+          '</div>' +
+          group(p.everyone, false, 'prep-rows', [0, 1, 2, 3, 4, 5, 6], buffRow) +
+          group(p.leaders, true, 'prep-rows', [7], buffRow) +
+
+          '<h4 class="prep-heading"><span>2. ' + escapeHtml(p.petTitle) + '</span><span class="badge">' + pets.text + '</span></h4>' +
+          '<p class="body-text">' + escapeHtml(p.petHow) + '</p>' +
+          group(p.everyone, false, 'prep-pets', [0, 1, 2, 3, 4, 5, 6, 7], petRow) +
+          group(p.leaders, true, 'prep-pets', [8], petRow) +
+
+          (gains
+            ? '<div class="prep-boost"><strong>' + escapeHtml(ready ? p.ready : p.boost) + '</strong><ul>' + gains + '</ul>' +
+                '<button id="clearPrepBtn" type="button" class="btn-secondary">' + escapeHtml(p.clear) + '</button></div>'
+            : '');
+      }
+
+      /* Game pictures from the alliance's own screen recording */
+      var PREP_IMAGES = {
+        recon: 'data:image/webp;base64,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',
+        lethality: 'data:image/webp;base64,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',
+        attack: 'data:image/webp;base64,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',
+        defense: 'data:image/webp;base64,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',
+        health: 'data:image/webp;base64,UklGRjIJAABXRUJQVlA4ICYJAADQJQCdASpgAGAAPlUkjkUjoiEVW1YoOAVEsgBhXSAuT04zS8UHufwMZzbm+Zbzc/SxvLPoO9LnaSnE/9F4T+Sj2PKe77tRTsz/bcTe8i/o3+R4WUAH1g4pPsTrpFAPxSNCH1n7Bn8u/uqyNXiPEHbDU2liZ3P7n/6sXrC3pvGIcfeArT44LoQfxn36qCv1pQft61su26HLo9yD1iaItOjYZzENTn6RRKFhZEv/mJ24k/l1GiGddAZf81iVAqgD0LBk7jhDWcqoBwG/Zdv6Zu+lsxO8ulqIw4AGgHdUIhvxYRY2TXfm1Q2iqBEzzfjC/WjBG+bUAHjOwa4B5f7Zd/2Z0DEns9l8aPU2NbI2c+A9wAguDg6lAmOtiLVapktGZpWccZpxatyAJVwv5I37Y6bSV+mrw0p8gAD+/kRcxL6urJFVW5Ii6cEF+hQr4HeMEXTnM/V+pqYqowf9rICQwFjHBaS/ijIz5tRtmKuiba2S7BxaXyQcM0bh8vjj5jj/j3b75p0qe1rFOmlKoa668u6X3yWppBqxWFyZ4n122GKK8xTjHtJaxnoRkDad8+xeXQPDYHKyvPQEK5ZwL7QGpcSZx361qr93/6lsQpRgzurZ93IopUdmvCFQHtpupWzZoeISK+7b0WTxLw0p2C6D8LeQhsSyASlIZ0IOhDkah8DnEsieg6C5ilOeZ+MRgN3jWJQK+eOC09YIzM5OjDakHgnVm5+JxJPeQrBr2LwL1pC9/in196oQmbU8gRnSmq0mVPSS+FE7LS4X6m4o8r+TKs/0pJZSiv62GsT6XQeDJ6CHg7MUwL6ZFwzXVIj3L68g2ZyloWup8twxzl/+XTneZ2K+X0YPoonPBo928OA7fAAQZYfogIGccu4PXKC4mv/YXGZSCdbrI+HyPvn4rSn9mC/WnFl6QRMDcigIEr2fcV2Q+FnozZoYj/+lZTPjoG693eL8eQACy3FZl2t55h4/QsjdH7yiREtoYXDr5pjdEizUyMu23rWy+ohWjh4k+/e7I9pdZ1rn9+EGOffBnKnxNQlCleh/wHj3RtEtpXljYRJsb5Rwd8XSIrySGkAL7fM8G6/q7XRWGbTZgGuexqSSrU48mV7A7HCHxT+0ZlzPKVstWrxr3HoYj4IwM0rot6fEWlA1y6T7PAvpwLPaeEDWY3/xa7Fa6ehl8WzxgOK7P3f9YFnjyAxE1U0hZAHGCD9j3VaFk7wn0WsWAw01vLrvr3J+aKO2OT1m473/5BGKANBUmRmv8hP06N4ow9HVrdhpRJAjHLI9vrablIo6RkJjDB2SGiUzuiP3P/LC61Jf5mJXgQJzLciSFDoHP3QoTMOdTOvBq7oN7y4/Dfg56kUdw6YXjqfmp/Bk7RwOBQfNP8uWpDK4iqSGcAh0QCaCEX6NUISzX9ixDZuiZfzXR9ipznxBuNnhPtoIDaV4lFzNXN8wF8zyLtzY8+JbrIRPrDqSgl1nm6IUpuTnazXY2TcWXhqxVFRKEb+9EXC6HE72PiopVvBoVlfHrAGija/6foYYWJfvEGv3Vrmsk5PFMYJQlJi6OMaURRIOCdmL0mTPQAmhTKi7PYDsv0WLIHx8g4J3sfWfH/BCkgaxSE5K8EQ/L5plJv/C90TI/d6ppkfhxn+5bC5Ch8/2a8zRmVyJjWlgrDraWJo9PeUHSTs8h8geM9KBjB/7d13n4FB0dxquDG1De/w2HdyWncOqx9xtcsHO1dJfvk5BzM1C81Tooc8qb+5hzfUTEFwOD+cr0cLG4Hf1wBjyS7utAMgoEnZKxGVf1uu4Bpkhs2PFo3pY/KjDywPrxhpiLz+AxthfgNlEzKhkcsdj8GtEoQ9oxh35Lne/5XpP+bWM9mKbH8kRcaOz/f0qlm7NQs5qHU74Wq20rsbHJSWF+Q2DOHZ4otxHSk/dlzVpVAW0mdPbNA2OjIfw3ZppE+kiMuOTJUsxM+ARvdaNVXz47iU9PhMND9uOTjJ93uHpuK+XnhtN7Sa3E75QLB0V2i300lqNB76vCrpDBb0j5TUdj5i+1n7Uak08rpmJZj22tGxbahMmXf1Z/mUxHLb3efm2hZqrzsTa+1+1mI3W9EyEv6ha4BSeLYp2HfQ0gh/R9Hbyl/nxhNA2OaaQbeUgejq4+scyt/Ade/0rh36WAGm+7ylCsPXFC9vK6EJy0OeLnFXx3zy2nf/7U16wGo7oq+FjxY1Ampl61iBPREI2NEDFZ+ikRdzKrI+vpMSaI6MBOO1gN+soz29yD9PTBSavlzle/Zds6Cn9ZdbZnF9Mf6nNy4lmPfv3NdbSLQzByZKol9POvUXq0a9GZ7V4d057UlHXmCucUC1G/iVAqGAk0YdKs6hoBjopvlDkgCG4DEN/J7asjfRn+fHVY4LCmLtL03hxeQE2nyZeAIC0Ot1c/GgrNTvQzv1XTKD+njtkL9H4kki7lj/gJf5Y4sf3iHtUeYVlKVfu3ogoPEWrlm+IXIMCGXu/znk0FzTCzt6ZpCU08Yv3aWVpAUU59XY43hDTL6z65l2azOUCSnaFEC3mp8gOPI01iUxIV6IvvBbjik3ic3CZc4AAXz5o60upVPgTOUaN/g7QtH4MSaeAYeY2PLfgz2AP3DoEtAKaKjRSHM/bzfFdAHGboyod3fUqhuQ2TlqLqw3T9hmIsqFMloDFoPFBQiTTTBtJbz1wP8dXX3Y3Fiu6D2EjXhaYmC6nPn9bdSHndiYyOo4QhYLD3HGCpVW/lE2EOX9x3lvFIbcDel1DzHSohN/ineGYyN6AWsv0CODx5Ds9asTJC1NsElHUmNcQdRn4wbvHh1KPhdwwZ+JQAgiNn1dAXiG5eBPNy4DoYZy56GAPbe3mxHB34+rD1RLKkjPXQ2tqEkRdvYW962NIzI+INJJ3HGF/4e5csp2X67g9c7eWs+B4mvsvs3+rlTbzSH38rjSw5d/wv0W5xzwAZ2xP1GMzH9d/5i7xFs02Z0jgUfbUgVFcXyBlNSpcCGjnrDILc8sbzbw0bszT/lw19/ke5DW00Y7+JmNySEc6Gh74D5nKQJ3o1/NtftGmKEPuV2JDob0pdlevZ4OneWs4KZRPI9OHSRu4ZAewVvchDO6lpbSfInUN1+opYGrWHQpZPyAAAA==',
+        enemyAttack: 'data:image/webp;base64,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',
+        enemyDefense: 'data:image/webp;base64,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',
+        capacity: 'data:image/webp;base64,UklGRigJAABXRUJQVlA4IBwJAAAwJwCdASpgAGAAPlUijkUjoiEWPAV0OAVEsQBiaxNfL5Plk/zX9M4mwzfbtkh9UX6E9gD9U+lz5gPN29Kn+J9HbqYd5lnzvOb76lE3DfUL+JxT/E/UC9e8FDZT0AvY/7r/veNTuV+L0oDeKpoV+nfYR/YD/pKP5iOuprNrNF+KIwW4gzjkbl/V0C5EXN/h8u5rBC4DSu1GtNe/Q+5DN9YuiTF29Ij0aVRsmP3ceWZxhdaV4JU4pVzvucrb3MbhBGHO/mGE9theXyNvd3yR5o+a82HXqFYZSIubH5h1rGdYiSOaVM/TK+4e0rG6YhNmZkokbKZFNPSXH7x1g+1CEZKJBW2fcF6zidN1fnPTpxsG+gyklsmY3hJu/v7omx25Iw5aPyia8n55v/jdKU2XSx00zt229EQNPAyJdLOrampdq1AAAP7+EEZ3hfGnn5raYZvULJXBx9AcdXiBekL01HvxVphro1JEaQWkXq9lEa9BwNwcvUi/o+TtfiGPvZxHFVS8jEPyhMC67mupGe5OpN+LJ8WLNwjrto5yYpR4CwymMZ66m+4J89ExT/EV50wv6mwGA6ItbwN5YsT7Hi787+ZAU8Fvxxb3e5z/6aoV6mewKx/caBqDSoJugCeuB/Pa/ljskhbP8c8H+8TKBuwG6HDuL9NgkXh3jy1VnWX2Nosap+Ynh7/bGg8aHGIklFEBU+6mAcuox+3jwmwxw+1CfCKQfipk0/1okyWwwaEXvjhVeX6LhFzoc3NPMGWX2fGw+GvSG5zRLfxXlG/G0SIf2txNiWuCj1FPvLTa/+AdmXGnLMlbuLdJar6JC7ccDtAdu/s/MGCzM8qyXbH2gvRmsi1xYn5e0yL29aV5grOvvjkhmqAyw5LKeZAWZs/CDrxvTrjBaN4Bn7BBI1OgFd+UtitZInPLjNX37mWGkWj0kO5pLCZQQFJWm9lyt3A1X7Zlg43sEW5/sQ7U39QE+Gl42/KfrYJljd/rfadgLisI/wv9z2712j8kIfs5yYH9z5znG4u4n9ItPzq8siUpEYEw84a5pHB0rqSvxyHInsvktjOq+bL4XhGWFTUmwilXC8o+i6/B1HuKdCTSBXD3CueSvQ7Q8L9n5e2egez6+k1YNmTiuU6ic56rqy0IlegJvgNfrRFMvafCIXGCdNMaszfI7ov4gOoLMP8gHc44MVlTmWefuuKQFZ+dCuL5IB1dtEm89+ufaSQomd6myBHku3bJRJe01eIFO0x/Bi+nNyWOwTQyIv/T9fakEn32+wRmhUkPfriAWCukMrUQH5GG71fs4gtADLdchzniZzOOR5qfS5zkCx3/Vz3DQiH7I2jlDKukc7lSVJKDiIPzbdmNzo4eoNFRsRMITFc/EdolRJMDPfYsTwcfgQSWAkBwfG3Gf91gMkeyJ+J3YTGD0RbM25SuGCxmcyylZJ5dxiYYOvrvFwyscnVIeWTnRh2ByzycH3py//Xl+FX5NSz6/FnQK7h6Y777DVui/VXyUDSx7euW7Ksw9WQUSBEM94uhbZ9ymoeSw4klstoEvfSeHcW7A/RrlnYJ4Yh1cVNQKca/+Qb2t074wW2Ihi+RHKWtB3exCgwSyDADRuhAe4uCsJlJ1QVCKtaKt+m++ZJgj4/3/SO1oI9e8a6Xe/CwO3O50zqK/fcC9xd4ZcMxaRGLJT2fOmRlW9J9uoXRI/2WQeckwHIw1bqtVVIxyXw7D/xv/4RTniWLYMFKa1Cv4De1yHbLxan2sMQZiJQpIInrKxJJc1HlGc85hiZ3XMIlBGsAb9Ioe7gK6bfrb4Lrf4+DgBuiHU7m44BwENH5Txk4tGPgDxnjKU9LKDML2lq+d30VxOSFTN/p957ysVjvtcxX8an/1bDhbNBfHDl87Kca/U/coqY3ea8gIC0sr+MRxtlrn5zhufyE+adF6wYlh4lzuE6E5uWUgXSsHqpsPxZYl9ybwKBVtXgimehhfZAipe07npQ2nB3cv/PJ3Jgs0OXFq3ryHD3Q2ZgKtsPfQAXYuYDBpwQ5J5XeEOIS/rZdVwAKZomVn+quBJlW/9+qp2eJZPIoErdo4hW3bKr9yFZUjq4LDw0ld+25uJlo/32KpYQxCuVk9LzUygvf2IqIfJszvbfZavPeOTrMn2fAjKk0TVUprczl5RI3sav5ZMQVnPkp76xjiCJJ2LEoXEDARKtr/LgSHNTUTANU2z3Bc5nc/N0qFAN9WLQsD2intwIfyx3GrWkGFJlLfNgVssUwF9l77Jg91fqq9OGvOGdvJE5igqmXTvtbi7C7F0K5RRV2pH0xTeIJZIVOZjYogIlfFVnMro+2mRiFRJI1FaZo07f6g4OXE3nlkU6vX+ZbBLW+EXv5zYOr1/4jGD4KFggwpDXW+W0Nclqo1vgUwpF+38U42jQYe6Xx4hcilq2bGXsKUFwZfccFo4steJIkrh4zoGps1af353NteHL2Vba8GLUp5nub793DUJpbPlCxETmu9Nncb6aa/CyOfjgmN8PliBZYaVtrUoxcK1oPb+rhqPrXpJbGa/5n7RiRkn5x/6Yy3PHTWsvbropU5Fw+b7P9rPYms5mGE+ugOvj4vD2B+Tj7oIPTEjDgBPXzxzhRK6wLD5KcnJz93bbu5b2SfcqeRKQ8z41o4ooYusp75xP79EJL0EU8F4t7t2nqiol9RSzoEmX1cRn/ZqcPhYfFvszKTtsu5j6y3h5EPol/Go7ELy13Ue1Fo4rW38FzHPPJtX8XNn+G28gR9fTXX1An+uioAgX7R8d/mI2Zt9yfUQenmgvuP5RFtWEQokGs/wgdqzCWRgs7WSDMJh3cqi2XbNSTD0r2jFND/VdDcNWWKaZFTq3JMMxajTqeChSffr/k1iAKH5K8NW9vADtBlHzZBD9SrVjJUJsx+QLyc7oXakaoQ5Mt719lwWdpxbOmmJzMIiphAZSap26uLi4is0qfbH8mDrCcB4/8rHRFLPrdUSOVnlIJ5tlxiIyi3rk+hNJZphNrqLPaTVtO8h6bLOO9elaYllsftpb7jnn3lUH7H9WQenPzI5LF1FMOAyTOXynBSe4QWpQA7+IkwlqyT1JOd5RmSjIbSnT5ZTHhhQO1S+11gjtq/crKHaAA',
+        path: 'data:image/webp;base64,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'
+      };
 
       function getChatLocale() {
         return CHAT_I18N[state.lang] || CHAT_I18N.en;
@@ -5063,6 +5596,17 @@
         }
       }
 
+      /* Scrolls only our own viewport: scrollIntoView would also move the Google Site around it */
+      function scrollToPrepCard() {
+        var vp = byId('scrollViewport');
+        var card = byId('prepCard');
+        var chrome = document.querySelector('.sticky-chrome');
+        if (!vp || !card) return;
+        var top = vp.scrollTop + card.getBoundingClientRect().top - vp.getBoundingClientRect().top - (chrome ? chrome.offsetHeight : 0) - 12;
+        if (vp.scrollTo) vp.scrollTo({ top: top, behavior: 'smooth' });
+        else vp.scrollTop = top;
+      }
+
       function copyTextSafe(text, id) {
         var success = false;
         try {
@@ -5292,6 +5836,8 @@
           }).join('');
         }
 
+        renderPrepCard();
+
         if (!planContainer) return;
 
         if (!state.selectedPlayer) {
@@ -5317,6 +5863,7 @@
         if (p.power) metaLine += ' · ' + escapeHtml(t('troopPower')) + ' <strong>' + formatNumber(p.power) + '</strong>';
 
         var looterBullets = t('looterBullets') || I18N.en.looterBullets;
+        var prep = getPrepLocale();
 
         planContainer.innerHTML =
           '<div class="card card-strong" style="display:flex; flex-direction:column; gap:14px;">' +
@@ -5352,6 +5899,11 @@
               : '') +
 
             '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div class="plan-step">' +
+                '<div class="eyebrow">' + escapeHtml(prep.title) + '</div>' +
+                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(prep.step) + (isLeader ? ' <strong>' + escapeHtml(prep.stepLeader) + '</strong>' : '') + '</p>' +
+                '<button id="seePrepBtn" type="button" class="btn-secondary" style="margin-top:8px;">' + escapeHtml(prep.see) + '</button>' +
+              '</div>' +
               '<div class="plan-step">' +
                 '<div class="eyebrow" style="color:' + meta.color + ';">' + escapeHtml(t('phase1Eyebrow')) + ' — ' + escapeHtml(groupLabel) + '</div>' +
                 '<p class="body-text" style="margin-top:4px;">' + escapeHtml(steps.p1) + '</p>' +
@@ -5908,7 +6460,7 @@
 
       function getLocalizedChatMessages(legion) {
         var strategyMsgs = getChatLocale().strategy || STRATEGY_MESSAGES;
-        return strategyMsgs.concat(buildRosterMessages(legion));
+        return [buildPrepChatMessage()].concat(strategyMsgs, buildRosterMessages(legion));
       }
 
       function renderChatMessages() {
@@ -6140,6 +6692,21 @@
           applySector(meta ? meta.sectorKey : 'full');
           renderChrome();
           scrollToTopSmooth();
+          return;
+        }
+        if (target.closest('#seePrepBtn')) {
+          scrollToPrepCard();
+          return;
+        }
+        var prepBtn = target.closest('[data-prep-key]');
+        if (prepBtn) {
+          togglePrepTick(prepBtn.getAttribute('data-prep-key'), Number(prepBtn.getAttribute('data-prep-level')));
+          return;
+        }
+        if (target.closest('#clearPrepBtn')) {
+          prepTicks = {};
+          savePrepTicks();
+          renderPrepCard();
           return;
         }
         if (target.closest('#clearPlanBtn')) {
