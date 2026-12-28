@@ -1816,7 +1816,7 @@
           personalPlanEyebrow: 'Your Personal Battle Plan',
           troopPower: 'Troop Power',
           yourTeamLeader: 'Your Team Leader:',
-          youAreLeader: ' (That is you — start rallies for your team!)',
+          youAreLeader: ' (That is you — start rallies for your team.)',
           groupRallyPartner: 'Group Rally Partner:',
           groupRallyPartnerNote: 'in Phase 1, join any rally within',
           orWord: 'or',
@@ -1831,7 +1831,16 @@
           phase2Eyebrow: 'Phase 2 (Minute 15) — Imperial Foundry Opens',
           phase3Eyebrow: 'Phase 3 (Minute 30) — Weapon Workshops & Finish',
           phase3Looter: 'Prioritize sending March 3 to collect dropped Arsenal Points at Weapon Workshops and grab flying Bullet Stashes, while keeping your main squad ready to help defend.',
-          phase3Normal: 'Send March 3 to gather at Weapon Workshops and collect dropped points. Defenders stay inside held buildings — do not leave to gather!',
+          phase3Leader: 'Watch the score gap. In a close battle (up to 25K gap), Imperial Foundry gives no end-of-match bonus — scout enemy buildings with high built-up Arsenal Points and weak defense, rally to flip them (slashes their score + drops Bullet Stashes), and protect our long-held buildings from heavy point losses.',
+          phase3Normal: 'Send March 3 to gather at Weapon Workshops and collect dropped points. Defenders stay inside held buildings — do not leave to gather. In a close battle (≤ 25K gap), join leader rallies on vulnerable high-point enemy buildings immediately.',
+          closeBattleTitle: 'Phase 3 Close-Battle & Reinforcement Playbook (≤ 25K Gap)',
+          closeBattleBullets: [
+            { lead: 'No End-of-Match Foundry Bonus:', text: 'Holding Imperial Foundry at 00:00 gives no extra bonus — built-up Arsenal Points inside buildings decide close battles.' },
+            { lead: 'Cross-Team Reinforcement (Phase 2 & 3):', text: 'Phase 1: reinforce your own Team/Group buildings. From Phase 2 onward, team borders drop — anyone (e.g., Team A) can and must reinforce any threatened building (even Team C or D) on time.' },
+            { lead: 'Smart March Speedups & Garrison Heroes:', text: 'Use March Speedups immediately when a garrison is at critical health with open slots. If the garrison is full and an enemy rally is incoming, do not speed up early — time your march to land right after the rally hits so troops enter cleanly instead of bouncing back on a long return trip. Priority is Sergey or Patrick (60/20/20); if both are already garrisoned, send Bear Trap / offensive buff heroes rather than no hero.' },
+            { lead: 'Prevent Heavy Point Losses & Instant Retake:', text: 'Losing a long-held building can cost a massive amount of points at once. Defenders never leave to gather — if we lose one, rally to retake it immediately while Looters grab dropped Bullet Stashes.' },
+            { lead: 'Leaders Hunt Vulnerable High-Point Targets:', text: 'When within 25K points, Team Leaders scout enemy buildings with huge built-up points and thin garrisons — flipping one slashes their score AND scatters Bullet Stashes for our Looters.' }
+          ],
           foundryPlansTitle: 'Imperial Foundry Plans & Marches',
           planA: 'Take Imperial Foundry at minute 15. Hold Prototypes & Repair Facilities.',
           planB: 'Take Imperial Foundry in the last 10 minutes. Hold Prototypes & Repair Facilities.',
@@ -1911,7 +1920,7 @@
           cardCTitle: 'Defending Held Buildings',
           cardCSub: '<strong>Garrison Joiner:</strong> Sergey or Patrick',
           garrisonHero: 'Garrison Hero: Sergey or Patrick',
-          sergeyWhy: 'Why this works: Sergey reduces incoming damage and Patrick boosts squad health. Sending 60% Infantry fortifies your frontline to absorb heavy enemy rallies.',
+          sergeyWhy: 'Why this works: Sergey reduces incoming damage and Patrick boosts squad health (60% Infantry fortifies the frontline). Priority is Sergey or Patrick; if both are already garrisoned elsewhere, send your Bear Trap / offensive buff heroes — an offensive buff is better than no hero.',
           cardDEyebrow: 'Card D — March Allocation Guide',
           cardDTitle: 'Marches 1 to 6',
           cardDSub: 'Keep your squads organized so rallies fill fast and held buildings are never left empty.',
@@ -1935,7 +1944,7 @@
           charsWord: 'chars',
           lineBreaksWord: 'line breaks',
           copyBtn: 'Copy Message',
-          copiedBtn: 'Copied!',
+          copiedBtn: 'Copied',
           stagePills: ['Pre-Battle', 'Phase 1: Opening', 'Phase 2: Center Push', 'Phase 2: Consolidation', 'Phase 3: Workshops'],
           stageTitles: ['Pre-Battle Setup', 'Phase 1 — Opening Capture', 'Phase 2 — Part 1: Center Push', 'Phase 2 — Part 2: Center Consolidation', 'Phase 3 — Weapon Workshops & Finish'],
           stageBullets: [
@@ -1962,13 +1971,14 @@
               { lead: 'Second Teleport Wave:', text: 'Once Team A & Team C settle, Team B & Team D teleport center (1-by-1).' },
               { lead: 'Group 1 Defense:', text: 'Team A & Team B hold Imperial Foundry, Prototype 1, Munitions Warehouse, Repair Facility 1, and Repair Facility 3.' },
               { lead: 'Group 2 Defense:', text: 'Team C & Team D hold Imperial Foundry, Prototype 2, Repair Facility 2, and Repair Facility 4.' },
-              { lead: 'Garrison Rule:', text: 'Never leave a held building empty — use Sergey or Patrick (60/20/20) for defense.' }
+              { lead: 'Cross-Team Reinforcement & Speedups:', text: 'No team limits from Phase 2 onward — any team (e.g. Team A) reinforces any threatened building (even Team C/D). Prioritize Sergey/Patrick (60/20/20), or Bear Trap heroes if both are garrisoned. Speed up immediately if health is critical; if full vs an incoming rally, land right after impact so troops enter instead of bouncing back.' }
             ],
             [
-              { lead: 'Weapon Workshops:', text: 'Send March 3 (spare squad) to gather at Weapon Workshops and collect dropped points.' },
-              { lead: 'Defenders Hold Firm:', text: 'Defenders stay inside held buildings — do not leave to gather!' },
-              { lead: 'Looters Stay Alert:', text: 'Watch Group rallies and teleport immediately on captures to collect flying Bullet Stashes.' },
-              { lead: 'Final Push:', text: 'Keep Imperial Foundry reinforced until the timer hits zero.' }
+              { lead: 'Close Battle (≤ 25K Gap):', text: 'Imperial Foundry gives no end-of-match bonus. Watch the score gap and focus on built-up Arsenal Points inside buildings.' },
+              { lead: 'Hunt Vulnerable Enemy Buildings:', text: 'Team Leaders scout enemy buildings with high built-up points and weak defense — flipping one slashes their score and drops Bullet Stashes.' },
+              { lead: 'Prevent Heavy Point Losses:', text: 'Defenders never leave our long-held buildings to gather. If we lose a high-point building, rally to retake it immediately.' },
+              { lead: 'Looters & Bullet Stashes:', text: 'Watch rallies on high-point buildings and teleport immediately on capture to grab flying Bullet Stashes before the enemy.' },
+              { lead: 'Weapon Workshops (March 3 Only):', text: 'Send only March 3 (spare squad) to gather at Weapon Workshops — keep main squads ready to rally or defend.' }
             ]
           ],
           teamSteps: {
@@ -2029,7 +2039,7 @@
           personalPlanEyebrow: '나의 개인 전투 작전',
           troopPower: '부대 전투력',
           yourTeamLeader: '소속 팀장:',
-          youAreLeader: ' (본인입니다 — 팀 집결을 시작하세요!)',
+          youAreLeader: ' (본인입니다 — 팀 집결을 시작하세요.)',
           groupRallyPartner: '그룹 집결 파트너:',
           groupRallyPartnerNote: '1페이즈에서는 같은 그룹 내 모든 집결에 참여하세요:',
           orWord: '또는',
@@ -2044,7 +2054,16 @@
           phase2Eyebrow: '2페이즈 (15분) — 왕립 무기공장 개방',
           phase3Eyebrow: '3페이즈 (30분) — 무기 작업장 & 마무리',
           phase3Looter: '3행군으로 무기 작업장의 드롭 포인트를 우선 수집하고 탄약 상자를 확보하되, 주력 부대는 수비 지원 준비를 유지하세요.',
-          phase3Normal: '3행군으로 무기 작업장 포인트를 수집하세요. 점령 건물 수비 인원은 채집하러 나가지 말고 내부를 지키세요!',
+          phase3Leader: '점수 차이를 주시하세요. 접전(25K 이하 차이)에서는 무기공장 최종 점령 보너스가 없으므로, 누적 포인트가 많고 수비가 약한 적 건물을 찾아 집결로 탈취(적 점수 삭감 + 탄약 상자 획득)하고 아군 장기 보유 건물의 대량 포인트 손실을 막으세요.',
+          phase3Normal: '3행군으로 무기 작업장 포인트를 수집하세요. 점령 건물 수비 인원은 채집하러 나가지 말고 내부를 지키세요. 접전(25K 이하 차이)에서는 고포인트 적 건물에 대한 팀장 집결에 즉시 참여하세요.',
+          closeBattleTitle: '3페이즈 접전 & 지원 수비 전략 (25K 이하 차이)',
+          closeBattleBullets: [
+            { lead: '무기공장 종료 보너스 없음:', text: '종료 시점에 왕립 무기공장을 점령해도 추가 보너스는 없습니다. 접전은 건물에 누적된 병기 포인트로 결정됩니다.' },
+            { lead: '팀 구분 없는 지원 (2·3페이즈):', text: '1페이즈는 소속 팀/그룹 건물을 지원합니다. 2페이즈 이후에는 팀 제한이 없으므로 A팀원도 위험한 C·D팀 건물을 즉시 지원해야 합니다.' },
+            { lead: '스마트 행군 가속 & 수비 영웅:', text: '수비 체력이 위급하고 자리가 비어 있으면 즉시 행군 가속으로 충원하세요. 반대로 주둔이 가득 찬 상태에서 적 집결이 올 때 미리 가속해 먼저 도착하면 튕겨 돌아오느라 복귀 시간이 길어지므로, 적 집결 타격 직후에 도착하도록 타이밍을 맞춰 바로 들어가게 하세요. 세르게이/패트릭(60/20/20)이 우선이며, 둘 다 이미 주둔 중이면 영웅 없이 보내기보다 곰 사냥(공격 버프) 영웅을 보내세요.' },
+            { lead: '대량 손실 방지 & 즉시 탈환:', text: '오래 보유한 건물을 빼앗기면 한 번에 막대한 포인트를 잃게 됩니다. 수비대는 자리를 비우지 말고, 빼앗기면 즉시 집결 탈환 + 루터 탄약 상자 회수를 동시에 진행하세요.' },
+            { lead: '팀장: 취약한 고포인트 적 건물 공략:', text: '점수 차가 25K 이내면 팀장은 누적 포인트가 많고 수비가 약한 적 건물을 찾아 집결로 탈취해 적 점수 삭감 + 탄약 상자 이중 역전을 노립니다.' }
+          ],
           foundryPlansTitle: '왕립 무기공장 플랜 & 행군 배분',
           planA: '15분에 왕립 무기공장 점령. 무기 시험장과 무기 정비소 유지.',
           planB: '종료 10분 전 왕립 무기공장 점령. 무기 시험장과 무기 정비소 유지.',
@@ -2124,7 +2143,7 @@
           cardCTitle: '점령 건물 수비',
           cardCSub: '<strong>수비 참여:</strong> 세르게이 또는 패트릭',
           garrisonHero: '수비 영웅: 세르게이 또는 패트릭',
-          sergeyWhy: '이유: 세르게이는 받는 피해를 줄이고 패트릭은 체력을 높입니다. 방패병 60%로 강력한 적 집결을 버텨냅니다.',
+          sergeyWhy: '이유: 세르게이는 받는 피해를 줄이고 패트릭은 체력을 높입니다(방패병 60%). 세르게이·패트릭이 우선이지만, 둘 다 이미 다른 건물에 주둔 중이라면 영웅 없이 보내기보다 곰 사냥(공격 버프) 영웅을 보내는 편이 훨씬 유리합니다.',
           cardDEyebrow: '카드 D — 행군 배분 가이드',
           cardDTitle: '1 ~ 6행군 운용법',
           cardDSub: '집결을 빠르게 채우고 점령 건물이 비지 않도록 행군을 역할별로 나누세요.',
@@ -2148,7 +2167,7 @@
           charsWord: '자',
           lineBreaksWord: '줄바꿈',
           copyBtn: '메시지 복사',
-          copiedBtn: '복사됨!',
+          copiedBtn: '복사됨',
           stagePills: ['전투 준비', '1페이즈: 초반 점령', '2페이즈: 중앙 진출', '2페이즈: 중앙 집결', '3페이즈: 무기 작업장'],
           stageTitles: ['전투 전 준비', '1페이즈 — 초반 거점 점령', '2페이즈 — 1차: 중앙 진출', '2페이즈 — 2차: 중앙 합류 및 수비', '3페이즈 — 무기 작업장 & 마무리'],
           stageBullets: [
@@ -2175,13 +2194,14 @@
               { lead: '2차 중앙 합류:', text: 'A·C팀 자리 잡은 후 B팀과 D팀이 순차적으로 중앙 텔레포트합니다.' },
               { lead: '1그룹 수비:', text: 'A·B팀은 왕립 무기공장, 무기 시험장 1, 무기고, 무기 정비소 1·3을 유지합니다.' },
               { lead: '2그룹 수비:', text: 'C·D팀은 왕립 무기공장, 무기 시험장 2, 무기 정비소 2·4를 유지합니다.' },
-              { lead: '수비 원칙:', text: '점령 건물을 비우지 말고 세르게이/패트릭(60/20/20)으로 방어하세요.' }
+              { lead: '팀 통합 지원 & 행군 가속:', text: '2페이즈부터는 팀 구분 없이 누구나 위험한 아군 건물(예: A팀→C팀 건물)을 지원하세요. 세르게이/패트릭(60/20/20) 우선, 이미 주둔 중이면 곰 사냥 영웅을 보냅니다. 체력이 위급하면 즉시 가속하고, 만석 상태에서 적 집결이 오면 튕겨 돌아오지 않게 타격 직후 도착하도록 맞추세요.' }
             ],
             [
-              { lead: '무기 작업장:', text: '3행군(여유 부대)을 무기 작업장에 보내 드롭 포인트를 수집합니다.' },
-              { lead: '수비대 사수:', text: '수비 인원은 절대 건물을 비우고 채집하러 나가지 마세요!' },
-              { lead: '루터 집중:', text: '그룹 집결을 주시하고 점령 즉시 텔레포트해 탄약 상자를 획득하세요.' },
-              { lead: '최종 방어:', text: '종료까지 왕립 무기공장 지원을 유지합니다.' }
+              { lead: '접전 (25K 이하 차이):', text: '왕립 무기공장에는 종료 보너스가 없습니다. 점수 차이를 보고 건물 내 누적 병기 포인트에 집중하세요.' },
+              { lead: '취약한 적 건물 공략:', text: '팀장은 누적 포인트가 많고 수비가 약한 적 건물을 찾아 집결합니다 — 점령 시 적 점수가 깎이고 탄약 상자가 떨어집니다.' },
+              { lead: '대량 포인트 손실 방지:', text: '장기 보유 건물 수비대는 절대 채집하러 나가지 마세요. 빼앗기면 즉시 집결로 탈환해야 합니다.' },
+              { lead: '루터 & 탄약 상자:', text: '고포인트 건물 집결을 주시하고 점령 즉시 텔레포트해 적보다 먼저 탄약 상자를 확보하세요.' },
+              { lead: '무기 작업장 (3행군만):', text: '3행군(여유 부대)만 무기 작업장으로 보내고, 주력 부대는 집결·수비 태세를 유지하세요.' }
             ]
           ],
           teamSteps: {
@@ -2242,7 +2262,7 @@
           personalPlanEyebrow: 'あなたの個人作戦プラン',
           troopPower: '部隊総力',
           yourTeamLeader: 'チームリーダー:',
-          youAreLeader: ' (あなたがリーダーです — 集結を開始してください！)',
+          youAreLeader: ' (あなたがリーダーです — 集結を開始してください。)',
           groupRallyPartner: 'グループ集結パートナー:',
           groupRallyPartnerNote: 'フェーズ1は同じグループ内のどの集結にも参加できます:',
           orWord: 'または',
@@ -2257,7 +2277,16 @@
           phase2Eyebrow: 'フェーズ2 (15分) — 王室兵器工場開放',
           phase3Eyebrow: 'フェーズ3 (30分) — 武器工房 & 終盤戦',
           phase3Looter: '第3部隊で武器工房のドロップポイントや弾薬箱の回収を最優先しつつ、主力部隊は防衛支援に備えてください。',
-          phase3Normal: '第3部隊を武器工房へ送ってポイントを回収してください。防衛担当は占領施設から出ずに死守！',
+          phase3Leader: '点差を常に確認しましょう。接戦（点差25K以内）では王室兵器工場の終了時ボーナスはありません。ポイントが多く防衛の薄い敵施設を探して集結で奪取し（敵減点＋弾薬箱獲得）、自軍の長期占領施設を死守して大きな失点を防ぎましょう。',
+          phase3Normal: '第3部隊を武器工房へ送ってポイントを回収してください。防衛担当は占領施設から出ずに死守しましょう。接戦（点差25K以内）では、高ポイントの敵施設へのリーダー集結に即参加しましょう。',
+          closeBattleTitle: 'フェーズ3 接戦＆増援戦略（点差25K以内）',
+          closeBattleBullets: [
+            { lead: '兵器工場の終了ボーナスなし:', text: '終了時に王室兵器工場を保持しても追加ボーナスはありません。接戦は施設に蓄積された兵器ポイントで決まります。' },
+            { lead: 'チーム横断の増援（フェーズ2・3）:', text: 'フェーズ1は自チーム・自グループの施設を増援。フェーズ2以降はチーム制限なし — Aチームでも危機にあるC・Dチームの施設へ迷わず増援してください。' },
+            { lead: '賢い行軍加速＆防衛英雄の優先順位:', text: '防衛兵力が危険水準で空きがある時はすぐ行軍加速で補充しましょう。満員状態で敵集結が迫る時に早く加速しすぎると入れずに長い帰還になるため、敵集結の着弾直後に合わせて確実に駐屯させてください。セルゲイ/パトリック(60/20/20)が最優先ですが、両方とも駐屯中なら英雄なしではなく熊狩り用の攻撃バフ英雄を送りましょう。' },
+            { lead: '大きな失点防止＆即奪還:', text: '長期占領施設を失うと一気に大量のポイントを失います。防衛は離れず、奪われたら即集結で奪還＋ルーターが弾薬箱を回収します。' },
+            { lead: 'リーダーは脆弱な高ポイント敵施設を狙う:', text: '点差25K以内なら、蓄積ポイントが多く防衛の薄い敵施設を集結で奪取し、敵減点＋弾薬箱の二重逆転を狙います。' }
+          ],
           foundryPlansTitle: '王室兵器工場プラン & 部隊配分',
           planA: '15分で王室兵器工場を占領。武器試験場と武器修理工場を維持。',
           planB: '残り10分で王室兵器工場を占領。武器試験場と武器修理工場を維持。',
@@ -2337,7 +2366,7 @@
           cardCTitle: '占領施設の防衛',
           cardCSub: '<strong>防衛参加:</strong> セルゲイまたはパトリック',
           garrisonHero: '防衛英雄: セルゲイまたはパトリック',
-          sergeyWhy: '理由: セルゲイは被ダメージ軽減、パトリックはHP上昇効果を持ちます。盾60%で敵の強力な集結を防ぎます。',
+          sergeyWhy: '理由: セルゲイは被ダメージ軽減、パトリックはHP上昇効果を持ちます（盾60%で前線を強化）。この2人が最優先ですが、既に他施設へ駐屯済みの場合は英雄なしより熊狩り用の攻撃バフ英雄を送る方が有効です。',
           cardDEyebrow: 'カード D — 部隊配分ガイド',
           cardDTitle: '第1〜第6部隊の役割',
           cardDSub: '集結を素早く埋め、占領施設が空にならないよう部隊を整理しましょう。',
@@ -2361,7 +2390,7 @@
           charsWord: '文字',
           lineBreaksWord: '改行',
           copyBtn: 'コピー',
-          copiedBtn: 'コピー完了!',
+          copiedBtn: 'コピー完了',
           stagePills: ['開戦前準備', 'フェーズ1: 序盤占領', 'フェーズ2: 中央進出', 'フェーズ2: 中央合流', 'フェーズ3: 武器工房'],
           stageTitles: ['開戦前準備', 'フェーズ1 — 序盤施設占領', 'フェーズ2 — 前半: 中央進出', 'フェーズ2 — 後半: 中央合流・防衛', 'フェーズ3 — 武器工房 & 終盤戦'],
           stageBullets: [
@@ -2388,13 +2417,14 @@
               { lead: '第2波移転:', text: 'A・Cチーム定着後、チームB・Dが順番に中央へ移転します。' },
               { lead: 'グループ1防衛:', text: 'A・Bチームで王室兵器工場・第1武器試験場・兵器倉庫・第1・第3武器修理工場を維持。' },
               { lead: 'グループ2防衛:', text: 'C・Dチームで王室兵器工場・第2武器試験場・第2・第4武器修理工場を維持。' },
-              { lead: '防衛ルール:', text: '占領施設を空にせず、セルゲイまたはパトリック(60/20/20)で防衛。' }
+              { lead: 'チーム横断の増援＆行軍加速:', text: 'フェーズ2以降はチーム制限なし — 誰でも危機にある味方施設（例：Aチーム→Cチーム施設）へ増援。セルゲイ/パトリック(60/20/20)を優先し、出払っていれば熊狩り英雄を送ります。兵力が危険水準なら即加速、満員で敵集結が来る時は弾かれ帰還を防ぐため着弾直後に合わせて着けましょう。' }
             ],
             [
-              { lead: '武器工房:', text: '第3部隊（余剰部隊）で武器工房のドロップポイントを回収します。' },
-              { lead: '防衛厳守:', text: '防衛担当は施設内に留まり、回収のために離れないでください！' },
-              { lead: 'ルーター待機:', text: 'グループ集結を監視し、占領直後に移転して弾薬箱を回収します。' },
-              { lead: '最終防衛:', text: '終了まで王室兵器工場の増援を維持しましょう。' }
+              { lead: '接戦（点差25K以内）:', text: '王室兵器工場に終了時ボーナスはありません。点差を見て施設内の蓄積ポイントに注目しましょう。' },
+              { lead: '脆弱な敵施設を狙う:', text: 'リーダーは蓄積ポイントが多く防衛が薄い敵施設を探し集結 — 奪取で敵が減点され弾薬箱が飛び散ります。' },
+              { lead: '大きな失点防止:', text: '長期占領施設の防衛は絶対に離れないこと。奪われたら即座に集結で奪還しましょう。' },
+              { lead: 'ルーター＆弾薬箱:', text: '高ポイント施設への集結を監視し、占領直後に移転して敵より先に弾薬箱を回収しましょう。' },
+              { lead: '武器工房（第3部隊のみ）:', text: '武器工房の回収は第3部隊のみで行い、主力は集結・防衛に備えましょう。' }
             ]
           ],
           teamSteps: {
@@ -2455,7 +2485,7 @@
           personalPlanEyebrow: 'Rencana Pertempuran Pribadi Anda',
           troopPower: 'Kekuatan Pasukan',
           yourTeamLeader: 'Ketua Tim Anda:',
-          youAreLeader: ' (Itu Anda — mulai rally untuk tim Anda!)',
+          youAreLeader: ' (Itu Anda — mulai rally untuk tim Anda.)',
           groupRallyPartner: 'Rekan Rally Grup:',
           groupRallyPartnerNote: 'pada Fase 1, gabung ke rally mana pun dalam',
           orWord: 'atau',
@@ -2470,7 +2500,16 @@
           phase2Eyebrow: 'Fase 2 (Menit 15) — Imperial Foundry Dibuka',
           phase3Eyebrow: 'Fase 3 (Menit 30) — Weapon Workshops & Akhir',
           phase3Looter: 'Prioritaskan kirim March 3 untuk mengumpulkan Poin Arsenal di Weapon Workshops dan mengambil Bullet Stash, sambil menjaga pasukan utama siap bertahan.',
-          phase3Normal: 'Kirim March 3 untuk mengumpulkan poin di Weapon Workshops. Penjaga tetap di dalam bangunan — jangan keluar untuk mengumpulkan poin!',
+          phase3Leader: 'Pantau selisih skor. Pada laga ketat (selisih hingga 25K), Imperial Foundry tidak memberi bonus akhir laga — cari bangunan musuh berpoin besar yang pertahanannya lemah, rally untuk merebutnya (kurangi skor musuh + jatuhkan Bullet Stash), dan lindungi bangunan lama kita dari kerugian poin besar.',
+          phase3Normal: 'Kirim March 3 untuk mengumpulkan poin di Weapon Workshops. Penjaga tetap di dalam bangunan — jangan keluar. Pada laga ketat (selisih ≤ 25K), segera gabung rally ketua ke bangunan musuh berpoin tinggi.',
+          closeBattleTitle: 'Strategi Fase 3 Laga Ketat & Bantuan (Selisih ≤ 25K)',
+          closeBattleBullets: [
+            { lead: 'Tanpa Bonus Akhir di Foundry:', text: 'Menahan Imperial Foundry hingga 00:00 tidak memberi bonus tambahan — Poin Arsenal yang menumpuk di bangunan menentukan laga ketat.' },
+            { lead: 'Bantuan Lintas Tim (Fase 2 & 3):', text: 'Fase 1: bantu bangunan Tim/Grup sendiri. Mulai Fase 2, batas tim hilang — siapa saja (mis. Tim A) harus membantu bangunan aliansi mana pun yang terancam (termasuk milik Tim C/D) tepat waktu.' },
+            { lead: 'March Speedup Cerdas & Hero Garnisun:', text: 'Pakai March Speedup segera saat garnisun kritis dan masih ada ruang. Jika garnisun sedang penuh saat rally musuh datang, jangan speedup terlalu cepat — atur waktu tiba tepat setelah benturan agar pasukan masuk garnisun dan tidak terpental pulang jauh. Prioritas Sergey/Patrick (60/20/20); jika keduanya sudah di garnisun lain, kirim hero Bear Trap / buff serangan daripada tanpa hero.' },
+            { lead: 'Cegah Kerugian Besar & Rebut Kembali:', text: 'Kehilangan bangunan lama bisa langsung memangkas poin dalam jumlah besar. Penjaga jangan keluar — jika direbut, segera rally rebut kembali sambil Looter mengambil Bullet Stash.' },
+            { lead: 'Ketua Incar Bangunan Musuh Lemah:', text: 'Saat selisih ≤ 25K, Ketua Tim mencari bangunan musuh berpoin besar dengan garnisun tipis — merebutnya memotong skor musuh sekaligus menjatuhkan Bullet Stash.' }
+          ],
           foundryPlansTitle: 'Rencana Imperial Foundry & Pembagian March',
           planA: 'Rebut Imperial Foundry di menit 15. Pertahankan Prototype & Repair Facility.',
           planB: 'Rebut Imperial Foundry di 10 menit terakhir. Pertahankan Prototype & Repair Facility.',
@@ -2550,7 +2589,7 @@
           cardCTitle: 'Mempertahankan Bangunan',
           cardCSub: '<strong>Joiner Garnisun:</strong> Sergey atau Patrick',
           garrisonHero: 'Hero Garnisun: Sergey atau Patrick',
-          sergeyWhy: 'Alasannya: Sergey mengurangi damage masuk dan Patrick menambah HP pasukan. 60% Infanteri memperkuat garis depan menahan rally berat musuh.',
+          sergeyWhy: 'Alasannya: Sergey mengurangi damage masuk dan Patrick menambah HP pasukan (60% Infanteri memperkuat garis depan). Keduanya adalah prioritas; jika sudah terpakai di garnisun lain, kirim hero Bear Trap / buff serangan daripada tanpa hero.',
           cardDEyebrow: 'Kartu D — Panduan Pembagian March',
           cardDTitle: 'March 1 sampai 6',
           cardDSub: 'Atur pasukan Anda agar rally cepat penuh dan bangunan tidak pernah kosong.',
@@ -2574,7 +2613,7 @@
           charsWord: 'karakter',
           lineBreaksWord: 'baris baru',
           copyBtn: 'Salin Pesan',
-          copiedBtn: 'Tersalin!',
+          copiedBtn: 'Tersalin',
           stagePills: ['Pra-Perang', 'Fase 1: Pembukaan', 'Fase 2: Dorong Tengah', 'Fase 2: Konsolidasi', 'Fase 3: Workshops'],
           stageTitles: ['Persiapan Pra-Pertempuran', 'Fase 1 — Perebutan Awal', 'Fase 2 — Bagian 1: Dorong Tengah', 'Fase 2 — Bagian 2: Konsolidasi Tengah', 'Fase 3 — Weapon Workshops & Akhir'],
           stageBullets: [
@@ -2601,13 +2640,14 @@
               { lead: 'Gelombang Teleport 2:', text: 'Setelah Tim A & Tim C siap, Tim B & Tim D teleport ke tengah satu per satu.' },
               { lead: 'Pertahanan Grup 1:', text: 'Tim A & Tim B jaga Imperial Foundry, Prototype 1, Munitions Warehouse, Repair Facility 1 & 3.' },
               { lead: 'Pertahanan Grup 2:', text: 'Tim C & Tim D jaga Imperial Foundry, Prototype 2, Repair Facility 2 & 4.' },
-              { lead: 'Aturan Garnisun:', text: 'Jangan kosongkan bangunan — gunakan Sergey atau Patrick (60/20/20).' }
+              { lead: 'Bantuan Lintas Tim & Speedup:', text: 'Mulai Fase 2 tidak ada batas tim — Tim A bisa bantu bangunan Tim C/D. Prioritaskan Sergey/Patrick (60/20/20), atau kirim hero Bear Trap jika keduanya sudah di garnisun. Speedup segera jika garnisun kritis; jika penuh saat rally datang, atur tiba tepat setelah benturan agar tidak terpental pulang.' }
             ],
             [
-              { lead: 'Weapon Workshops:', text: 'Kirim March 3 ke Weapon Workshops untuk mengumpulkan poin yang jatuh.' },
-              { lead: 'Penjaga Tetap Kuat:', text: 'Penjaga tetap di dalam bangunan — jangan keluar untuk mengumpulkan poin!' },
-              { lead: 'Looter Siaga:', text: 'Pantau rally Grup dan segera teleport saat perebutan untuk ambil Bullet Stash.' },
-              { lead: 'Dorongan Akhir:', text: 'Terus perkuat Imperial Foundry hingga waktu habis.' }
+              { lead: 'Laga Ketat (Selisih ≤ 25K):', text: 'Imperial Foundry tidak memberi bonus akhir laga. Pantau selisih skor dan fokus pada Poin Arsenal yang menumpuk di bangunan.' },
+              { lead: 'Incar Bangunan Musuh Lemah:', text: 'Ketua Tim mencari bangunan musuh berpoin besar dengan pertahanan lemah — merebutnya memotong skor musuh dan menjatuhkan Bullet Stash.' },
+              { lead: 'Cegah Kerugian Poin Besar:', text: 'Penjaga jangan pernah meninggalkan bangunan lama kita. Jika kehilangan bangunan berpoin tinggi, segera rally untuk merebut kembali.' },
+              { lead: 'Looter & Bullet Stash:', text: 'Pantau rally ke bangunan berpoin tinggi dan langsung teleport saat direbut untuk mengambil Bullet Stash sebelum musuh.' },
+              { lead: 'Weapon Workshops (Hanya March 3):', text: 'Kirim hanya March 3 ke Weapon Workshops — jaga pasukan utama tetap siap untuk rally atau bertahan.' }
             ]
           ],
           teamSteps: {
@@ -2668,7 +2708,7 @@
           personalPlanEyebrow: 'Dein persönlicher Schlachtplan',
           troopPower: 'Truppenstärke',
           yourTeamLeader: 'Dein Teamleiter:',
-          youAreLeader: ' (Das bist du — starte die Rallyes für dein Team!)',
+          youAreLeader: ' (Das bist du — starte die Rallyes für dein Team.)',
           groupRallyPartner: 'Gruppen-Rallye-Partner:',
           groupRallyPartnerNote: 'Tritt in Phase 1 jeder Rallye deiner Gruppe bei:',
           orWord: 'oder',
@@ -2683,7 +2723,16 @@
           phase2Eyebrow: 'Phase 2 (Minute 15) — Kaiserliche Gießerei öffnet',
           phase3Eyebrow: 'Phase 3 (Minute 30) — Waffenwerkstätten & Finale',
           phase3Looter: "Schicke Marsch 3 vorrangig los, um fallengelassene Arsenalpunkte an den Waffenwerkstätten zu sammeln und fliegende Munitionsvorräte zu schnappen, während dein Haupttrupp bereit bleibt, bei der Verteidigung zu helfen.",
-          phase3Normal: "Schicke Marsch 3 zum Sammeln zu den Waffenwerkstätten und hebe fallengelassene Punkte auf. Verteidiger bleiben in gehaltenen Gebäuden — nicht zum Sammeln verlassen!",
+          phase3Leader: "Beobachte den Punktestand. In einer knappen Schlacht (bis 25K Abstand) gibt die Gießerei keinen Endbonus — suche feindliche Gebäude mit vielen angesammelten Punkten und schwacher Verteidigung, starte Rallyes zum Erobern (senkt Gegnerpunkte + Munitionsvorräte) und schütze unsere lang gehaltenen Gebäude vor hohen Punktverlusten.",
+          phase3Normal: "Schicke Marsch 3 zum Sammeln zu den Waffenwerkstätten und hebe fallengelassene Punkte auf. Verteidiger bleiben in gehaltenen Gebäuden. Bei knappem Stand (≤ 25K) tritt sofort Leiter-Rallyes auf verwundbare feindliche Punktespeicher bei.",
+          closeBattleTitle: "Phase 3 Knappe Schlacht & Verstärkung (≤ 25K Abstand)",
+          closeBattleBullets: [
+            { lead: "Kein Endbonus für die Gießerei:", text: "Die Kaiserliche Gießerei bei 00:00 zu halten gibt keinen Extrabonus — angesammelte Arsenalpunkte in Gebäuden entscheiden knappe Spiele." },
+            { lead: "Teamübergreifende Verstärkung (Phase 2 & 3):", text: "Phase 1: eigene Team-/Gruppengebäude verstärken. Ab Phase 2 fallen Teamgrenzen — jeder (z. B. Team A) verstärkt rechtzeitig jedes bedrohte Allianzgebäude (auch von Team C/D)." },
+            { lead: "Marsch-Beschleuniger & Garnison-Helden:", text: "Nutze Marsch-Beschleuniger sofort, wenn eine Garnison kritisch ist und Platz hat. Ist die Garnison bei einer ankommenden feindlichen Rallye voll, beschleunige nicht zu früh — time die Ankunft direkt nach dem Einschlag, damit Truppen sauber einrücken statt auf langem Rückweg abzuprallen. Priorität sind Sergey/Patrick (60/20/20); sind beide schon im Einsatz, sende Bärenjagd-/Angriffs-Helden statt gar keinem Helden." },
+            { lead: "Hohe Punktverluste verhindern & sofort zurückholen:", text: "Ein lang gehaltenes Gebäude zu verlieren kostet sofort sehr viele Punkte. Verteidiger verlassen nie ihren Posten — bei Verlust sofort per Rallye zurückerobern und Munitionsvorräte sammeln." },
+            { lead: "Leiter jagen schwache feindliche Punktziele:", text: "Bei ≤ 25K Abstand suchen Teamleiter feindliche Gebäude mit hohen gesammelten Punkten und dünner Abwehr — Eroberung senkt deren Punkte UND wirft Munitionsvorräte ab." }
+          ],
           foundryPlansTitle: 'Gießerei-Pläne & Märsche',
           planA: 'Gießerei bei Minute 15 einnehmen. Prototypen & Reparaturanlagen halten.',
           planB: 'Gießerei in den letzten 10 Minuten einnehmen. Prototypen & Reparaturanlagen halten.',
@@ -2763,7 +2812,7 @@
           cardCTitle: 'Gehaltene Gebäude verteidigen',
           cardCSub: '<strong>Garnison-Beitritt:</strong> Sergey oder Patrick',
           garrisonHero: 'Garnison-Held: Sergey oder Patrick',
-          sergeyWhy: 'Warum: Sergey senkt erlittenen Schaden, Patrick erhöht LP. 60% Infanterie halten schweren feindlichen Rallyes stand.',
+          sergeyWhy: 'Warum: Sergey senkt erlittenen Schaden, Patrick erhöht LP (60% Infanterie stärken die Front). Beide haben Vorrang; sind beide bereits in einer Garnison, sende Bärenjagd-/Angriffs-Helden — ein Angriffs-Buff ist besser als kein Held.',
           cardDEyebrow: 'Karte D — Marsch-Aufteilung',
           cardDTitle: 'Märsche 1 bis 6',
           cardDSub: 'Halte deine Trupps organisiert, damit Rallyes voll sind und kein Gebäude leer bleibt.',
@@ -2787,7 +2836,7 @@
           charsWord: 'Zeichen',
           lineBreaksWord: 'Zeilenumbrüche',
           copyBtn: 'Kopieren',
-          copiedBtn: 'Kopiert!',
+          copiedBtn: 'Kopiert',
           stagePills: ['Vorbereitung', 'Phase 1: Start', 'Phase 2: Mitte', 'Phase 2: Festigung', 'Phase 3: Werkstätten'],
           stageTitles: ['Vorbereitung vor der Schlacht', 'Phase 1 — Erste Eroberung', 'Phase 2 — Teil 1: Vorstoß Mitte', 'Phase 2 — Teil 2: Mitte festigen', 'Phase 3 — Waffenwerkstätten & Finale'],
           stageBullets: [
@@ -2814,13 +2863,14 @@
               { lead: "Zweite Teleport-Welle:", text: "Sobald Team A & Team C stehen, teleportieren Team B & Team D in die Mitte (einer nach dem anderen)." },
               { lead: "Verteidigung Gruppe 1:", text: "Team A & Team B halten Kaiserliche Gießerei, Prototyp 1, Munitionslager, Reparaturanlage 1 und Reparaturanlage 3." },
               { lead: "Verteidigung Gruppe 2:", text: "Team C & Team D halten Kaiserliche Gießerei, Prototyp 2, Reparaturanlage 2 und Reparaturanlage 4." },
-              { lead: "Garnison-Regel:", text: "Lass nie ein gehaltenes Gebäude leer — nutze Sergey oder Patrick (60/20/20) zur Verteidigung." }
+              { lead: "Teamübergreifende Verstärkung & Speedups:", text: "Ab Phase 2 ohne Teamgrenzen — jedes Team (z. B. Team A) verstärkt jedes bedrohte Gebäude (auch Team C/D). Priorität Sergey/Patrick (60/20/20), sonst Bärenjagd-Helden. Bei kritischer Garnison sofort beschleunigen; bei voller Garnison gegen feindliche Rallye direkt nach dem Einschlag eintreffen, damit der Marsch nicht abprallt." }
             ],
             [
-              { lead: "Waffenwerkstätten:", text: "Schicke Marsch 3 (freier Trupp) zum Sammeln zu den Waffenwerkstätten und hebe die fallengelassenen Punkte auf." },
-              { lead: "Verteidiger bleiben:", text: "Verteidiger bleiben in den gehaltenen Gebäuden — nicht zum Sammeln verlassen!" },
-              { lead: "Plünderer wachsam:", text: "Beobachte Gruppen-Rallyes und teleportiere sofort bei Eroberungen, um fliegende Munitionsvorräte einzusammeln." },
-              { lead: "Endspurt:", text: "Halte die Kaiserliche Gießerei verstärkt, bis die Zeit abgelaufen ist." }
+              { lead: "Knappe Schlacht (≤ 25K Abstand):", text: "Die Gießerei gibt keinen Endbonus. Beobachte den Punktestand und achte auf angesammelte Arsenalpunkte in Gebäuden." },
+              { lead: "Schwache Feindgebäude angreifen:", text: "Teamleiter suchen feindliche Gebäude mit vielen Punkten und dünner Garnison — eine Eroberung kürzt Gegnerpunkte und wirft Munitionsvorräte ab." },
+              { lead: "Hohe Punktverluste verhindern:", text: "Verteidiger verlassen unsere lang gehaltenen Gebäude nie zum Sammeln. Bei Verlust sofort per Rallye zurückerobern." },
+              { lead: "Plünderer & Munitionsvorräte:", text: "Beobachte Rallyes auf punktereiche Gebäude und teleportiere sofort bei Eroberung, um Vorräte vor dem Feind zu holen." },
+              { lead: "Waffenwerkstätten (nur Marsch 3):", text: "Schicke nur Marsch 3 zu den Waffenwerkstätten — halte Haupttrupps für Rallyes und Verteidigung bereit." }
             ]
           ],
           teamSteps: {
@@ -2881,7 +2931,7 @@
           personalPlanEyebrow: 'Kişisel Savaş Planınız',
           troopPower: 'Birlik Gücü',
           yourTeamLeader: 'Takım Lideriniz:',
-          youAreLeader: ' (Bu sizsiniz — takımınız için ralli başlatın!)',
+          youAreLeader: ' (Bu sizsiniz — takımınız için ralli başlatın.)',
           groupRallyPartner: 'Grup Ralli Ortağı:',
           groupRallyPartnerNote: '1. Aşamada Grubunuz içindeki herhangi bir ralliye katılın:',
           orWord: 'veya',
@@ -2896,7 +2946,16 @@
           phase2Eyebrow: '2. Aşama (Dakika 15) — İmparatorluk Dökümhanesi Açılır',
           phase3Eyebrow: '3. Aşama (Dakika 30) — Silah Atölyeleri & Final',
           phase3Looter: "Önceliğiniz, Silah Atölyelerinde düşen Cephanelik Puanlarını toplamak ve uçan Mermi Zulalarını kapmak için 3. Yürüyüşü göndermek olsun; ana birliğinizi savunmaya yardıma hazır tutun.",
-          phase3Normal: "3. Yürüyüşü toplama için Silah Atölyelerine gönderin ve düşen puanları alın. Savunmacılar tutulan binaların içinde kalır — toplamak için çıkmayın!",
+          phase3Leader: "Puan farkını izleyin. Başa baş savaşta (25K'ya kadar fark) Dökümhane bitiş bonusu vermez — yüksek birikmiş puanlı ve zayıf savunmalı düşman binalarını bulup ralli ile alın (düşman puanı düşer + Mermi Zulaları çıkar) ve uzun süredir tuttuğumuz binaları büyük puan kayıplarından koruyun.",
+          phase3Normal: "3. Yürüyüşü toplama için Silah Atölyelerine gönderin. Savunmacılar tutulan binaların içinde kalır — çıkmayın. Başa baş savaşta (≤ 25K fark) yüksek puanlı düşman binalarına açılan lider rallilerine hemen katılın.",
+          closeBattleTitle: "3. Aşama Başa Baş Savaş & Takviye Planı (≤ 25K Fark)",
+          closeBattleBullets: [
+            { lead: "Dökümhane Bitiş Bonusu Yok:", text: "Süre biterken İmparatorluk Dökümhanesi'ni tutmak ekstra bonus vermez — yakın savaşları binalarda biriken Cephanelik Puanları belirler." },
+            { lead: "Takımlar Arası Takviye (2. & 3. Aşama):", text: "1. Aşamada kendi Takım/Grup binalarınızı takviye edin. 2. Aşamadan itibaren takım sınırı kalkar — herkes (ör. Takım A) tehdit altındaki herhangi bir binayı (Takım C/D dahil) zamanında takviye etmelidir." },
+            { lead: "Akıllı Hızlandırma & Garnizon Kahramanları:", text: "Garnizon kritik canda ve yer varken hemen yürüyüş hızlandırması kullanın. Garnizon tam doluyken düşman rallisi geliyorsa erken hızlandırmayın — birlikler uzun dönüş yoluna geri sekmesin diye ralli çarptıktan hemen sonra girecek şekilde zamanlayın. Sergey/Patrick (60/20/20) önceliktir; ikisi de başka garnizondaysa kahramansız göndermek yerine Ayı Tuzağı / saldırı buff kahramanlarını gönderin." },
+            { lead: "Büyük Puan Kaybını Önle & Anında Geri Al:", text: "Uzun süredir tutulan bir binayı kaybetmek tek seferde büyük puan kaybettirir. Savunmacılar asla çıkmasın — kaybedersek hemen ralli ile geri alın ve Mermi Zulalarını toplayın." },
+            { lead: "Liderler Zayıf Yüksek Puanlı Hedef Arar:", text: "Fark ≤ 25K iken Takım Liderleri birikmiş puanı yüksek, garnizonu zayıf düşman binalarını bulup ralli açar — almak düşman puanını kırar ve Mermi Zulaları saçar." }
+          ],
           foundryPlansTitle: 'Dökümhane Planları & Yürüyüşler',
           planA: '15. dakikada Dökümhaneyi al. Prototipleri ve Tamir Tesislerini tut.',
           planB: 'Son 10 dakikada Dökümhaneyi al. Prototipleri ve Tamir Tesislerini tut.',
@@ -2976,7 +3035,7 @@
           cardCTitle: 'Alınan Binaları Savunma',
           cardCSub: '<strong>Garnizon Katılımcısı:</strong> Sergey veya Patrick',
           garrisonHero: 'Garnizon Kahramanı: Sergey veya Patrick',
-          sergeyWhy: 'Neden işe yarar: Sergey gelen hasarı azaltır, Patrick sağlığı artırır. %60 Piyade ağır düşman rallilerine dayanır.',
+          sergeyWhy: 'Neden işe yarar: Sergey gelen hasarı azaltır, Patrick sağlığı artırır (%60 Piyade ön hattı güçlendirir). Öncelik Sergey/Patricktir; ikisi de başka garnizondaysa kahramansız bırakmak yerine Ayı Tuzağı / saldırı buff kahramanlarını gönderin.',
           cardDEyebrow: 'Kart D — Yürüyüş Dağılım Rehberi',
           cardDTitle: '1\'den 6\'ya Yürüyüşler',
           cardDSub: 'Rallilerin hızla dolması ve binaların boş kalmaması için ekiplerinizi düzenli tutun.',
@@ -3000,7 +3059,7 @@
           charsWord: 'karakter',
           lineBreaksWord: 'satır sonu',
           copyBtn: 'Mesajı Kopyala',
-          copiedBtn: 'Kopyalandı!',
+          copiedBtn: 'Kopyalandı',
           stagePills: ["Savaş Öncesi", "1. Aşama: Açılış", "2. Aşama: Merkeze İlerleme", "2. Aşama: Sağlamlaştırma", "3. Aşama: Atölyeler"],
           stageTitles: ["Savaş Öncesi Hazırlık", "1. Aşama — İlk Ele Geçirme", "2. Aşama — Bölüm 1: Merkeze İlerleme", "2. Aşama — Bölüm 2: Merkezi Sağlamlaştırma", "3. Aşama — Silah Atölyeleri & Final"],
           stageBullets: [
@@ -3027,13 +3086,14 @@
               { lead: "İkinci Işınlanma Dalgası:", text: "Takım A ve Takım C yerleşince, Takım B ve Takım D merkeze birer birer ışınlanır." },
               { lead: "Grup 1 Savunması:", text: "Takım A ve Takım B; İmparatorluk Dökümhanesi, Prototip 1, Mühimmat Deposu, Tamir Tesisi 1 ve Tamir Tesisi 3'ü tutar." },
               { lead: "Grup 2 Savunması:", text: "Takım C ve Takım D; İmparatorluk Dökümhanesi, Prototip 2, Tamir Tesisi 2 ve Tamir Tesisi 4'ü tutar." },
-              { lead: "Garnizon Kuralı:", text: "Tuttuğunuz hiçbir binayı boş bırakmayın — savunma için Sergey veya Patrick (60/20/20) kullanın." }
+              { lead: "Takımlar Arası Takviye & Hızlandırma:", text: "2. Aşamadan sonra takım sınırı yok — herkes tehdit altındaki her binayı (ör. Takım A → Takım C) takviye eder. Sergey/Patrick (60/20/20) öncelikli, yoksa Ayı Tuzağı kahramanları gönderin. Garnizon kritikse hemen hızlandırın; tam doluyken düşman rallisi geliyorsa geri sekmemesi için çarpma anından hemen sonra girin." }
             ],
             [
-              { lead: "Silah Atölyeleri:", text: "3. Yürüyüşü (boştaki ekip) toplama için Silah Atölyelerine gönderin ve düşen puanları alın." },
-              { lead: "Savunmacılar Yerinde:", text: "Savunmacılar tutulan binaların içinde kalır — toplamak için çıkmayın!" },
-              { lead: "Yağmacılar Tetikte:", text: "Grup rallilerini izleyin ve ele geçirme anında hemen ışınlanıp uçan Mermi Zulalarını toplayın." },
-              { lead: "Son Hamle:", text: "Süre sıfırlanana kadar İmparatorluk Dökümhanesi'ni takviyeli tutun." }
+              { lead: "Başa Baş Savaş (≤ 25K Fark):", text: "Dökümhane bitiş bonusu vermez. Puan farkını izleyin ve binalarda biriken Cephanelik Puanlarına odaklanın." },
+              { lead: "Zayıf Düşman Binalarını Avlayın:", text: "Takım Liderleri birikmiş puanı yüksek, savunması zayıf düşman binalarını bulur — almak düşman puanını düşürür ve Mermi Zulaları saçar." },
+              { lead: "Büyük Puan Kaybını Önleyin:", text: "Savunmacılar uzun süredir tuttuğumuz binaları asla terk etmesin. Yüksek puanlı binayı kaybedersek hemen ralli ile geri alın." },
+              { lead: "Yağmacılar & Mermi Zulaları:", text: "Yüksek puanlı binalara açılan rallileri izleyin, ele geçirme anında ışınlanıp uçan Mermi Zulalarını düşmandan önce kapın." },
+              { lead: "Silah Atölyeleri (Sadece 3. Yürüyüş):", text: "Silah Atölyelerine sadece 3. Yürüyüşü gönderin — ana birlikleri ralli ve savunmaya hazır tutun." }
             ]
           ],
           teamSteps: {
@@ -3137,10 +3197,10 @@
           rosterTitle: 'Effectif {legion}',
           chatSectionTitle: 'Messages Prêts à Copier (Chat Alliance)',
           copyBtn: 'Copier',
-          copiedBtn: 'Copié !',
+          copiedBtn: 'Copié',
           noMatchPrefix: "Aucun joueur trouvé pour",
           noMatchSuffix: "Consultez la liste complète dans",
-          youAreLeader: " (C'est vous — lancez les ralliements pour votre équipe !)",
+          youAreLeader: " (C'est vous — lancez les ralliements pour votre équipe.)",
           groupRallyPartnerNote: "en Phase 1, rejoignez tout ralliement du",
           orWord: "ou",
           looterBullets: [
@@ -3150,7 +3210,16 @@
             "Téléportez-vous dès la capture pour ramasser les Réserves de Balles avant l'ennemi."
           ],
           phase3Looter: "Envoyez en priorité la Marche 3 ramasser les Points d'Arsenal tombés aux Ateliers d'Armes et les Réserves de Balles, tout en gardant votre escouade principale prête à défendre.",
-          phase3Normal: "Envoyez la Marche 3 récolter aux Ateliers d'Armes et ramasser les points tombés. Les défenseurs restent dans les bâtiments tenus — ne sortez pas pour récolter !",
+          phase3Leader: "Surveillez l'écart de score. En bataille serrée (écart ≤ 25K), la Fonderie Impériale ne donne aucun bonus final — repérez les bâtiments ennemis riches en points accumulés et peu défendus, lancez un ralliement (réduit leur score + libère des Réserves de Balles) et protégez nos bâtiments anciens contre de lourdes pertes de points.",
+          phase3Normal: "Envoyez la Marche 3 récolter aux Ateliers d'Armes et ramasser les points tombés. Les défenseurs restent dans les bâtiments tenus. En bataille serrée (≤ 25K), rejoignez immédiatement les ralliements sur les bâtiments ennemis vulnérables riches en points.",
+          closeBattleTitle: "Plan Phase 3 — Bataille Serrée & Renforts (Écart ≤ 25K)",
+          closeBattleBullets: [
+            { lead: "Aucun bonus final sur la Fonderie :", text: "Tenir la Fonderie Impériale à 00:00 ne donne aucun bonus supplémentaire — les Points d'Arsenal accumulés dans les bâtiments décident des matchs serrés." },
+            { lead: "Renfort inter-équipes (Phases 2 & 3) :", text: "Phase 1 : renforcez les bâtiments de votre Équipe/Groupe. Dès la Phase 2, plus de limites d'équipe — chacun (ex. Équipe A) doit renforcer tout bâtiment menacé (même Équipe C ou D) à temps." },
+            { lead: "Accélérateurs intelligents & Héros de garnison :", text: "Accélérez immédiatement si la garnison est critique avec de la place. Si elle est pleine face à un ralliement ennemi, n'accélérez pas trop tôt — arrivez juste après l'impact pour entrer sans rebondir sur un long trajet retour. Priorité Sergey/Patrick (60/20/20) ; si les deux sont déjà en garnison, envoyez vos héros Chasse à l'Ours / bonus d'attaque plutôt qu'aucun héros." },
+            { lead: "Éviter de lourdes pertes & Reprise immédiate :", text: "Perdre un bâtiment tenu longtemps coûte énormément de points d'un coup. Les défenseurs ne sortent jamais — en cas de perte, ralliement immédiat pendant que les Pilleurs ramassent les Réserves de Balles." },
+            { lead: "Les Chefs ciblent les bâtiments ennemis riches en points :", text: "Sous 25K d'écart, les Chefs d'Équipe repèrent les bâtiments ennemis pleins de points accumulés et peu défendus — les capturer réduit leur score ET libère des Réserves de Balles pour nos Pilleurs." }
+          ],
           foundryPlansTitle: "Plans Fonderie Impériale & Marches",
           planA: "Prendre la Fonderie Impériale à la minute 15. Tenir les Prototypes et les Stations de Réparation.",
           planB: "Prendre la Fonderie Impériale dans les 10 dernières minutes. Tenir les Prototypes et les Stations de Réparation.",
@@ -3193,7 +3262,7 @@
           cardCTitle: "Défendre les bâtiments tenus",
           cardCSub: "<strong>Participant de garnison :</strong> Sergey ou Patrick",
           garrisonHero: "Héros de garnison : Sergey ou Patrick",
-          sergeyWhy: "Pourquoi ça marche : Sergey réduit les dégâts reçus et Patrick augmente la santé de l'escouade. 60% d'Infanterie renforcent la première ligne pour encaisser les gros ralliements ennemis.",
+          sergeyWhy: "Pourquoi ça marche : Sergey réduit les dégâts reçus et Patrick augmente la santé (60% d'Infanterie renforcent la ligne). Ils sont prioritaires ; s'ils sont déjà en garnison ailleurs, envoyez vos héros Chasse à l'Ours / bonus offensif plutôt qu'aucun héros.",
           cardDEyebrow: "Carte D — Répartition des marches",
           cardDTitle: "Marches 1 à 6",
           cardDSub: "Organisez vos escouades pour que les ralliements se remplissent vite et que les bâtiments tenus ne soient jamais vides.",
@@ -3240,13 +3309,14 @@
               { lead: "Deuxième vague :", text: "Une fois les Équipes A et C installées, les Équipes B et D se téléportent au centre (un par un)." },
               { lead: "Défense Groupe 1 :", text: "Les Équipes A et B tiennent la Fonderie Impériale, le Prototype 1, l'Entrepôt de Munitions, la Station de Réparation 1 et la Station de Réparation 3." },
               { lead: "Défense Groupe 2 :", text: "Les Équipes C et D tiennent la Fonderie Impériale, le Prototype 2, la Station de Réparation 2 et la Station de Réparation 4." },
-              { lead: "Règle de garnison :", text: "Ne laissez jamais un bâtiment tenu vide — utilisez Sergey ou Patrick (60/20/20) en défense." }
+              { lead: "Renfort inter-équipes & Accélérateurs :", text: "Plus de limites d'équipe dès la Phase 2 — toute équipe (ex. Équipe A) renforce tout bâtiment menacé (même Équipe C/D). Priorité Sergey/Patrick (60/20/20), sinon héros Chasse à l'Ours. Accélérez si la garnison est critique ; si pleine face à un ralliement, arrivez juste après l'impact pour ne pas rebondir." }
             ],
             [
-              { lead: "Ateliers d'Armes :", text: "Envoyez la Marche 3 (escouade libre) récolter aux Ateliers d'Armes et ramasser les points tombés." },
-              { lead: "Défenseurs en place :", text: "Les défenseurs restent dans les bâtiments tenus — ne sortez pas pour récolter !" },
-              { lead: "Pilleurs en alerte :", text: "Surveillez les ralliements du Groupe et téléportez-vous dès une capture pour ramasser les Réserves de Balles." },
-              { lead: "Poussée finale :", text: "Gardez la Fonderie Impériale renforcée jusqu'à la fin du chrono." }
+              { lead: "Bataille serrée (Écart ≤ 25K) :", text: "La Fonderie Impériale ne donne aucun bonus final. Surveillez l'écart de score et ciblez les Points d'Arsenal accumulés." },
+              { lead: "Cibler les bâtiments ennemis vulnérables :", text: "Les Chefs repèrent les bâtiments ennemis riches en points et peu défendus — les capturer réduit leur score et libère des Réserves de Balles." },
+              { lead: "Éviter de lourdes pertes de points :", text: "Les défenseurs ne quittent jamais nos bâtiments anciens. Si nous perdons un bâtiment riche en points, ralliement immédiat pour le reprendre." },
+              { lead: "Pilleurs & Réserves de Balles :", text: "Surveillez les ralliements sur les bâtiments clés et téléportez-vous dès la capture pour ramasser les Réserves de Balles avant l'ennemi." },
+              { lead: "Ateliers d'Armes (Marche 3 uniquement) :", text: "Envoyez seulement la Marche 3 aux Ateliers d'Armes — gardez vos escouades principales prêtes pour rallier ou défendre." }
             ]
           ],
           teamSteps: {
@@ -3350,10 +3420,10 @@
           rosterTitle: 'Lista de {legion}',
           chatSectionTitle: 'Mensajes Listos para el Chat de Alianza',
           copyBtn: 'Copiar',
-          copiedBtn: '¡Copiado!',
+          copiedBtn: 'Copiado',
           noMatchPrefix: "No se encontró ningún jugador con",
           noMatchSuffix: "Consulta la lista completa en",
-          youAreLeader: " (Eres tú — ¡inicia los rallies de tu equipo!)",
+          youAreLeader: " (Eres tú — inicia los rallies de tu equipo.)",
           groupRallyPartnerNote: "en la Fase 1, únete a cualquier rally del",
           orWord: "o",
           looterBullets: [
@@ -3363,7 +3433,16 @@
             "Teletranspórtate en cuanto se capture para recoger los Alijos de Balas antes que el enemigo."
           ],
           phase3Looter: "Da prioridad a enviar la Marcha 3 a recoger los Puntos de Arsenal caídos en los Talleres de Armas y los Alijos de Balas, manteniendo tu escuadrón principal listo para defender.",
-          phase3Normal: "Envía la Marcha 3 a recolectar en los Talleres de Armas y recoger los puntos caídos. Los defensores permanecen dentro de los edificios controlados: ¡no salgan a recolectar!",
+          phase3Leader: "Vigila la diferencia de puntos. En batalla cerrada (hasta 25K de diferencia), la Fundición no da bono final — busca edificios enemigos con muchos puntos acumulados y poca defensa, lanza rallies para tomarlos (reduce su puntuación + suelta Alijos de Balas) y protege nuestros edificios antiguos contra grandes pérdidas de puntos.",
+          phase3Normal: "Envía la Marcha 3 a recolectar en los Talleres de Armas. Los defensores permanecen dentro — no salgan. En batalla cerrada (≤ 25K), únete de inmediato a los rallies de líderes sobre edificios enemigos vulnerables con muchos puntos.",
+          closeBattleTitle: "Plan Fase 3 — Batalla Cerrada y Refuerzos (Diferencia ≤ 25K)",
+          closeBattleBullets: [
+            { lead: "Sin bono final en la Fundición:", text: "Ocupar la Fundición Imperial al minuto 00:00 no da bono extra — los Puntos de Arsenal acumulados en los edificios deciden las batallas cerradas." },
+            { lead: "Refuerzo entre equipos (Fases 2 y 3):", text: "Fase 1: refuerza edificios de tu Equipo/Grupo. Desde Fase 2 no hay fronteras de equipo — cualquiera (ej. Equipo A) puede y debe reforzar cualquier edificio amenazado (incluso del Equipo C o D) a tiempo." },
+            { lead: "Aceleradores inteligentes y Héroes de guarnición:", text: "Usa Aceleradores de Marcha al instante si la guarnición está crítica y tiene espacio. Si está llena y viene un rally enemigo, no aceleres antes de tiempo — calcula llegar justo tras el impacto para entrar en guarnición y evitar un largo regreso por rebote. Prioridad Sergey/Patrick (60/20/20); si ambos ya defienden otro edificio, envía héroes de Trampa de Oso / ataque antes que ir sin héroe." },
+            { lead: "Evitar grandes pérdidas y Recuperación inmediata:", text: "Perder un edificio mantenido largo tiempo cuesta muchísimos puntos al instante. Los defensores nunca salen — si perdemos uno, rally inmediato mientras los Saqueadores recogen los Alijos de Balas." },
+            { lead: "Líderes cazan objetivos enemigos ricos en puntos:", text: "Con diferencia ≤ 25K, los Líderes buscan edificios enemigos con muchos puntos acumulados y guarnición débil — tomarlos recorta su marcador Y suelta Alijos de Balas para nuestros Saqueadores." }
+          ],
           foundryPlansTitle: "Planes de la Fundición Imperial y Marchas",
           planA: "Tomar la Fundición Imperial en el minuto 15. Mantener los Prototipos y las Instalaciones de Reparación.",
           planB: "Tomar la Fundición Imperial en los últimos 10 minutos. Mantener los Prototipos y las Instalaciones de Reparación.",
@@ -3406,7 +3485,7 @@
           cardCTitle: "Defender los edificios controlados",
           cardCSub: "<strong>Participante de guarnición:</strong> Sergey o Patrick",
           garrisonHero: "Héroe de guarnición: Sergey o Patrick",
-          sergeyWhy: "Por qué funciona: Sergey reduce el daño recibido y Patrick aumenta la salud del escuadrón. Un 60% de Infantería refuerza la primera línea para aguantar los rallies enemigos más fuertes.",
+          sergeyWhy: "Por qué funciona: Sergey reduce el daño recibido y Patrick aumenta la salud (60% de Infantería refuerza la primera línea). Son prioridad; si ambos ya están en otra guarnición, envía héroes de Trampa de Oso / mejora ofensiva en lugar de ir sin héroe.",
           cardDEyebrow: "Tarjeta D — Guía de reparto de marchas",
           cardDTitle: "Marchas 1 a 6",
           cardDSub: "Organiza tus escuadrones para que los rallies se llenen rápido y los edificios controlados nunca queden vacíos.",
@@ -3453,13 +3532,14 @@
               { lead: "Segunda oleada:", text: "Cuando los Equipos A y C estén asentados, los Equipos B y D se teletransportan al centro (uno por uno)." },
               { lead: "Defensa del Grupo 1:", text: "Los Equipos A y B mantienen la Fundición Imperial, el Prototipo 1, el Almacén de Municiones, la Instalación de Reparación 1 y la Instalación de Reparación 3." },
               { lead: "Defensa del Grupo 2:", text: "Los Equipos C y D mantienen la Fundición Imperial, el Prototipo 2, la Instalación de Reparación 2 y la Instalación de Reparación 4." },
-              { lead: "Regla de guarnición:", text: "Nunca dejes vacío un edificio controlado — usa a Sergey o Patrick (60/20/20) para defender." }
+              { lead: "Refuerzo entre equipos y Aceleradores:", text: "Sin límites de equipo desde Fase 2 — cualquier equipo (ej. Equipo A) refuerza cualquier edificio amenazado (incluso Equipo C/D). Prioridad Sergey/Patrick (60/20/20), o héroes de Trampa de Oso si ya defienden. Acelera si está crítica; si está llena ante un rally, llega justo tras el impacto para no rebotar." }
             ],
             [
-              { lead: "Talleres de Armas:", text: "Envía la Marcha 3 (escuadrón libre) a recolectar en los Talleres de Armas y recoger los puntos caídos." },
-              { lead: "Defensores firmes:", text: "Los defensores permanecen dentro de los edificios controlados: ¡no salgan a recolectar!" },
-              { lead: "Saqueadores atentos:", text: "Vigila los rallies del Grupo y teletranspórtate en cuanto haya una captura para recoger los Alijos de Balas." },
-              { lead: "Empuje final:", text: "Mantén reforzada la Fundición Imperial hasta que el tiempo llegue a cero." }
+              { lead: "Batalla cerrada (Diferencia ≤ 25K):", text: "La Fundición Imperial no da bono final. Vigila la diferencia de puntos y enfócate en los Puntos de Arsenal acumulados." },
+              { lead: "Atacar edificios enemigos vulnerables:", text: "Los Líderes buscan edificios enemigos con muchos puntos acumulados y poca defensa — tomarlos reduce su puntaje y suelta Alijos de Balas." },
+              { lead: "Evitar grandes pérdidas de puntos:", text: "Los defensores nunca dejan nuestros edificios antiguos para recolectar. Si perdemos uno con muchos puntos, rally inmediato para recuperarlo." },
+              { lead: "Saqueadores y Alijos de Balas:", text: "Vigila los rallies a edificios de alto puntaje y teletranspórtate al instante para recoger Alijos de Balas antes que el enemigo." },
+              { lead: "Talleres de Armas (solo Marcha 3):", text: "Envía solo la Marcha 3 a Talleres de Armas — mantén los escuadrones principales listos para rallies o defensa." }
             ]
           ],
           teamSteps: {
@@ -3563,10 +3643,10 @@
           rosterTitle: 'Elenco da {legion}',
           chatSectionTitle: 'Mensagens Prontas para o Chat da Aliança',
           copyBtn: 'Copiar',
-          copiedBtn: 'Copiado!',
+          copiedBtn: 'Copiado',
           noMatchPrefix: "Nenhum jogador encontrado para",
           noMatchSuffix: "Veja a lista completa em",
-          youAreLeader: " (É você — inicie os ralis da sua equipe!)",
+          youAreLeader: " (É você — inicie os ralis da sua equipe.)",
           groupRallyPartnerNote: "na Fase 1, entre em qualquer rali do",
           orWord: "ou",
           looterBullets: [
@@ -3576,7 +3656,16 @@
             "Teleporte imediatamente na captura para pegar os Estoques de Balas antes do inimigo."
           ],
           phase3Looter: "Priorize enviar a Marcha 3 para coletar os Pontos de Arsenal caídos nas Oficinas de Armas e pegar os Estoques de Balas, mantendo seu esquadrão principal pronto para defender.",
-          phase3Normal: "Envie a Marcha 3 para coletar nas Oficinas de Armas e pegar os pontos caídos. Os defensores ficam dentro dos edifícios controlados — não saiam para coletar!",
+          phase3Leader: "Observe a diferença de pontos. Em batalha acirrada (até 25K de diferença), a Forja Imperial não dá bônus final — procure edifícios inimigos com muitos pontos acumulados e defesa fraca, abra ralis para tomá-los (corta a pontuação inimiga + solta Estoques de Balas) e proteja nossos edifícios antigos contra grandes perdas de pontos.",
+          phase3Normal: "Envie a Marcha 3 para coletar nas Oficinas de Armas. Os defensores ficam dentro — não saiam. Em batalha acirrada (≤ 25K), entre imediatamente nos ralis de líderes contra edifícios inimigos vulneráveis com muitos pontos.",
+          closeBattleTitle: "Plano Fase 3 — Batalha Acirrada e Reforços (Diferença ≤ 25K)",
+          closeBattleBullets: [
+            { lead: "Sem bônus final na Forja:", text: "Segurar a Forja Imperial até 00:00 não dá bônus extra — os Pontos de Arsenal acumulados nos edifícios decidem batalhas apertadas." },
+            { lead: "Reforço entre equipes (Fases 2 e 3):", text: "Fase 1: reforce edifícios da sua Equipe/Grupo. A partir da Fase 2 não há limites de equipe — qualquer um (ex.: Equipe A) pode e deve reforçar qualquer edifício ameaçado (mesmo da Equipe C ou D) a tempo." },
+            { lead: "Aceleradores inteligentes e Heróis de guarnição:", text: "Use Aceleradores de Marcha na hora se a guarnição estiver crítica e com vaga. Se estiver cheia com rali inimigo vindo, não acelere cedo demais — chegue logo após o impacto para entrar e evitar um retorno longo por rebote. Prioridade Sergey/Patrick (60/20/20); se ambos já estiverem em guarnição, envie heróis de Armadilha do Urso / ataque em vez de ir sem herói." },
+            { lead: "Evitar grandes perdas e Retomada imediata:", text: "Perder um edifício mantido por muito tempo custa muitos pontos na hora. Defensores nunca saem — se perdermos um, rali imediato enquanto Saqueadores pegam os Estoques de Balas." },
+            { lead: "Líderes caçam alvos inimigos com muitos pontos:", text: "Com diferença ≤ 25K, Líderes buscam edifícios inimigos com muitos pontos acumulados e guarnição fraca — capturá-los reduz o placar deles E espalha Estoques de Balas para nossos Saqueadores." }
+          ],
           foundryPlansTitle: "Planos da Forja Imperial e Marchas",
           planA: "Tomar a Forja Imperial no minuto 15. Manter os Protótipos e as Instalações de Reparos.",
           planB: "Tomar a Forja Imperial nos últimos 10 minutos. Manter os Protótipos e as Instalações de Reparos.",
@@ -3619,7 +3708,7 @@
           cardCTitle: "Defender os edifícios controlados",
           cardCSub: "<strong>Participante da guarnição:</strong> Sergey ou Patrick",
           garrisonHero: "Herói da guarnição: Sergey ou Patrick",
-          sergeyWhy: "Por que funciona: Sergey reduz o dano recebido e Patrick aumenta a saúde do esquadrão. 60% de Infantaria reforçam a linha de frente para aguentar ralis inimigos pesados.",
+          sergeyWhy: "Por que funciona: Sergey reduz o dano recebido e Patrick aumenta a saúde (60% de Infantaria reforçam a linha de frente). Eles são prioridade; se ambos já estiverem em outra guarnição, envie heróis de Armadilha do Urso / bônus ofensivo em vez de ir sem herói.",
           cardDEyebrow: "Cartão D — Guia de distribuição de marchas",
           cardDTitle: "Marchas 1 a 6",
           cardDSub: "Mantenha seus esquadrões organizados para que os ralis encham rápido e os edifícios controlados nunca fiquem vazios.",
@@ -3666,13 +3755,14 @@
               { lead: "Segunda onda:", text: "Quando as Equipes A e C estiverem posicionadas, as Equipes B e D teleportam ao centro (um por um)." },
               { lead: "Defesa do Grupo 1:", text: "As Equipes A e B mantêm a Forja Imperial, o Protótipo 1, o Depósito de Munições, a Instalação de Reparos 1 e a Instalação de Reparos 3." },
               { lead: "Defesa do Grupo 2:", text: "As Equipes C e D mantêm a Forja Imperial, o Protótipo 2, a Instalação de Reparos 2 e a Instalação de Reparos 4." },
-              { lead: "Regra da guarnição:", text: "Nunca deixe um edifício controlado vazio — use Sergey ou Patrick (60/20/20) na defesa." }
+              { lead: "Reforço entre equipes e Aceleradores:", text: "Sem limites de equipe a partir da Fase 2 — qualquer equipe (ex.: Equipe A) reforça qualquer edifício ameaçado (mesmo Equipe C/D). Prioridade Sergey/Patrick (60/20/20), ou heróis de Armadilha do Urso se já estiverem em guarnição. Acelere se estiver crítica; se cheia ante rali inimigo, chegue logo após o impacto para não rebater." }
             ],
             [
-              { lead: "Oficinas de Armas:", text: "Envie a Marcha 3 (esquadrão livre) para coletar nas Oficinas de Armas e pegar os pontos caídos." },
-              { lead: "Defensores firmes:", text: "Os defensores ficam dentro dos edifícios controlados — não saiam para coletar!" },
-              { lead: "Saqueadores atentos:", text: "Acompanhe os ralis do Grupo e teleporte imediatamente nas capturas para pegar os Estoques de Balas." },
-              { lead: "Esforço final:", text: "Mantenha a Forja Imperial reforçada até o tempo acabar." }
+              { lead: "Batalha acirrada (Diferença ≤ 25K):", text: "A Forja Imperial não dá bônus final. Observe o placar e foque nos Pontos de Arsenal acumulados nos edifícios." },
+              { lead: "Atacar edifícios inimigos vulneráveis:", text: "Líderes procuram edifícios inimigos com muitos pontos acumulados e defesa fraca — tomar um reduz o placar deles e solta Estoques de Balas." },
+              { lead: "Evitar grandes perdas de pontos:", text: "Defensores nunca saem dos nossos edifícios antigos. Se perdermos um edifício valioso, rali imediato para retomá-lo." },
+              { lead: "Saqueadores & Estoques de Balas:", text: "Acompanhe ralis em edifícios de alto valor e teleporte na hora da captura para coletar Estoques de Balas antes do inimigo." },
+              { lead: "Oficinas de Armas (apenas Marcha 3):", text: "Envie apenas a Marcha 3 às Oficinas de Armas — mantenha esquadrões principais prontos para ralis ou defesa." }
             ]
           ],
           teamSteps: {
@@ -3781,10 +3871,10 @@
           rosterTitle: '{legion} 成员名单',
           chatSectionTitle: '联盟聊天一键复制公告',
           copyBtn: '复制消息',
-          copiedBtn: '已复制！',
+          copiedBtn: '已复制',
           noMatchPrefix: "未找到匹配的玩家：",
           noMatchSuffix: "请查看完整名单：",
-          youAreLeader: "（就是您 — 请为队伍发起集结！）",
+          youAreLeader: "（就是您 — 请为队伍发起集结。）",
           groupRallyPartnerNote: "第一阶段可加入本组内的任意集结：",
           orWord: "或",
           looterBullets: [
@@ -3794,7 +3884,16 @@
             "占领瞬间立即迁城，抢在敌方之前拾取飞出的弹药箱。"
           ],
           phase3Looter: "优先派出队列3，前往武器工坊拾取掉落的军工积分并抢夺弹药箱，同时让主力部队随时准备协防。",
-          phase3Normal: "派队列3前往武器工坊采集并拾取掉落积分。驻防成员留在已占建筑内，切勿外出采集！",
+          phase3Leader: "紧盯分差。焦灼战（分差25K以内）占领皇家兵工厂到结束并没有额外结算加分——寻找敌方累计积分高但防守薄弱的建筑发起集结（直接削减敌方分数+掉落弹药箱），同时守牢我方长期占领建筑，防止大幅失分。",
+          phase3Normal: "派队列3前往武器工坊采集并拾取掉落积分。驻防成员留在已占建筑内，切勿外出。焦灼战（分差≤25K）时，立即加入队长对高分敌方薄弱建筑的集结。",
+          closeBattleTitle: "第三阶段焦灼战与跨队增援策略（分差 ≤ 25K）",
+          closeBattleBullets: [
+            { lead: "兵工厂无终场结算奖励：", text: "倒计时归零时占着皇家兵工厂并无额外加分——建筑内累计的军工积分才是焦灼战的胜负手。" },
+            { lead: "第二/三阶段跨队增援：", text: "第一阶段增援本队/本组建筑。从第二阶段向中央推进起不再区分队伍——任何成员（如A队）都可以且必须及时增援任何受威胁的我方建筑（包括C队或D队建筑）。" },
+            { lead: "巧用行军加速与驻防英雄：", text: "驻防血量危急且有空位时立即用行军加速补兵。若建筑当前满员且敌方集结正在路上，切勿过早加速——卡在敌方撞击后立刻进驻，避免满员弹回浪费漫长返程。优先谢尔盖/帕特里克（60/20/20）；若两者均已驻防他处，可派打熊/进攻增益英雄，总比无英雄驻防强。" },
+            { lead: "严防大幅丢分并立刻夺回：", text: "丢失长期占领的建筑会瞬间造成巨额失分。驻防人员绝不外出采集——一旦失守，立刻集结抢回，同时拾取手抢收掉落的弹药箱。" },
+            { lead: "队长专挑高分薄弱敌方建筑：", text: "分差在25K以内时，队长排查累计积分高且驻防薄弱的敌方建筑——拿下即可大扣敌方分数，并爆出弹药箱供我方拾取手收割。" }
+          ],
           foundryPlansTitle: "皇家兵工厂方案与队列分配",
           planA: "第15分钟占领皇家兵工厂，守住武器试验场与武器维修厂。",
           planB: "最后10分钟占领皇家兵工厂，守住武器试验场与武器维修厂。",
@@ -3832,7 +3931,7 @@
           cardCTitle: "防守已占建筑",
           cardCSub: "<strong>驻防车身：</strong>谢尔盖 (Sergey) 或帕特里克 (Patrick)",
           garrisonHero: "驻防英雄：谢尔盖 (Sergey) 或帕特里克 (Patrick)",
-          sergeyWhy: "原因：谢尔盖降低受到的伤害，帕特里克提升部队生命。60%盾兵可巩固前排，抵挡敌方的强力集结。",
+          sergeyWhy: "原因：谢尔盖降低受到的伤害，帕特里克提升部队生命（60%盾兵巩固前排）。两者为首选；若均已驻防其他建筑，可派打熊/进攻增益英雄，有增益总比无英雄驻防更有效。",
           cardDEyebrow: "卡片 D — 队列分配指南",
           cardDTitle: "队列 1 至 6",
           cardDSub: "合理安排部队，让集结快速满员，并确保已占建筑绝不空置。",
@@ -3879,13 +3978,14 @@
               { lead: "第二波迁城：", text: "A队与C队站稳后，B队与D队逐个迁城至中央。" },
               { lead: "第一组防守：", text: "A队与B队守住皇家兵工厂、武器试验场 1、军火库、武器维修厂 1 和武器维修厂 3。" },
               { lead: "第二组防守：", text: "C队与D队守住皇家兵工厂、武器试验场 2、武器维修厂 2 和武器维修厂 4。" },
-              { lead: "驻防规则：", text: "绝不让已占建筑空置 — 使用谢尔盖或帕特里克（60/20/20）防守。" }
+              { lead: "跨队增援与巧用加速：", text: "第二阶段起不限队伍——任意队伍（如A队）均可增援任何受威胁建筑（包括C/D队）。优先谢尔盖/帕特里克（60/20/20），若已驻防则派打熊英雄。驻防危急时立刻加速；若满员面对敌方集结，卡在撞击后立刻抵达以免弹回。" }
             ],
             [
-              { lead: "武器工坊：", text: "派队列3（空闲部队）前往武器工坊采集并拾取掉落积分。" },
-              { lead: "坚守建筑：", text: "驻防成员留在已占建筑内 — 切勿外出采集！" },
-              { lead: "拾取手待命：", text: "关注本组集结，占领瞬间立即迁城，拾取飞出的弹药箱。" },
-              { lead: "最后冲刺：", text: "持续增援皇家兵工厂，直到倒计时归零。" }
+              { lead: "焦灼战（分差 ≤ 25K）：", text: "皇家兵工厂没有终场结算加分。紧盯分差，把重心放在建筑内累计的军工积分上。" },
+              { lead: "专打敌方高分薄弱建筑：", text: "队长寻找累计积分多、防守薄弱的敌方建筑发起集结——拿下即可大扣敌方分数并爆出弹药箱。" },
+              { lead: "严防大幅丢分：", text: "长期占领建筑的驻防人员绝不外出采集。若高分建筑被夺，立刻集结反攻夺回。" },
+              { lead: "拾取手与弹药箱：", text: "盯紧高分建筑的集结，占领瞬间立刻迁城，抢在敌方之前收光飞出的弹药箱。" },
+              { lead: "武器工坊（仅限队列3）：", text: "只派队列3去武器工坊采集，主力部队随时待命参与集结或驻防。" }
             ]
           ],
           teamSteps: {
@@ -3989,10 +4089,10 @@
           rosterTitle: 'قائمة {legion}',
           chatSectionTitle: 'رسائل جاهزة للنسخ في دردشة التحالف',
           copyBtn: 'نسخ الرسالة',
-          copiedBtn: 'تم النسخ!',
+          copiedBtn: 'تم النسخ',
           noMatchPrefix: "لم يتم العثور على لاعب مطابق لـ",
           noMatchSuffix: "راجع القائمة الكاملة في",
-          youAreLeader: " (هذا أنت — ابدأ الحشود لفريقك!)",
+          youAreLeader: " (هذا أنت — ابدأ الحشود لفريقك.)",
           groupRallyPartnerNote: "في المرحلة 1، انضم إلى أي حشد ضمن",
           orWord: "أو",
           looterBullets: [
@@ -4002,7 +4102,16 @@
             "انتقل فور الاحتلال لالتقاط مخازن الرصاص المتطايرة قبل العدو."
           ],
           phase3Looter: "أعطِ الأولوية لإرسال المسيرة 3 لجمع نقاط الترسانة المتساقطة في ورش الأسلحة والتقاط مخازن الرصاص، مع إبقاء فرقتك الرئيسية جاهزة للمساعدة في الدفاع.",
-          phase3Normal: "أرسل المسيرة 3 للجمع في ورش الأسلحة والتقاط النقاط المتساقطة. يبقى المدافعون داخل المباني المحتلة — لا تغادروا للجمع!",
+          phase3Leader: "راقب فارق النقاط. في المعركة المتقاربة (فارق حتى 25K)، لا يمنح المسبك مكافأة نهاية — ابحث عن مباني العدو ذات النقاط المتراكمة العالية والدفاع الضعيف، وشن حشودًا لاحتلالها (يخفض نقاطهم + يُسقط مخازن الرصاص)، واحمِ مبانينا القديمة من خسائر نقاط كبيرة.",
+          phase3Normal: "أرسل المسيرة 3 للجمع في ورش الأسلحة. يبقى المدافعون داخل المباني — لا تغادروا. في المعركة المتقاربة (≤ 25K)، انضم فورًا لحشود القادة على مباني العدو الضعيفة ذات النقاط العالية.",
+          closeBattleTitle: "خطة المرحلة 3 للمعركة المتقاربة والتعزيز (فارق ≤ 25K)",
+          closeBattleBullets: [
+            { lead: "لا توجد مكافأة نهاية للمسبك:", text: "السيطرة على المسبك الإمبراطوري عند 00:00 لا تمنح مكافأة إضافية — نقاط الترسانة المتراكمة داخل المباني تحسم المعارك المتقاربة." },
+            { lead: "تعزيز مشترك بين الفرق (المرحلتان 2 و 3):", text: "في المرحلة 1 عزّز مباني فريقك/مجموعتك. ومن المرحلة 2 فصاعدًا تسقط حدود الفرق — يمكن ويجب على أي لاعب (مثل الفريق A) تعزيز أي مبنى مهدد (حتى مباني الفريق C أو D) في الوقت المناسب." },
+            { lead: "التسريع الذكي وأبطال الحامية:", text: "استخدم تسريع المسيرة فورًا إذا كانت الحامية في حالة حرجة وبها مكان فارغ. أما إذا كانت ممتلئة وحشد العدو قادم فلا تسرّع مبكرًا — اضبط الوصول بعد الاصطدام مباشرة لتدخل القوات بدل أن ترتد في رحلة عودة طويلة. الأولوية لسيرجي/باتريك (60/20/20)، وإن كان كلاهما في حامية أخرى فأرسل أبطال فخ الدب / الهجوم بدل الإرسال بدون بطل." },
+            { lead: "منع الخسائر الكبيرة والاستعادة الفورية:", text: "فقدان مبنى احتفظنا به طويلًا قد يخصم قدرًا ضخمًا من النقاط فورًا. المدافعون لا يغادرون أبدًا — وإن خسرناه نبدأ حشدًا لاستعادته فورًا بينما يلتقط جامعو النقاط مخازن الرصاص." },
+            { lead: "القادة يصطادون مباني العدو عالية النقاط:", text: "عند فارق ≤ 25K، يبحث القادة عن مباني العدو ذات النقاط المتراكمة الضخمة والحامية الضعيفة — احتلالها يخفض رصيدهم ويُطاير مخازن الرصاص لجامعي النقاط." }
+          ],
           foundryPlansTitle: "خطط مسبك الأسلحة الإمبراطوري والمسيرات",
           planA: "احتلال مسبك الأسلحة الإمبراطوري في الدقيقة 15. الحفاظ على النماذج الأولية ومرافق الإصلاح.",
           planB: "احتلال مسبك الأسلحة الإمبراطوري في آخر 10 دقائق. الحفاظ على النماذج الأولية ومرافق الإصلاح.",
@@ -4045,7 +4154,7 @@
           cardCTitle: "الدفاع عن المباني المحتلة",
           cardCSub: "<strong>المنضم للحامية:</strong> سيرجي (Sergey) أو باتريك (Patrick)",
           garrisonHero: "بطل الحامية: سيرجي (Sergey) أو باتريك (Patrick)",
-          sergeyWhy: "لماذا ينجح هذا: يقلل سيرجي الضرر الوارد ويزيد باتريك صحة الفرقة. إرسال 60% من المشاة يحصّن الخط الأمامي لامتصاص حشود العدو القوية.",
+          sergeyWhy: "لماذا ينجح هذا: يقلل سيرجي الضرر الوارد ويزيد باتريك صحة الفرقة (60% مشاة تحصّن الخط الأمامي). لهما الأولوية، وإن كان كلاهما في حامية أخرى فأرسل أبطال فخ الدب / التعزيز الهجومي بدل الإرسال بدون بطل.",
           cardDEyebrow: "البطاقة D — دليل توزيع المسيرات",
           cardDTitle: "المسيرات من 1 إلى 6",
           cardDSub: "نظّم فرقك حتى تمتلئ الحشود بسرعة ولا تبقى المباني المحتلة فارغة أبدًا.",
@@ -4092,13 +4201,14 @@
               { lead: "موجة الانتقال الثانية:", text: "بعد استقرار الفريقين A و C، ينتقل الفريقان B و D إلى الوسط (واحدًا تلو الآخر)." },
               { lead: "دفاع المجموعة 1:", text: "يحافظ الفريقان A و B على مسبك الأسلحة الإمبراطوري والنموذج الأولي 1 ومستودع الذخائر ومرفق الإصلاح 1 ومرفق الإصلاح 3." },
               { lead: "دفاع المجموعة 2:", text: "يحافظ الفريقان C و D على مسبك الأسلحة الإمبراطوري والنموذج الأولي 2 ومرفق الإصلاح 2 ومرفق الإصلاح 4." },
-              { lead: "قاعدة الحامية:", text: "لا تترك أي مبنى محتل فارغًا — استخدم سيرجي أو باتريك (60/20/20) للدفاع." }
+              { lead: "التعزيز المشترك والتسريعات الذكية:", text: "لا حدود للفرق من المرحلة 2 فصاعدًا — أي فريق (مثل الفريق A) يعزز أي مبنى مهدد (حتى الفريق C/D). الأولوية لسيرجي/باتريك (60/20/20) أو أبطال فخ الدب إذا كانا مشغولين. سرّع فورًا عند الخطر الحرج، وإذا كانت الحامية ممتلئة أمام حشد قادم فاضبط الوصول بعد الاصطدام لتفادي الارتداد." }
             ],
             [
-              { lead: "ورش الأسلحة:", text: "أرسل المسيرة 3 (الفرقة الاحتياطية) للجمع في ورش الأسلحة والتقاط النقاط المتساقطة." },
-              { lead: "ثبات المدافعين:", text: "يبقى المدافعون داخل المباني المحتلة — لا تغادروا للجمع!" },
-              { lead: "يقظة جامعي النقاط:", text: "راقب حشود المجموعة وانتقل فور كل احتلال لجمع مخازن الرصاص المتطايرة." },
-              { lead: "الدفعة الأخيرة:", text: "حافظ على تعزيز مسبك الأسلحة الإمبراطوري حتى ينتهي الوقت." }
+              { lead: "معركة متقاربة (فارق ≤ 25K):", text: "المسبك الإمبراطوري لا يمنح مكافأة نهاية. راقب فارق النقاط وركّز على نقاط الترسانة المتراكمة داخل المباني." },
+              { lead: "استهداف مباني العدو الضعيفة:", text: "يبحث القادة عن مباني العدو ذات النقاط العالية والدفاع الضعيف — احتلالها يخفض نقاطهم ويُسقط مخازن الرصاص." },
+              { lead: "منع خسارة نقاط كبيرة:", text: "لا يغادر المدافعون مبانينا القديمة للجمع أبدًا. وإذا فقدنا مبنى غنيًا بالنقاط، نحتشد لاستعادته فورًا." },
+              { lead: "جامعو النقاط ومخازن الرصاص:", text: "راقب الحشود على المباني عالية النقاط وانتقل فور الاحتلال لجمع مخازن الرصاص قبل العدو." },
+              { lead: "ورش الأسلحة (المسيرة 3 فقط):", text: "أرسل المسيرة 3 فقط إلى ورش الأسلحة — أبقِ الفرق الرئيسية جاهزة للحشود والدفاع." }
             ]
           ],
           teamSteps: {
@@ -4159,7 +4269,7 @@
           personalPlanEyebrow: 'Il Tuo Piano di Battaglia Personale',
           troopPower: 'Potenza Truppe',
           yourTeamLeader: 'Capo Squadra:',
-          youAreLeader: ' (Sei tu — avvia i raduni per la tua squadra!)',
+          youAreLeader: ' (Sei tu — avvia i raduni per la tua squadra.)',
           groupRallyPartner: 'Partner di Raduno del Gruppo:',
           groupRallyPartnerNote: 'nella Fase 1, unisciti a qualsiasi raduno nel tuo',
           orWord: 'o',
@@ -4174,7 +4284,16 @@
           phase2Eyebrow: 'Fase 2 (Minuto 15) — Apertura Fonderia Imperiale',
           phase3Eyebrow: 'Fase 3 (Minuto 30) — Officine Armi e Finale',
           phase3Looter: 'Dai priorità all\'invio della Marcia 3 per raccogliere Punti Arsenale alle Officine Armi e prendere le Scorte di Proiettili, tenendo la squadra principale pronta a difendere.',
-          phase3Normal: 'Invia la Marcia 3 alle Officine Armi per raccogliere i punti caduti. I difensori restano dentro gli edifici conquistati — non uscire per raccogliere!',
+          phase3Leader: 'Osserva il divario punti. In una battaglia serrata (fino a 25K di scarto), la Fonderia non dà bonus finale — individua edifici nemici con molti punti accumulati e difesa debole, avvia raduni per prenderli (taglia i loro punti + libera Scorte di Proiettili) e difendi i nostri edifici storici da pesanti perdite di punti.',
+          phase3Normal: 'Invia la Marcia 3 alle Officine Armi per raccogliere i punti caduti. I difensori restano dentro — non uscite. In battaglia serrata (≤ 25K), unisciti subito ai raduni dei capi sugli edifici nemici vulnerabili ricchi di punti.',
+          closeBattleTitle: 'Piano Fase 3 — Battaglia Serrata e Rinforzi (Divario ≤ 25K)',
+          closeBattleBullets: [
+            { lead: 'Nessun bonus finale dalla Fonderia:', text: 'Tenere la Fonderia Imperiale allo 00:00 non dà bonus extra — i Punti Arsenale accumulati negli edifici decidono le sfide serrate.' },
+            { lead: 'Rinforzo tra squadre (Fasi 2 e 3):', text: 'Fase 1: rinforza gli edifici della tua Squadra/Gruppo. Dalla Fase 2 cadono i confini di squadra — chiunque (es. Squadra A) può e deve rinforzare in tempo qualsiasi edificio minacciato (anche di Squadra C o D).' },
+            { lead: 'Accelerazioni intelligenti e Eroi guarnigione:', text: 'Usa Accelerazioni Marcia subito se la guarnigione è critica con spazio libero. Se è piena con un raduno nemico in arrivo, non accelerare troppo presto — calcola l’arrivo subito dopo l’impatto così le truppe entrano senza rimbalzare in un lungo rientro. Priorità Sergey/Patrick (60/20/20); se entrambi sono già impegnati, invia eroi Trappola Orso / attacco piuttosto che nessun eroe.' },
+            { lead: 'Evita pesanti perdite e Riconquista subito:', text: 'Perdere un edificio tenuto a lungo costa enormi punti all’istante. I difensori non escono mai — se ne perdiamo uno, raduno immediato mentre i Saccheggiatori prendono le Scorte di Proiettili.' },
+            { lead: 'I Capi cercano obiettivi nemici ricchi di punti:', text: 'Entro 25K di scarto, i Capi Squadra cercano edifici nemici con tanti punti accumulati e guarnigione debole — prenderli taglia il loro punteggio E fa volare Scorte di Proiettili per i nostri Saccheggiatori.' }
+          ],
           foundryPlansTitle: 'Piani Fonderia Imperiale e Marce',
           planA: 'Prendi la Fonderia Imperiale al minuto 15. Mantieni Prototipi e Officine di Riparazione.',
           planB: 'Prendi la Fonderia Imperiale negli ultimi 10 minuti. Mantieni Prototipi e Officine di Riparazione.',
@@ -4254,7 +4373,7 @@
           cardCTitle: 'Difendere gli Edifici Conquistati',
           cardCSub: '<strong>Joiner Guarnigione:</strong> Sergey o Patrick',
           garrisonHero: 'Eroe Guarnigione: Sergey o Patrick',
-          sergeyWhy: 'Perché funziona: Sergey riduce i danni subiti e Patrick aumenta la salute della squadra. Il 60% di Fanteria regge i raduni nemici più pesanti.',
+          sergeyWhy: 'Perché funziona: Sergey riduce i danni subiti e Patrick aumenta la salute (60% di Fanteria regge la prima linea). Hanno priorità; se entrambi sono già in guarnigione altrove, invia eroi Trappola Orso / bonus offensivo anziché nessun eroe.',
           cardDEyebrow: 'Scheda D — Guida Distribuzione Marce',
           cardDTitle: 'Marce da 1 a 6',
           cardDSub: 'Mantieni le squadre organizzate così i raduni si riempiono in fretta e nessun edificio resta vuoto.',
@@ -4278,7 +4397,7 @@
           charsWord: 'caratteri',
           lineBreaksWord: 'a capo',
           copyBtn: 'Copia Messaggio',
-          copiedBtn: 'Copiato!',
+          copiedBtn: 'Copiato',
           stagePills: ['Pre-Battaglia', 'Fase 1: Apertura', 'Fase 2: Spinta Centro', 'Fase 2: Consolidamento', 'Fase 3: Officine'],
           stageTitles: ['Preparazione Pre-Battaglia', 'Fase 1 — Cattura Iniziale', 'Fase 2 — Parte 1: Spinta al Centro', 'Fase 2 — Parte 2: Consolidamento Centrale', 'Fase 3 — Officine Armi e Finale'],
           stageBullets: [
@@ -4305,13 +4424,14 @@
               { lead: 'Seconda Ondata:', text: 'Quando Squadra A e C sono posizionate, Squadra B e D si teletrasportano al centro uno alla volta.' },
               { lead: 'Difesa Gruppo 1:', text: 'Squadra A e B mantengono Fonderia Imperiale, Prototipo 1, Deposito Munizioni, Officina 1 e 3.' },
               { lead: 'Difesa Gruppo 2:', text: 'Squadra C e D mantengono Fonderia Imperiale, Prototipo 2, Officina 2 e 4.' },
-              { lead: 'Regola Guarnigione:', text: 'Non lasciare mai un edificio vuoto — usa Sergey o Patrick (60/20/20) per difendere.' }
+              { lead: 'Rinforzi tra squadre e Accelerazioni:', text: 'Nessun limite di squadra dalla Fase 2 — qualsiasi squadra (es. Squadra A) rinforza ogni edificio minacciato (anche Squadra C/D). Priorità Sergey/Patrick (60/20/20), oppure eroi Trappola Orso se già impegnati. Accelera se la guarnigione è critica; se piena contro un raduno, arriva subito dopo l’impatto per non rimbalzare.' }
             ],
             [
-              { lead: 'Officine Armi:', text: 'Invia la Marcia 3 alle Officine Armi per raccogliere i punti caduti.' },
-              { lead: 'Difensori Saldi:', text: 'I difensori restano dentro gli edifici conquistati — non uscire per raccogliere!' },
-              { lead: 'Saccheggiatori Pronti:', text: 'Osserva i raduni del Gruppo e teletrasportati subito sulle catture per le Scorte di Proiettili.' },
-              { lead: 'Spinta Finale:', text: 'Mantieni rinforzata la Fonderia Imperiale fino allo scadere del tempo.' }
+              { lead: 'Battaglia Serrata (Divario ≤ 25K):', text: 'La Fonderia Imperiale non dà bonus finale. Controlla il divario e punta sui Punti Arsenale accumulati negli edifici.' },
+              { lead: 'Colpisci Edifici Nemici Vulnerabili:', text: 'I Capi cercano edifici nemici con tanti punti accumulati e difesa debole — catturarli taglia i loro punti e rilascia Scorte di Proiettili.' },
+              { lead: 'Evita Pesanti Perdite di Punti:', text: 'I difensori non lasciano mai i nostri edifici storici. Se perdiamo un edificio ricco di punti, raduno immediato per riprenderlo.' },
+              { lead: 'Saccheggiatori & Scorte di Proiettili:', text: 'Segui i raduni sugli edifici ad alto punteggio e teletrasportati subito alla cattura per prendere le Scorte prima del nemico.' },
+              { lead: 'Officine Armi (solo Marcia 3):', text: 'Invia solo la Marcia 3 alle Officine Armi — tieni le squadre principali pronte a fare raduno o difendere.' }
             ]
           ],
           teamSteps: {
@@ -4372,7 +4492,7 @@
           personalPlanEyebrow: 'Ваш личный план битвы',
           troopPower: 'Сила войск',
           yourTeamLeader: 'Ваш лидер команды:',
-          youAreLeader: ' (Это вы — запускайте сборы для своей команды!)',
+          youAreLeader: ' (Это вы — запускайте сборы для своей команды.)',
           groupRallyPartner: 'Партнёр по сборам в группе:',
           groupRallyPartnerNote: 'в Фазе 1 присоединяйтесь к любому сбору в',
           orWord: 'или',
@@ -4387,7 +4507,16 @@
           phase2Eyebrow: 'Фаза 2 (15-я минута) — Открытие Императорской литейной',
           phase3Eyebrow: 'Фаза 3 (30-я минута) — Оружейные мастерские и финал',
           phase3Looter: 'В первую очередь отправляйте Поход 3 собирать выпавшие Очки арсенала в Оружейных мастерских и хватать разлетающиеся Тайники с патронами, держа основной отряд готовым к обороне.',
-          phase3Normal: 'Отправляйте Поход 3 на сбор в Оружейных мастерских и подбор выпавших очков. Защитники остаются внутри удерживаемых зданий — не уходите на сбор!',
+          phase3Leader: 'Следите за разрывом в счёте. В равной битве (разрыв до 25K) удержание Литейной до конца не даёт финального бонуса — ищите уязвимые здания врага с большим запасом накопленных очков, запускайте сборы на захват (срезает очки врага + вылетают Тайники с патронами) и берегите наши давние здания от крупных потерь очков.',
+          phase3Normal: 'Отправляйте Поход 3 на сбор в Оружейных мастерских. Защитники остаются внутри зданий — не уходите на сбор. В равной битве (≤ 25K) сразу присоединяйтесь к сборам лидеров на уязвимые здания врага с большими очками.',
+          closeBattleTitle: 'Фаза 3: Равная битва и подкрепления (разрыв ≤ 25K)',
+          closeBattleBullets: [
+            { lead: 'Нет финального бонуса за Литейную:', text: 'Удержание Императорской литейной в 00:00 не даёт дополнительного бонуса — в равном бою решают накопленные Очки арсенала внутри зданий.' },
+            { lead: 'Межкомандное подкрепление (Фазы 2 и 3):', text: 'Фаза 1: подкрепляйте здания своей Команды/Группы. С Фазы 2 границы команд исчезают — любой игрок (напр. Команды A) может и обязан вовремя подкрепить любое угрожаемое здание (даже Команды C или D).' },
+            { lead: 'Умные ускорения и герои гарнизона:', text: 'Ускоряйте поход сразу, если гарнизон на критическом здоровье и есть свободные места. Если гарнизон полон при идущем вражеском сборе, не ускоряйтесь раньше удара — подгадайте приход сразу после удара, чтобы войска зашли, а не отскочили в долгий обратный путь. Приоритет — Сергей/Патрик (60/20/20); если оба уже в гарнизонах, шлите героев Медвежьей охоты / атаки, это лучше, чем без героя.' },
+            { lead: 'Защита от крупных потерь и мгновенный возврат:', text: 'Потеря давно удерживаемого здания сразу стоит огромного числа очков. Защитники не уходят на сбор — при потере сразу запускаем сбор на возврат, пока Сборщики забирают выпавшие Тайники с патронами.' },
+            { lead: 'Лидеры ищут уязвимые «жирные» цели врага:', text: 'При разрыве ≤ 25K лидеры команд ищут вражеские здания с большим запасом накопленных очков и слабым гарнизоном — захват резко срезает их счёт И разбрасывает Тайники с патронами для наших Сборщиков.' }
+          ],
           foundryPlansTitle: 'Планы по Императорской литейной и походы',
           planA: 'Захватить Императорскую литейную на 15-й минуте. Удерживать Прототипы и Ремонтные станции.',
           planB: 'Захватить Императорскую литейную в последние 10 минут. Удерживать Прототипы и Ремонтные станции.',
@@ -4467,7 +4596,7 @@
           cardCTitle: 'Оборона удерживаемых зданий',
           cardCSub: '<strong>Участник гарнизона:</strong> Сергей или Патрик',
           garrisonHero: 'Герой гарнизона: Сергей или Патрик',
-          sergeyWhy: 'Почему это работает: Сергей снижает получаемый урон, а Патрик увеличивает здоровье отряда. 60% Пехоты укрепляют передовую, чтобы выдержать мощные сборы врага.',
+          sergeyWhy: 'Почему это работает: Сергей снижает получаемый урон, а Патрик увеличивает здоровье (60% Пехоты укрепляют передовую). Они в приоритете; если оба уже заняты в гарнизонах, отправляйте героев Медвежьей охоты / атаки — бонус лучше, чем поход без героя.',
           cardDEyebrow: 'Карточка D — Распределение походов',
           cardDTitle: 'Походы с 1 по 6',
           cardDSub: 'Держите отряды организованными, чтобы сборы заполнялись быстро, а захваченные здания никогда не оставались пустыми.',
@@ -4491,7 +4620,7 @@
           charsWord: 'симв.',
           lineBreaksWord: 'переносов',
           copyBtn: 'Копировать',
-          copiedBtn: 'Скопировано!',
+          copiedBtn: 'Скопировано',
           stagePills: ['Подготовка', 'Фаза 1: Старт', 'Фаза 2: Центр', 'Фаза 2: Укрепление', 'Фаза 3: Мастерские'],
           stageTitles: ['Предбоевая подготовка', 'Фаза 1 — Начальный захват', 'Фаза 2 — Часть 1: Прорыв в центр', 'Фаза 2 — Часть 2: Закрепление в центре', 'Фаза 3 — Оружейные мастерские и финал'],
           stageBullets: [
@@ -4518,13 +4647,14 @@
               { lead: 'Вторая волна телепортов:', text: 'Как только Команды A и C закрепятся, Команды B и D телепортируются в центр (по одному).' },
               { lead: 'Оборона Группы 1:', text: 'Команды A и B удерживают Императорскую литейную, Прототип 1, Склад боеприпасов, Ремонтную станцию 1 и Ремонтную станцию 3.' },
               { lead: 'Оборона Группы 2:', text: 'Команды C и D удерживают Императорскую литейную, Прототип 2, Ремонтную станцию 2 и Ремонтную станцию 4.' },
-              { lead: 'Правило гарнизона:', text: 'Никогда не оставляйте удерживаемое здание пустым — используйте Сергея или Патрика (60/20/20) для обороны.' }
+              { lead: 'Межкомандное подкрепление и ускорения:', text: 'С Фазы 2 нет деления на команды — любой игрок (напр. Команды A) подкрепляет любое угрожаемое здание (даже Команды C/D). Приоритет Сергей/Патрик (60/20/20), иначе герои Медвежьей охоты. Ускоряйте при критическом гарнизоне; если он полон перед вражеским сбором, приходите сразу после удара, чтобы не отскочить назад.' }
             ],
             [
-              { lead: 'Оружейные мастерские:', text: 'Отправляйте Поход 3 (запасной отряд) на сбор в Оружейные мастерские и подбор выпавших очков.' },
-              { lead: 'Защитники держат строй:', text: 'Защитники остаются внутри удерживаемых зданий — не уходите на сбор!' },
-              { lead: 'Сборщики начеку:', text: 'Следите за сборами Группы и сразу телепортируйтесь при захватах, чтобы забирать Тайники с патронами.' },
-              { lead: 'Финальный рывок:', text: 'Держите Императорскую литейную подкреплённой до самого конца таймера.' }
+              { lead: 'Равная битва (разрыв ≤ 25K):', text: 'Императорская литейная не даёт финального бонуса. Следите за разрывом в счёте и фокусируйтесь на накопленных очках в зданиях.' },
+              { lead: 'Охота на уязвимые здания врага:', text: 'Лидеры ищут вражеские здания с большими накопленными очками и слабой защитой — захват срезает счёт врага и выбивает Тайники с патронами.' },
+              { lead: 'Защита от крупных потерь очков:', text: 'Защитники никогда не покидают наши давние здания ради сбора. Если потеряли здание с большими очками — немедленно сбор на возврат.' },
+              { lead: 'Сборщики и Тайники с патронами:', text: 'Следите за сборами на богатые очками здания и сразу телепортируйтесь при захвате, чтобы забрать Тайники раньше врага.' },
+              { lead: 'Оружейные мастерские (только Поход 3):', text: 'На мастерские отправляйте только Поход 3 — держите основные отряды готовыми к сборам и обороне.' }
             ]
           ],
           teamSteps: {
@@ -4560,7 +4690,9 @@
             { id: 'msg-2', title: 'Message 2 — Phase 2 (Minute 15) & Imperial Foundry Plans', content: '🔥 PHASE 2 (MINUTE 15) 🔥\n\n• 🚀 Team A & Team C: Teleport center, take Imperial Foundry & reinforce.\n• 🚀 Once arrived, Team B & Team D teleport center (1-by-1) & reinforce.\n• Hold Prototypes & Repair Facilities; take Munitions Warehouse.\n\n📋 IMPERIAL FOUNDRY PLANS 📋\n\n• 🏭 Plan A: Take at minute 15. Hold Prototypes & Repair Facilities.\n• 🕒 Plan B: Take in last 10 minutes. Hold Prototypes & Repair Facilities.\n• 🏰 Plan C: Skip Imperial Foundry. Hold our own buildings.' },
             { id: 'msg-3', title: 'Message 3 — Hero Setup & Marches', content: '💥 HERO SETUP & MARCHES 💥\n\n🅰 PROTOTYPE / IMPERIAL FOUNDRY:\n• 👑 Leader: Strongest Squad | Joiner: Norah (50/0/50)\n• 💡 If Leader uses Sonya: Joiner Norah (40/20/40)\n\n🅱 REPAIR FACILITIES & OTHERS:\n• 👑 Leader: Strongest Hero | Joiner: Jessie or Jasser (50/10/40)\n\n🔒 DEFENSE GARRISON: Sergey or Patrick (60/20/20)\n\n👣 MARCHES: 1 and 2 for rallies, 3 for loot, 4 to 6 for garrison.' },
             { id: 'msg-4', title: 'Message 4 — Phase 3 (Minute 30) & Reminders', content: '💰 PHASE 3 (MINUTE 30) 💰\n\n• 🎁 Gather at Weapon Workshops & collect all points that drop.\n• 🏰 Defenders stay inside held buildings—do not leave to gather.\n\n🚨 QUICK REMINDERS 🚨\n\n• Save free teleports for Phase 2.\n• 🚫 Do not teleport unless a leader asks you.\n• Never leave one of our buildings empty.\n• 👑 Only Leaders start rallies.\n• Phase 1: Join rallies in your Group; Phase 2: Join any.' },
-            { id: 'msg-5', title: 'Message 5 — Looter Role & Duties', content: '🎒 LOOTER ROLE & DUTIES 🎒\n\n• 💰 When our alliance captures a building with significant arsenal points, Bullet Stashes fly out.\n\n• Collect them as soon as possible to recover or earn extra points.\n\n• 👀 Stay alert for upcoming captures and monitor your Group rallies.\n\n• 🚀 Teleport immediately upon capture to grab flying Bullet Stashes before the enemy.' }
+            { id: 'msg-5', title: 'Message 5 — Looter Role & Duties', content: '🎒 LOOTER ROLE & DUTIES 🎒\n\n• 💰 When our alliance captures a building with significant arsenal points, Bullet Stashes fly out.\n\n• Collect them as soon as possible to recover or earn extra points.\n\n• 👀 Stay alert for upcoming captures and monitor your Group rallies.\n\n• 🚀 Teleport immediately upon capture to grab flying Bullet Stashes before the enemy.' },
+            { id: 'msg-6', title: 'Message 6 — Phase 3 Close-Battle Strategy (≤ 25K Gap)', content: '🚨 PHASE 3: CLOSE BATTLE (≤ 25K GAP) 🚨\n\n• 🏭 Foundry gives NO end-of-match bonus — built-up points win.\n• 👑 Leaders: Scout enemy buildings with high built-up points & weak defense.\n• 💥 Capturing one cuts enemy score & drops Bullet Stashes (double swing).\n• 🎒 Looters: Teleport on capture to grab flying Bullet Stashes fast.\n• 🔒 Protect our long-held buildings — losing one causes heavy point loss.\n• 🔥 If we lose a high-point building, rally to retake it immediately.' },
+            { id: 'msg-7', title: 'Message 7 — Cross-Team Reinforcement & Smart Speedups', content: '🔒 REINFORCEMENT & SPEEDUP RULES 🔒\n\n• 🔷 Phase 1: Reinforce your own Team & Group buildings.\n• 🔥 Phase 2 & 3: No team limits — anyone reinforces any threatened building (e.g., Team A helps Team C).\n• 🚀 Smart Speedups: Speed up if garrison is critical. If full vs incoming rally, land right after impact so troops enter and do not bounce back.\n• 💂 Garrison Heroes: Sergey or Patrick (60/20/20) first; if already garrisoned, send Bear Trap heroes over no hero.' }
           ]
         },
         ko: {
@@ -4570,7 +4702,9 @@
             { id: 'msg-2', title: '메시지 2 — 2페이즈 (15분) & 무기공장 플랜', content: '🔥 2페이즈 (15분) 🔥\n\n• 🚀 A팀 & C팀: 중앙 텔레포트 후 왕립 무기공장 점령 및 지원.\n• 🚀 정착 후 B팀 & D팀 순차 중앙 텔레포트 및 지원.\n• 무기 시험장·무기 정비소 유지 및 무기고 점령.\n\n📋 왕립 무기공장 플랜 📋\n\n• 🏭 플랜 A: 15분에 점령. 무기 시험장 & 무기 정비소 유지.\n• 🕒 플랜 B: 종료 10분 전 점령. 무기 시험장 & 무기 정비소 유지.\n• 🏰 플랜 C: 무기공장 포기. 아군 보유 건물 사수.' },
             { id: 'msg-3', title: '메시지 3 — 영웅 편성 & 행군 배분', content: '💥 영웅 편성 & 행군 배분 💥\n\n🅰 무기 시험장 / 왕립 무기공장:\n• 👑 집결장: 최강 부대 | 참여: 노라 (50/0/50)\n• 💡 집결장 소냐 사용 시: 참여 노라 (40/20/40)\n\n🅱 무기 정비소 및 기타 건물:\n• 👑 집결장: 최강 영웅 | 참여: 제시 또는 자서 (50/10/40)\n\n🔒 수비 주둔: 세르게이 또는 패트릭 (60/20/20)\n\n👣 행군: 1·2 집결, 3 수집(루팅), 4~6 수비.' },
             { id: 'msg-4', title: '메시지 4 — 3페이즈 (30분) & 핵심 수칙', content: '💰 3페이즈 (30분) 💰\n\n• 🎁 무기 작업장에서 드롭되는 모든 포인트를 수집하세요.\n• 🏰 수비대는 건물 내부 유지 — 채집하러 나가지 마세요.\n\n🚨 핵심 수칙 🚨\n\n• 무료 텔레포트는 2페이즈까지 아껴두세요.\n• 🚫 지휘관 요청 없이 텔레포트 금지.\n• 아군 점령 건물을 절대 비워두지 마세요.\n• 👑 팀장만 집결을 시작합니다.\n• 1페이즈: 소속 그룹 집결 / 2페이즈: 전체 집결.' },
-            { id: 'msg-5', title: '메시지 5 — 루터 역할 및 임무', content: '🎒 루터(수집가) 역할 및 임무 🎒\n\n• 💰 병기 포인트가 많은 건물을 점령하면 탄약 상자가 주변으로 떨어집니다.\n\n• 가능한 빨리 수집해 포인트를 회수하고 추가 점수를 확보하세요.\n\n• 👀 그룹 집결을 주시하며 곧 점령될 건물을 확인하세요.\n\n• 🚀 점령 즉시 텔레포트해 적보다 먼저 탄약 상자를 획득하세요.' }
+            { id: 'msg-5', title: '메시지 5 — 루터 역할 및 임무', content: '🎒 루터(수집가) 역할 및 임무 🎒\n\n• 💰 병기 포인트가 많은 건물을 점령하면 탄약 상자가 주변으로 떨어집니다.\n\n• 가능한 빨리 수집해 포인트를 회수하고 추가 점수를 확보하세요.\n\n• 👀 그룹 집결을 주시하며 곧 점령될 건물을 확인하세요.\n\n• 🚀 점령 즉시 텔레포트해 적보다 먼저 탄약 상자를 획득하세요.' },
+            { id: 'msg-6', title: '메시지 6 — 3페이즈 접전 전략 (25K 이하 차이)', content: '🚨 3페이즈: 접전 전략 (25K 이하 차이) 🚨\n\n• 🏭 무기공장은 종료 보너스 없음 — 건물 누적 포인트가 승부.\n• 👑 팀장: 누적 포인트가 많고 수비가 약한 적 건물을 탐색하세요.\n• 💥 탈취 시 적 점수 대폭 감소 + 탄약 상자 드롭 (이중 역전).\n• 🎒 루터: 점령 즉시 텔레포트해 탄약 상자를 빠르게 회수하세요.\n• 🔒 아군 장기 보유 건물 사수 — 빼앗기면 막대한 포인트 손실.\n• 🔥 고포인트 건물을 잃으면 즉시 집결로 탈환하세요.' },
+            { id: 'msg-7', title: '메시지 7 — 팀 구분 없는 지원 & 행군 가속', content: '🔒 증원 지원 & 행군 가속 수칙 🔒\n\n• 🔷 1페이즈: 소속 팀·그룹 건물을 지원하세요.\n• 🔥 2·3페이즈: 팀 제한 없음 — A팀원도 위험한 C·D팀 건물을 즉시 지원.\n• 🚀 스마트 가속: 주둔 체력이 위급하면 즉시 가속. 만석에 적 집결이 오면 튕겨 돌아오지 않게 타격 직후 도착.\n• 💂 수비 영웅: 세르게이/패트릭(60/20/20) 우선. 이미 주둔 중이면 영웅 없이 보내기보다 곰 사냥 영웅을 보내세요.' }
           ]
         },
         id: {
@@ -4580,7 +4714,9 @@
             { id: 'msg-2', title: 'Pesan 2 — Fase 2 (Menit 15) & Rencana Foundry', content: '🔥 FASE 2 (MENIT 15) 🔥\n\n• 🚀 Tim A & Tim C: Teleport tengah, rebut Imperial Foundry & perkuat.\n• 🚀 Setelah tiba, Tim B & Tim D teleport tengah (satu per satu) & perkuat.\n• Jaga Prototype & Repair Facility; rebut Munitions Warehouse.\n\n📋 RENCANA IMPERIAL FOUNDRY 📋\n\n• 🏭 Plan A: Rebut menit 15. Jaga Prototype & Repair Facility.\n• 🕒 Plan B: Rebut 10 menit terakhir. Jaga Prototype & Repair Facility.\n• 🏰 Plan C: Lewati Imperial Foundry. Jaga bangunan kita.' },
             { id: 'msg-3', title: 'Pesan 3 — Susunan Hero & March', content: '💥 SUSUNAN HERO & MARCH 💥\n\n🅰 PROTOTYPE / IMPERIAL FOUNDRY:\n• 👑 Ketua: Skuad Terkuat | Joiner: Norah (50/0/50)\n• 💡 Jika Ketua pakai Sonya: Joiner Norah (40/20/40)\n\n🅱 REPAIR FACILITY & LAINNYA:\n• 👑 Ketua: Hero Terkuat | Joiner: Jessie atau Jasser (50/10/40)\n\n🔒 GARNISUN BERTAHAN: Sergey atau Patrick (60/20/20)\n\n👣 MARCH: 1 & 2 rally, 3 loot, 4 sampai 6 garnisun.' },
             { id: 'msg-4', title: 'Pesan 4 — Fase 3 (Menit 30) & Pengingat', content: '💰 FASE 3 (MENIT 30) 💰\n\n• 🎁 Kumpulkan semua poin yang jatuh di Weapon Workshops.\n• 🏰 Penjaga tetap di dalam bangunan—jangan keluar untuk mengumpulkan.\n\n🚨 PENGINGAT CEPAT 🚨\n\n• Simpan teleport gratis untuk Fase 2.\n• 🚫 Jangan teleport kecuali diminta ketua.\n• Jangan pernah biarkan bangunan kita kosong.\n• 👑 Hanya Ketua yang memulai rally.\n• Fase 1: Gabung rally Grup Anda; Fase 2: Gabung mana saja.' },
-            { id: 'msg-5', title: 'Pesan 5 — Peran & Tugas Looter', content: '🎒 PERAN & TUGAS LOOTER 🎒\n\n• 💰 Saat aliansi merebut bangunan berpoin besar, Bullet Stash akan berterbangan.\n\n• Kumpulkan secepat mungkin untuk memulihkan atau mendapat poin tambahan.\n\n• 👀 Pantau terus rally Grup untuk perebutan berikutnya.\n\n• 🚀 Segera teleport saat direbut untuk mengambil Bullet Stash sebelum musuh.' }
+            { id: 'msg-5', title: 'Pesan 5 — Peran & Tugas Looter', content: '🎒 PERAN & TUGAS LOOTER 🎒\n\n• 💰 Saat aliansi merebut bangunan berpoin besar, Bullet Stash akan berterbangan.\n\n• Kumpulkan secepat mungkin untuk memulihkan atau mendapat poin tambahan.\n\n• 👀 Pantau terus rally Grup untuk perebutan berikutnya.\n\n• 🚀 Segera teleport saat direbut untuk mengambil Bullet Stash sebelum musuh.' },
+            { id: 'msg-6', title: 'Pesan 6 — Fase 3 Laga Ketat (Selisih ≤ 25K)', content: '🚨 FASE 3: LAGA KETAT (SELISIH ≤ 25K) 🚨\n\n• 🏭 Foundry TANPA bonus akhir laga — poin menumpuk penentunya.\n• 👑 Ketua: Cari bangunan musuh berpoin tinggi & pertahanan lemah.\n• 💥 Merebutnya memotong skor musuh & menjatuhkan Bullet Stash.\n• 🎒 Looter: Segera teleport saat direbut untuk ambil Bullet Stash.\n• 🔒 Jaga bangunan lama kita — kehilangan satu bikin rugi poin besar.\n• 🔥 Jika kehilangan bangunan berpoin besar, segera rally rebut lagi.' },
+            { id: 'msg-7', title: 'Pesan 7 — Bantuan Lintas Tim & March Speedup', content: '🔒 ATURAN BANTUAN & SPEEDUP 🔒\n\n• 🔷 Fase 1: Perkuat bangunan Tim & Grup sendiri.\n• 🔥 Fase 2 & 3: Tanpa batas tim — siapa pun membantu bangunan terancam (mis. Tim A bantu Tim C).\n• 🚀 Speedup Cerdas: Speedup jika garnisun kritis. Jika penuh saat rally datang, tiba tepat setelah benturan agar tidak terpental balik.\n• 💂 Hero Garnisun: Prioritas Sergey/Patrick (60/20/20); jika sudah terpakai, kirim hero Bear Trap daripada tanpa hero.' }
           ]
         },
         ja: {
@@ -4590,7 +4726,9 @@
             { id: 'msg-2', title: 'メッセージ 2 — フェーズ2 (15分) & 兵器工場プラン', content: '🔥 フェーズ2 (15分) 🔥\n\n• 🚀 チームA & C: 中央移転し王室兵器工場を占領・増援。\n• 🚀 定着後、チームB & Dが順番に中央移転・増援。\n• 武器試験場と武器修理工場を維持し兵器倉庫を占領。\n\n📋 王室兵器工場プラン 📋\n\n• 🏭 プランA: 15分で占領。武器試験場と武器修理工場を維持。\n• 🕒 プランB: 残り10分で占領。武器試験場と武器修理工場を維持。\n• 🏰 プランC: 見送り。自軍施設を死守。' },
             { id: 'msg-3', title: 'メッセージ 3 — 英雄編成 & 部隊配分', content: '💥 英雄編成 & 部隊配分 💥\n\n🅰 武器試験場 / 王室兵器工場:\n• 👑 集結主: 最強編成 | 参加: ノラ (50/0/50)\n• 💡 集結主がソニア使用時: 参加 ノラ (40/20/40)\n\n🅱 武器修理工場 & その他施設:\n• 👑 集結主: 最強英雄 | 参加: ジェシー/ジャセル (50/10/40)\n\n🔒 防衛駐屯: セルゲイ/パトリック (60/20/20)\n\n👣 部隊: 1・2軍集結、3軍回収、4〜6軍防衛。' },
             { id: 'msg-4', title: 'メッセージ 4 — フェーズ3 (30分) & 注意事項', content: '💰 フェーズ3 (30分) 💰\n\n• 🎁 武器工房で落ちたポイントをすべて回収。\n• 🏰 防衛担当は施設内に留まり、回収へ出ないこと。\n\n🚨 重要リマインダー 🚨\n\n• 無料移転はフェーズ2まで温存。\n• 🚫 リーダーの指示なしで移転しない。\n• 占領施設を絶対に空にしない。\n• 👑 集結開始はリーダーのみ。\n• フェーズ1は同グループ内、フェーズ2は全集結に参加。' },
-            { id: 'msg-5', title: 'メッセージ 5 — ルーターの役割と任務', content: '🎒 ルーター(回収役)の任務 🎒\n\n• 💰 ポイントの多い施設を占領すると弾薬箱が周囲に飛び散ります。\n\n• 素早く回収してポイントを取り戻し、追加点を稼ぎましょう。\n\n• 👀 グループの集結を監視し、占領タイミングに備えてください。\n\n• 🚀 占領と同時に移転し、敵より先に弾薬箱を回収しましょう。' }
+            { id: 'msg-5', title: 'メッセージ 5 — ルーターの役割と任務', content: '🎒 ルーター(回収役)の任務 🎒\n\n• 💰 ポイントの多い施設を占領すると弾薬箱が周囲に飛び散ります。\n\n• 素早く回収してポイントを取り戻し、追加点を稼ぎましょう。\n\n• 👀 グループの集結を監視し、占領タイミングに備えてください。\n\n• 🚀 占領と同時に移転し、敵より先に弾薬箱を回収しましょう。' },
+            { id: 'msg-6', title: 'メッセージ 6 — フェーズ3 接戦戦略 (点差25K以内)', content: '🚨 フェーズ3: 接戦戦略 (点差25K以内) 🚨\n\n• 🏭 兵器工場に終了時ボーナスなし — 蓄積ポイントが勝負。\n• 👑 リーダー: 蓄積ポイントが多く防衛の薄い敵施設を探索。\n• 💥 奪取で敵スコア減少＆弾薬箱ドロップの二重逆転。\n• 🎒 ルーター: 占領と同時に移転して弾薬箱を即回収。\n• 🔒 長期占領施設を死守 — 失うと一気に大量失点。\n• 🔥 高ポイント施設を奪われたら即座に集結で奪還。' },
+            { id: 'msg-7', title: 'メッセージ 7 — チーム横断増援 & 行軍加速', content: '🔒 増援ルール & 行軍加速の活用 🔒\n\n• 🔷 フェーズ1: 所属チーム・グループの施設を増援。\n• 🔥 フェーズ2・3: チーム制限なし — チームAでも危機のチームC・D施設を即増援。\n• 🚀 賢い加速: 兵力が危険なら即加速。満員で敵集結が来る時は弾かれ帰還を防ぐため着弾直後に到着。\n• 💂 防衛英雄: セルゲイ/パトリック(60/20/20)優先。出払っていれば英雄なしより熊狩り英雄を送ろう。' }
           ]
         },
         de: {
@@ -4600,7 +4738,9 @@
             { id: 'msg-2', title: 'Nachricht 2 — Phase 2 (Minute 15) & Gießerei-Pläne', content: '🔥 PHASE 2 (MINUTE 15) 🔥\n\n• 🚀 Team A & C: Ins Zentrum teleportieren, Gießerei einnehmen & verstärken.\n• 🚀 Danach teleportieren Team B & D einzeln ins Zentrum & verstärken.\n• Prototypen & Reparaturanlagen halten; Munitionslager nehmen.\n\n📋 GIESSEREI-PLÄNE 📋\n\n• 🏭 Plan A: Bei Minute 15 einnehmen. Prototypen & Anlagen halten.\n• 🕒 Plan B: In den letzten 10 Minuten einnehmen. Prototypen & Anlagen halten.\n• 🏰 Plan C: Gießerei auslassen. Eigene Gebäude halten.' },
             { id: 'msg-3', title: 'Nachricht 3 — Helden-Setup & Märsche', content: '💥 HELDEN-SETUP & MÄRSCHE 💥\n\n🅰 PROTOTYP / GIESSEREI:\n• 👑 Leiter: Stärkster Trupp | Beitritt: Norah (50/0/50)\n• 💡 Falls Leiter Sonya nutzt: Beitritt Norah (40/20/40)\n\n🅱 REPARATURANLAGEN & ANDERE:\n• 👑 Leiter: Stärkster Held | Beitritt: Jessie/Jasser (50/10/40)\n\n🔒 GARNISON: Sergey oder Patrick (60/20/20)\n\n👣 MÄRSCHE: 1 & 2 Rallyes, 3 Beute, 4–6 Garnison.' },
             { id: 'msg-4', title: 'Nachricht 4 — Phase 3 (Minute 30) & Hinweise', content: '💰 PHASE 3 (MINUTE 30) 💰\n\n• 🎁 Bei Waffenwerkstätten sammeln & alle Punkte aufheben.\n• 🏰 Verteidiger bleiben im Gebäude—nicht zum Sammeln rausgehen.\n\n🚨 WICHTIGE REGELN 🚨\n\n• Kostenlose Teleports für Phase 2 sparen.\n• 🚫 Nur auf Anweisung teleportieren.\n• Niemals ein Gebäude leer lassen.\n• 👑 Nur Leiter starten Rallyes.\n• Phase 1: Gruppen-Rallyes; Phase 2: alle Rallyes.' },
-            { id: 'msg-5', title: 'Nachricht 5 — Plünderer-Aufgabe', content: '🎒 PLÜNDERER-AUFGABE 🎒\n\n• 💰 Bei Eroberung punktereicher Gebäude fliegen Munitionsvorräte heraus.\n\n• Sammle sie schnell ein, um Punkte zurückzuholen oder Extrapunkte zu verdienen.\n\n• 👀 Beobachte Gruppen-Rallyes für kommende Eroberungen.\n\n• 🚀 Teleportiere sofort bei Eroberung, um Vorräte vor dem Feind zu holen.' }
+            { id: 'msg-5', title: 'Nachricht 5 — Plünderer-Aufgabe', content: '🎒 PLÜNDERER-AUFGABE 🎒\n\n• 💰 Bei Eroberung punktereicher Gebäude fliegen Munitionsvorräte heraus.\n\n• Sammle sie schnell ein, um Punkte zurückzuholen oder Extrapunkte zu verdienen.\n\n• 👀 Beobachte Gruppen-Rallyes für kommende Eroberungen.\n\n• 🚀 Teleportiere sofort bei Eroberung, um Vorräte vor dem Feind zu holen.' },
+            { id: 'msg-6', title: 'Nachricht 6 — Phase 3 Knappe Schlacht (≤ 25K)', content: '🚨 PHASE 3: KNAPPE SCHLACHT (≤ 25K) 🚨\n\n• 🏭 Gießerei gibt KEINEN Endbonus — gesammelte Punkte entscheiden.\n• 👑 Leiter: Suche Feindgebäude mit vielen Punkten & dünner Abwehr.\n• 💥 Eroberung senkt Gegnerpunkte & wirft Munitionsvorräte ab.\n• 🎒 Plünderer: Sofort teleportieren und Munitionsvorräte holen.\n• 🔒 Schütze unsere alten Gebäude — Verlust kostet sehr viele Punkte.\n• 🔥 Verlieren wir ein Punktegebäude, sofort per Rallye zurückholen.' },
+            { id: 'msg-7', title: 'Nachricht 7 — Teamübergreifende Verstärkung & Speedups', content: '🔒 VERSTÄRKUNG & MARSCH-BESCHLEUNIGER 🔒\n\n• 🔷 Phase 1: Eigene Team- & Gruppengebäude verstärken.\n• 🔥 Phase 2 & 3: Keine Teamgrenzen — jeder hilft jedem bedrohten Gebäude (z.B. Team A hilft C).\n• 🚀 Kluge Speedups: Bei kritischer Garnison sofort beschleunigen. Ist sie vor einer Rallye voll, direkt nach Einschlag ankommen statt abzuprallen.\n• 💂 Garnison-Helden: Sergey/Patrick (60/20/20) zuerst; sonst Bärenjagd-Helden statt kein Held.' }
           ]
         },
         fr: {
@@ -4610,7 +4750,9 @@
             { id: 'msg-2', title: 'Message 2 — Phase 2 (Minute 15) & Plans Fonderie', content: '🔥 PHASE 2 (MINUTE 15) 🔥\n\n• 🚀 Équipes A & C : Téléportation centre, prendre Fonderie & renforcer.\n• 🚀 Ensuite, Équipes B & D au centre (un par un) & renforcer.\n• Tenir Prototypes & Stations de Réparation ; prendre Entrepôt de Munitions.\n\n📋 PLANS FONDERIE IMPÉRIALE 📋\n\n• 🏭 Plan A : Prendre à 15 min. Tenir Prototypes & Stations de Réparation.\n• 🕒 Plan B : Prendre aux 10 dernières min. Tenir Prototypes & Stations.\n• 🏰 Plan C : Ignorer la Fonderie. Défendre nos bâtiments.' },
             { id: 'msg-3', title: 'Message 3 — Héros & Marches', content: '💥 HÉROS & MARCHES 💥\n\n🅰 PROTOTYPE / FONDERIE IMPÉRIALE :\n• 👑 Chef : Meilleure Escouade | Rejoint : Norah (50/0/50)\n• 💡 Si le Chef utilise Sonya : Norah (40/20/40)\n\n🅱 STATIONS DE RÉPARATION & AUTRES :\n• 👑 Chef : Meilleur Héros | Rejoint : Jessie/Jasser (50/10/40)\n\n🔒 GARNISON : Sergey ou Patrick (60/20/20)\n\n👣 MARCHES : 1 & 2 ralliements, 3 butin, 4 à 6 garnison.' },
             { id: 'msg-4', title: 'Message 4 — Phase 3 (Minute 30) & Rappels', content: '💰 PHASE 3 (MINUTE 30) 💰\n\n• 🎁 Récoltez aux Ateliers d\'Armes & ramassez les points.\n• 🏰 Les défenseurs restent dedans—ne sortez pas récolter.\n\n🚨 RAPPELS RAPIDES 🚨\n\n• Gardez les téléportations gratuites pour Phase 2.\n• 🚫 Ne vous téléportez pas sans ordre d\'un chef.\n• Ne laissez jamais un bâtiment vide.\n• 👑 Seuls les Chefs lancent les ralliements.\n• Phase 1 : votre Groupe ; Phase 2 : tous.' },
-            { id: 'msg-5', title: 'Message 5 — Rôle du Pilleur', content: '🎒 RÔLE & DEVOIRS DU PILLEUR 🎒\n\n• 💰 Quand l\'alliance capture un bâtiment riche en points, des Réserves de Balles s\'éparpillent.\n\n• Ramassez-les vite pour récupérer ou gagner des points bonus.\n\n• 👀 Anticipez les prochaines captures et surveillez les ralliements de votre Groupe.\n\n• 🚀 Téléportez-vous dès la capture pour les prendre avant l\'ennemi.' }
+            { id: 'msg-5', title: 'Message 5 — Rôle du Pilleur', content: '🎒 RÔLE & DEVOIRS DU PILLEUR 🎒\n\n• 💰 Quand l\'alliance capture un bâtiment riche en points, des Réserves de Balles s\'éparpillent.\n\n• Ramassez-les vite pour récupérer ou gagner des points bonus.\n\n• 👀 Anticipez les prochaines captures et surveillez les ralliements de votre Groupe.\n\n• 🚀 Téléportez-vous dès la capture pour les prendre avant l\'ennemi.' },
+            { id: 'msg-6', title: 'Message 6 — Phase 3 Bataille Serrée (≤ 25K)', content: '🚨 PHASE 3 : BATAILLE SERRÉE (≤ 25K) 🚨\n\n• 🏭 La Fonderie ne donne AUCUN bonus final — les points stockés gagnent.\n• 👑 Chefs : Repérez les bâtiments ennemis riches en points et peu défendus.\n• 💥 Les prendre réduit leur score + libère des Réserves de Balles.\n• 🎒 Pilleurs : Téléportez-vous dès la capture pour tout ramasser.\n• 🔒 Protégez nos bâtiments anciens — une perte coûte beaucoup de points.\n• 🔥 Si on perd un bâtiment clé, ralliement immédiat pour le reprendre.' },
+            { id: 'msg-7', title: 'Message 7 — Renforts inter-équipes & Accélérateurs', content: '🔒 RÈGLES DE RENFORT & ACCÉLÉRATEURS 🔒\n\n• 🔷 Phase 1 : Renforcez les bâtiments de votre Équipe/Groupe.\n• 🔥 Phases 2 & 3 : Aucune limite d\'équipe — tous renforcent tout bâtiment menacé (ex. A aide C).\n• 🚀 Accélérateurs : Accélérez si garnison critique. Si pleine face à un ralliement, arrivez juste après impact pour ne pas rebondir.\n• 💂 Héros : Sergey/Patrick (60/20/20) d\'abord ; sinon héros Chasse à l\'Ours plutôt qu\'aucun héros.' }
           ]
         },
         zh: {
@@ -4620,7 +4762,9 @@
             { id: 'msg-2', title: '消息 2 — 第二阶段（15分钟）与兵工厂方案', content: '🔥 第二阶段（15分钟）🔥\n\n• 🚀 A队与C队：迁城至中央，占领皇家兵工厂并增援。\n• 🚀 站稳后，B队与D队依次迁城至中央并增援。\n• 守住武器试验场与武器维修厂，占领军火库。\n\n📋 皇家兵工厂方案 📋\n\n• 🏭 方案A：15分钟直接占领，守住武器试验场与武器维修厂。\n• 🕒 方案B：最后10分钟抢占，守住武器试验场与武器维修厂。\n• 🏰 方案C：放弃皇家兵工厂，全力守住己方建筑。' },
             { id: 'msg-3', title: '消息 3 — 英雄配置与队列分配', content: '💥 英雄配置与队列分配 💥\n\n🅰 武器试验场 / 皇家兵工厂：\n• 👑 队长：最强主力 | 车身：诺拉 (50/0/50)\n• 💡 若队长用索尼娅：车身诺拉 (40/20/40)\n\n🅱 武器维修厂及其他建筑：\n• 👑 队长：可用最强英雄 | 车身：杰西或杰塞尔 (50/10/40)\n\n🔒 驻防防守：谢尔盖或帕特里克 (60/20/20)\n\n👣 队列：1、2集结，3拾取，4至6驻防。' },
             { id: 'msg-4', title: '消息 4 — 第三阶段（30分钟）与注意事项', content: '💰 第三阶段（30分钟）💰\n\n• 🎁 前往武器工坊采集并拾取所有掉落积分。\n• 🏰 驻防成员留在建筑内，切勿外出采集。\n\n🚨 重要提醒 🚨\n\n• 免费迁城留给第二阶段。\n• 🚫 未经队长要求请勿随意迁城。\n• 绝不让已占建筑空置。\n• 👑 仅由队长发起集结。\n• 第一阶段加入本组集结；第二阶段可加入任意集结。' },
-            { id: 'msg-5', title: '消息 5 — 拾取手职责', content: '🎒 拾取手职责 🎒\n\n• 💰 联盟占领高积分建筑时，周围会飞出大量弹药箱。\n\n• 请尽快拾取以挽回或赚取额外积分。\n\n• 👀 密切关注本组集结，预判即将占领的建筑。\n\n• 🚀 占领瞬间立即迁城，抢在敌方前捡取飞出的弹药箱。' }
+            { id: 'msg-5', title: '消息 5 — 拾取手职责', content: '🎒 拾取手职责 🎒\n\n• 💰 联盟占领高积分建筑时，周围会飞出大量弹药箱。\n\n• 请尽快拾取以挽回或赚取额外积分。\n\n• 👀 密切关注本组集结，预判即将占领的建筑。\n\n• 🚀 占领瞬间立即迁城，抢在敌方前捡取飞出的弹药箱。' },
+            { id: 'msg-6', title: '消息 6 — 第三阶段焦灼战策略（分差 ≤ 25K）', content: '🚨 第三阶段：焦灼战（分差 ≤ 25K）🚨\n\n• 🏭 兵工厂无终场结算加分——建筑累计积分定胜负。\n• 👑 队长：排查敌方累计积分高、驻防薄弱的建筑。\n• 💥 拿下直接大扣敌方分数 + 爆出弹药箱（双重逆转）。\n• 🎒 拾取手：占领瞬间立刻迁城，抢收飞出的弹药箱。\n• 🔒 死守我方长期建筑——失守会造成大幅丢分。\n• 🔥 若高分建筑被抢，立刻全员集结反攻夺回。' },
+            { id: 'msg-7', title: '消息 7 — 跨队增援与巧用行军加速', content: '🔒 增援与行军加速规则 🔒\n\n• 🔷 第一阶段：增援本队与本组建筑。\n• 🔥 第二/三阶段：不限队伍——任意成员均可增援任何受威胁建筑（如A队支援C队）。\n• 🚀 巧用加速：驻防危急立刻加速；若当前满员面对敌方集结，卡在撞击后抵达进驻，避免满员弹回浪费返程。\n• 💂 驻防英雄：优先谢尔盖/帕特里克(60/20/20)；若均已驻防，派打熊英雄总比无英雄强。' }
           ]
         },
         es: {
@@ -4630,7 +4774,9 @@
             { id: 'msg-2', title: 'Mensaje 2 — Fase 2 (Minuto 15) y Planes', content: '🔥 FASE 2 (MINUTO 15) 🔥\n\n• 🚀 Equipos A y C: Teletransporte al centro, tomar Fundición y reforzar.\n• 🚀 Luego, Equipos B y D al centro (uno por uno) y reforzar.\n• Mantener Prototipos e Instalaciones de Reparación; tomar Almacén de Municiones.\n\n📋 PLANES FUNDICIÓN IMPERIAL 📋\n\n• 🏭 Plan A: Tomar al min 15. Mantener Prototipos e Instalaciones de Reparación.\n• 🕒 Plan B: Tomar en los últimos 10 min. Mantener Prototipos e Instalaciones.\n• 🏰 Plan C: Omitir Fundición. Defender nuestros edificios.' },
             { id: 'msg-3', title: 'Mensaje 3 — Héroes y Marchas', content: '💥 HÉROES Y MARCHAS 💥\n\n🅰 PROTOTIPO / FUNDICIÓN IMPERIAL:\n• 👑 Líder: Escuadrón más fuerte | Miembro: Norah (50/0/50)\n• 💡 Si Líder usa Sonya: Norah (40/20/40)\n\n🅱 INSTALACIONES DE REPARACIÓN Y OTROS:\n• 👑 Líder: Héroe más fuerte | Miembro: Jessie/Jasser (50/10/40)\n\n🔒 GUARNICIÓN: Sergey o Patrick (60/20/20)\n\n👣 MARCHAS: 1 y 2 rallies, 3 botín, 4 a 6 guarnición.' },
             { id: 'msg-4', title: 'Mensaje 4 — Fase 3 (Minuto 30) y Recordatorios', content: '💰 FASE 3 (MINUTO 30) 💰\n\n• 🎁 Recolecta en Talleres de Armas y recoge puntos caídos.\n• 🏰 Defensores permanecen dentro—no salgan a recolectar.\n\n🚨 RECORDATORIOS 🚨\n\n• Guarda teletransportes gratis para Fase 2.\n• 🚫 No te teletransportes sin orden de un líder.\n• Nunca dejes un edificio vacío.\n• 👑 Solo los Líderes inician rallies.\n• Fase 1: rallies de tu Grupo; Fase 2: cualquiera.' },
-            { id: 'msg-5', title: 'Mensaje 5 — Rol de Saqueador', content: '🎒 ROL DE SAQUEADOR 🎒\n\n• 💰 Al capturar un edificio con muchos puntos, salen volando Alijos de Balas.\n\n• Recógelos lo antes posible para recuperar o ganar puntos extra.\n\n• 👀 Mantente atento a las próximas capturas y vigila los rallies de tu Grupo.\n\n• 🚀 Teletranspórtate al instante para agarrarlos antes que el enemigo.' }
+            { id: 'msg-5', title: 'Mensaje 5 — Rol de Saqueador', content: '🎒 ROL DE SAQUEADOR 🎒\n\n• 💰 Al capturar un edificio con muchos puntos, salen volando Alijos de Balas.\n\n• Recógelos lo antes posible para recuperar o ganar puntos extra.\n\n• 👀 Mantente atento a las próximas capturas y vigila los rallies de tu Grupo.\n\n• 🚀 Teletranspórtate al instante para agarrarlos antes que el enemigo.' },
+            { id: 'msg-6', title: 'Mensaje 6 — Fase 3 Batalla Cerrada (≤ 25K)', content: '🚨 FASE 3: BATALLA CERRADA (≤ 25K) 🚨\n\n• 🏭 La Fundición NO da bono final — ganan los puntos acumulados.\n• 👑 Líderes: Busquen edificios enemigos con muchos puntos y poca defensa.\n• 💥 Tomarlos recorta su puntaje + suelta Alijos de Balas (doble giro).\n• 🎒 Saqueadores: Teletransporte inmediato al capturar para recogerlos.\n• 🔒 Protejan nuestros edificios antiguos — perder uno cuesta muchos puntos.\n• 🔥 Si perdemos un edificio valioso, rally inmediato para recuperarlo.' },
+            { id: 'msg-7', title: 'Mensaje 7 — Refuerzo entre Equipos y Aceleradores', content: '🔒 REGLAS DE REFUERZO Y ACELERADORES 🔒\n\n• 🔷 Fase 1: Refuerza edificios de tu Equipo y Grupo.\n• 🔥 Fases 2 y 3: Sin límites de equipo — todos refuerzan cualquier edificio amenazado (ej. A ayuda a C).\n• 🚀 Aceleradores: Acelera si guarnición está crítica. Si está llena ante un rally, llega justo tras el impacto para entrar sin rebotar.\n• 💂 Héroes: Sergey/Patrick (60/20/20) primero; si ya defienden, envía héroes de Trampa de Oso antes que sin héroe.' }
           ]
         },
         tr: {
@@ -4640,7 +4786,9 @@
             { id: 'msg-2', title: 'Mesaj 2 — 2. Aşama (Dakika 15) & Planlar', content: '🔥 2. AŞAMA (DAKİKA 15) 🔥\n\n• 🚀 Takım A & C: Merkeze ışınlan, Dökümhaneyi al & destekle.\n• 🚀 Sonra Takım B & D sırayla merkeze ışınlan & destekle.\n• Prototipleri ve Tesisleri tut; Mühimmat Deposunu al.\n\n📋 DÖKÜMHANE PLANLARI 📋\n\n• 🏭 Plan A: 15. dk\'da al. Prototip & Tesisleri tut.\n• 🕒 Plan B: Son 10 dk\'da al. Prototip & Tesisleri tut.\n• 🏰 Plan C: Dökümhaneyi atla. Kendi binalarımızı savun.' },
             { id: 'msg-3', title: 'Mesaj 3 — Kahraman & Yürüyüş Düzeni', content: '💥 KAHRAMAN & YÜRÜYÜŞ DÜZENİ 💥\n\n🅰 PROTOTİP / DÖKÜMHANE:\n• 👑 Lider: En Güçlü Ekip | Katılan: Norah (50/0/50)\n• 💡 Lider Sonya kullanırsa: Norah (40/20/40)\n\n🅱 TAMİR TESİSLERİ & DİĞERLERİ:\n• 👑 Lider: En Güçlü Kahraman | Katılan: Jessie/Jasser (50/10/40)\n\n🔒 SAVUNMA: Sergey veya Patrick (60/20/20)\n\n👣 YÜRÜYÜŞ: 1-2 ralli, 3 yağma, 4-6 garnizon.' },
             { id: 'msg-4', title: 'Mesaj 4 — 3. Aşama (Dakika 30) & Hatırlatmalar', content: '💰 3. AŞAMA (DAKİKA 30) 💰\n\n• 🎁 Silah Atölyelerinde topla & düşen puanları al.\n• 🏰 Savunmacılar içeride kalır—toplamak için çıkmayın.\n\n🚨 HIZLI HATIRLATMALAR 🚨\n\n• Ücretsiz ışınlanmaları 2. Aşamaya sakla.\n• 🚫 Lider istemedikçe ışınlanma.\n• Hiçbir binamızı boş bırakma.\n• 👑 Sadece Liderler ralli başlatır.\n• 1. Aşama: Grup rallisi; 2. Aşama: tüm ralliler.' },
-            { id: 'msg-5', title: 'Mesaj 5 — Yağmacı (Looter) Görevi', content: '🎒 YAĞMACI (LOOTER) GÖREVİ 🎒\n\n• 💰 Yüksek puanlı bir binayı aldığımızda Mermi Zulaları etrafa saçılır.\n\n• Puanları geri almak veya ekstra puan kazanmak için bunları en kısa sürede toplayın.\n\n• 👀 Grup rallilerini izleyip yaklaşan ele geçirmelere hazır olun.\n\n• 🚀 Ele geçirme anında hemen ışınlanıp düşmandan önce zulaları kapın.' }
+            { id: 'msg-5', title: 'Mesaj 5 — Yağmacı (Looter) Görevi', content: '🎒 YAĞMACI (LOOTER) GÖREVİ 🎒\n\n• 💰 Yüksek puanlı bir binayı aldığımızda Mermi Zulaları etrafa saçılır.\n\n• Puanları geri almak veya ekstra puan kazanmak için bunları en kısa sürede toplayın.\n\n• 👀 Grup rallilerini izleyip yaklaşan ele geçirmelere hazır olun.\n\n• 🚀 Ele geçirme anında hemen ışınlanıp düşmandan önce zulaları kapın.' },
+            { id: 'msg-6', title: 'Mesaj 6 — 3. Aşama Başa Baş Savaş (≤ 25K)', content: '🚨 3. AŞAMA: BAŞA BAŞ SAVAŞ (≤ 25K) 🚨\n\n• 🏭 Dökümhane bitiş bonusu VERMEZ — birikmiş puanlar kazandırır.\n• 👑 Liderler: Yüksek puanlı ve zayıf savunmalı düşman binalarını bulun.\n• 💥 Almak düşman puanını kırar + Mermi Zulaları saçar (çift kazanç).\n• 🎒 Yağmacılar: Ele geçirme anında ışınlanıp zulaları hemen kapın.\n• 🔒 Eski binalarımızı koruyun — kaybetmek ağır puan kaybettirir.\n• 🔥 Yüksek puanlı bina giderse hemen ralli ile geri alın.' },
+            { id: 'msg-7', title: 'Mesaj 7 — Takımlar Arası Takviye & Hızlandırma', content: '🔒 TAKVİYE & HIZLANDIRMA KURALLARI 🔒\n\n• 🔷 1. Aşama: Kendi Takım ve Grup binalarını destekle.\n• 🔥 2. & 3. Aşama: Takım sınırı yok — herkes tehlikedeki her binayı destekler (örn. A, C\'ye yardım eder).\n• 🚀 Akıllı Hızlandırma: Garnizon kritikse hemen hızlandır. Tam doluyken ralli geliyorsa geri sekmemesi için çarpma sonrası gir.\n• 💂 Garnizon Kahramanı: Öncelik Sergey/Patrick (60/20/20); doluysa kahramansız yerine Ayı Tuzağı kahramanı gönder.' }
           ]
         },
         pt: {
@@ -4650,7 +4798,9 @@
             { id: 'msg-2', title: 'Mensagem 2 — Fase 2 (Minuto 15) e Planos', content: '🔥 FASE 2 (MINUTO 15) 🔥\n\n• 🚀 Equipes A e C: Teleporte ao centro, tome Forja e reforce.\n• 🚀 Depois, Equipes B e D ao centro (um por um) e reforce.\n• Mantenha Protótipos e Instalações de Reparos; tome Depósito de Munições.\n\n📋 PLANOS FORJA IMPERIAL 📋\n\n• 🏭 Plano A: Tomar no min 15. Manter Protótipos e Instalações de Reparos.\n• 🕒 Plano B: Tomar nos últimos 10 min. Manter Protótipos e Instalações.\n• 🏰 Plano C: Pular Forja. Defender nossos edifícios.' },
             { id: 'msg-3', title: 'Mensagem 3 — Heróis e Marchas', content: '💥 HERÓIS E MARCHAS 💥\n\n🅰 PROTÓTIPO / FORJA IMPERIAL:\n• 👑 Líder: Esquadrão mais forte | Membro: Norah (50/0/50)\n• 💡 Se o Líder usar Sonya: Norah (40/20/40)\n\n🅱 INSTALAÇÕES DE REPAROS E OUTROS:\n• 👑 Líder: Herói mais forte | Membro: Jessie/Jasser (50/10/40)\n\n🔒 GUARNIÇÃO: Sergey ou Patrick (60/20/20)\n\n👣 MARCHAS: 1 e 2 ralis, 3 saque, 4 a 6 guarnição.' },
             { id: 'msg-4', title: 'Mensagem 4 — Fase 3 (Minuto 30) e Lembretes', content: '💰 FASE 3 (MINUTO 30) 💰\n\n• 🎁 Colete nas Oficinas de Armas e pegue todos os pontos.\n• 🏰 Defensores ficam dentro—não saiam para coletar.\n\n🚨 LEMBRETES RÁPIDOS 🚨\n\n• Guarde teleportes grátis para a Fase 2.\n• 🚫 Não teleporte sem pedido de um líder.\n• Nunca deixe um edifício vazio.\n• 👑 Apenas Líderes iniciam ralis.\n• Fase 1: ralis do seu Grupo; Fase 2: qualquer um.' },
-            { id: 'msg-5', title: 'Mensagem 5 — Papel de Saqueador', content: '🎒 PAPEL DE SAQUEADOR 🎒\n\n• 💰 Ao capturar um edifício com muitos pontos, Estoques de Balas voam para fora.\n\n• Colete-os o mais rápido possível para recuperar ou ganhar pontos extras.\n\n• 👀 Fique atento às próximas capturas e acompanhe os ralis do seu Grupo.\n\n• 🚀 Teleporte imediatamente na captura para pegar antes do inimigo.' }
+            { id: 'msg-5', title: 'Mensagem 5 — Papel de Saqueador', content: '🎒 PAPEL DE SAQUEADOR 🎒\n\n• 💰 Ao capturar um edifício com muitos pontos, Estoques de Balas voam para fora.\n\n• Colete-os o mais rápido possível para recuperar ou ganhar pontos extras.\n\n• 👀 Fique atento às próximas capturas e acompanhe os ralis do seu Grupo.\n\n• 🚀 Teleporte imediatamente na captura para pegar antes do inimigo.' },
+            { id: 'msg-6', title: 'Mensagem 6 — Fase 3 Batalha Acirrada (≤ 25K)', content: '🚨 FASE 3: BATALHA ACIRRADA (≤ 25K) 🚨\n\n• 🏭 A Forja NÃO dá bônus final — pontos acumulados vencem.\n• 👑 Líderes: Procurem edifícios inimigos com muitos pontos e defesa fraca.\n• 💥 Tomar um corta o placar deles + solta Estoques de Balas (virada dupla).\n• 🎒 Saqueadores: Teleporte na captura para coletar tudo rápido.\n• 🔒 Protejam nossos edifícios antigos — perder um custa muitos pontos.\n• 🔥 Se perdermos um edifício valioso, rali imediato para retomar.' },
+            { id: 'msg-7', title: 'Mensagem 7 — Reforço entre Equipes e Aceleradores', content: '🔒 REGRAS DE REFORÇO E ACELERADORES 🔒\n\n• 🔷 Fase 1: Reforce edifícios da sua Equipe e Grupo.\n• 🔥 Fases 2 e 3: Sem limites de equipe — todos reforçam qualquer edifício ameaçado (ex.: A ajuda C).\n• 🚀 Aceleradores: Acelere se guarnição estiver crítica. Se cheia ante rali inimigo, chegue logo após o impacto para entrar sem rebater.\n• 💂 Heróis: Sergey/Patrick (60/20/20) primeiro; se já em guarnição, envie heróis de Armadilha do Urso em vez de sem herói.' }
           ]
         },
         ar: {
@@ -4660,7 +4810,9 @@
             { id: 'msg-2', title: 'الرسالة 2 — المرحلة 2 (الدقيقة 15) وخطط المسبك', content: '🔥 المرحلة 2 (الدقيقة 15) 🔥\n\n• 🚀 الفريق A و C: انتقال للوسط، احتلال مسبك الأسلحة الإمبراطوري والتعزيز.\n• 🚀 بعدها ينتقل الفريق B و D للوسط بالتتابع والتعزيز.\n• حافظ على النماذج ومرافق الإصلاح؛ احتل مستودع الذخائر.\n\n📋 خطط مسبك الأسلحة الإمبراطوري 📋\n\n• 🏭 الخطة A: احتلال في الدقيقة 15. حافظ على النماذج ومرافق الإصلاح.\n• 🕒 الخطة B: احتلال في آخر 10 دقائق. حافظ على النماذج ومرافق الإصلاح.\n• 🏰 الخطة C: تجاوز المسبك والدفاع عن مبانينا.' },
             { id: 'msg-3', title: 'الرسالة 3 — الأبطال وتوزيع المسيرات', content: '💥 الأبطال وتوزيع المسيرات 💥\n\n🅰 النموذج الأولي / مسبك الأسلحة الإمبراطوري:\n• 👑 القائد: أقوى فرقة | المنضم: نورا (50/0/50)\n• 💡 إذا استخدم القائد سونيا: المنضم نورا (40/20/40)\n\n🅱 مرافق الإصلاح وغيرها:\n• 👑 القائد: أقوى بطل | المنضم: جيسي أو جاسر (50/10/40)\n\n🔒 حامية الدفاع: سيرجي أو باتريك (60/20/20)\n\n👣 المسيرات: 1 و 2 للحشود، 3 للنهب، 4 إلى 6 للحامية.' },
             { id: 'msg-4', title: 'الرسالة 4 — المرحلة 3 (الدقيقة 30) وتذكيرات', content: '💰 المرحلة 3 (الدقيقة 30) 💰\n\n• 🎁 اجمع في ورش الأسلحة والتقط جميع النقاط المتساقطة.\n• 🏰 يبقى المدافعون داخل المباني — لا تغادروا للجمع.\n\n🚨 تذكيرات سريعة 🚨\n\n• احتفظ بالانتقال المجاني للمرحلة 2.\n• 🚫 لا تنتقل إلا بطلب من القائد.\n• لا تترك أي مبنى فارغًا.\n• 👑 القادة فقط يبدؤون الحشود.\n• المرحلة 1: حشود مجموعتك؛ المرحلة 2: أي حشد.' },
-            { id: 'msg-5', title: 'الرسالة 5 — مهمة الجامع (Looter)', content: '🎒 مهمة الجامع (LOOTER) 🎒\n\n• 💰 عند احتلال مبنى بنقاط ترسانة عالية، تتطاير مخازن الرصاص.\n\n• اجمعها بأسرع وقت لاستعادة النقاط أو كسب نقاط إضافية.\n\n• 👀 راقب حشود مجموعتك واستعد للاحتلال القادم.\n\n• 🚀 انتقل فور الاحتلال لالتقاط المخازن قبل العدو.' }
+            { id: 'msg-5', title: 'الرسالة 5 — مهمة الجامع (Looter)', content: '🎒 مهمة الجامع (LOOTER) 🎒\n\n• 💰 عند احتلال مبنى بنقاط ترسانة عالية، تتطاير مخازن الرصاص.\n\n• اجمعها بأسرع وقت لاستعادة النقاط أو كسب نقاط إضافية.\n\n• 👀 راقب حشود مجموعتك واستعد للاحتلال القادم.\n\n• 🚀 انتقل فور الاحتلال لالتقاط المخازن قبل العدو.' },
+            { id: 'msg-6', title: 'الرسالة 6 — المرحلة 3 معركة متقاربة (فارق ≤ 25K)', content: '🚨 المرحلة 3: معركة متقاربة (≤ 25K) 🚨\n\n• 🏭 المسبك لا يمنح مكافأة نهاية — النقاط المتراكمة تحسم الفوز.\n• 👑 القادة: ابحثوا عن مباني العدو عالية النقاط وضعيفة الدفاع.\n• 💥 احتلالها يخفض نقاطهم + يُسقط مخازن الرصاص (تأرجح مزدوج).\n• 🎒 جامعو النقاط: انتقلوا فور الاحتلال لالتقاط المخازن بسرعة.\n• 🔒 احموا مبانينا القديمة — فقدان واحد يسبب خسارة نقاط كبيرة.\n• 🔥 إذا خسرنا مبنى عالي النقاط، نحتشد لاستعادته فورًا.' },
+            { id: 'msg-7', title: 'الرسالة 7 — التعزيز المشترك وتسريع المسيرة', content: '🔒 قواعد التعزيز وتسريع المسيرة 🔒\n\n• 🔷 المرحلة 1: عزّز مباني فريقك ومجموعتك.\n• 🔥 المرحلتان 2 و 3: لا حدود للفرق — الجميع يعزز أي مبنى مهدد (مثلاً A يساعد C).\n• 🚀 التسريع الذكي: سرّع إذا كانت الحامية حرجة. وإذا كانت ممتلئة أمام حشد قادم فاضبط الوصول بعد الاصطدام مباشرة لتدخل ولا ترتد.\n• 💂 أبطال الحامية: سيرجي/باتريك (60/20/20) أولاً، وإن كانا مشغولين أرسل أبطال فخ الدب بدل بدون بطل.' }
           ]
         },
         it: {
@@ -4670,7 +4822,9 @@
             { id: 'msg-2', title: 'Messaggio 2 — Fase 2 (Minuto 15) e Piani Fonderia', content: '🔥 FASE 2 (MINUTO 15) 🔥\n\n• 🚀 Squadra A e C: Teletrasporto al centro, prendi Fonderia e rinforza.\n• 🚀 Poi Squadra B e D al centro (uno alla volta) e rinforza.\n• Mantieni Prototipi e Officine; prendi Deposito Munizioni.\n\n📋 PIANI FONDERIA IMPERIALE 📋\n\n• 🏭 Piano A: Prendi al min 15. Mantieni Prototipi e Officine.\n• 🕒 Piano B: Prendi negli ultimi 10 min. Mantieni Prototipi e Officine.\n• 🏰 Piano C: Salta Fonderia. Difendi i nostri edifici.' },
             { id: 'msg-3', title: 'Messaggio 3 — Eroi e Marce', content: '💥 EROI E MARCE 💥\n\n🅰 PROTOTIPO / FONDERIA IMPERIALE:\n• 👑 Capo: Squadra più forte | Membro: Norah (50/0/50)\n• 💡 Se il Capo usa Sonya: Membro Norah (40/20/40)\n\n🅱 OFFICINE E ALTRI EDIFICI:\n• 👑 Capo: Eroe più forte | Membro: Jessie o Jasser (50/10/40)\n\n🔒 GUARNIGIONE: Sergey o Patrick (60/20/20)\n\n👣 MARCE: 1 e 2 raduni, 3 bottino, 4 a 6 guarnigione.' },
             { id: 'msg-4', title: 'Messaggio 4 — Fase 3 (Minuto 30) e Promemoria', content: '💰 FASE 3 (MINUTO 30) 💰\n\n• 🎁 Raccogli alle Officine Armi e prendi i punti caduti.\n• 🏰 I difensori restano dentro—non uscire a raccogliere.\n\n🚨 PROMEMORIA RAPIDI 🚨\n\n• Risparmia i teletrasporti gratis per la Fase 2.\n• 🚫 Non teletrasportarti senza richiesta di un capo.\n• Non lasciare mai un edificio vuoto.\n• 👑 Solo i Capi avviano i raduni.\n• Fase 1: raduni del Gruppo; Fase 2: qualsiasi raduno.' },
-            { id: 'msg-5', title: 'Messaggio 5 — Ruolo Saccheggiatore', content: '🎒 RUOLO E COMPITI DEL SACCHEGGIATORE 🎒\n\n• 💰 Quando catturiamo un edificio ricco di punti, volano fuori Scorte di Proiettili.\n\n• Raccoglile subito per recuperare o guadagnare punti extra.\n\n• 👀 Resta vigile sulle prossime catture e monitora i raduni del tuo Gruppo.\n\n• 🚀 Teletrasportati subito alla cattura per prenderle prima del nemico.' }
+            { id: 'msg-5', title: 'Messaggio 5 — Ruolo Saccheggiatore', content: '🎒 RUOLO E COMPITI DEL SACCHEGGIATORE 🎒\n\n• 💰 Quando catturiamo un edificio ricco di punti, volano fuori Scorte di Proiettili.\n\n• Raccoglile subito per recuperare o guadagnare punti extra.\n\n• 👀 Resta vigile sulle prossime catture e monitora i raduni del tuo Gruppo.\n\n• 🚀 Teletrasportati subito alla cattura per prenderle prima del nemico.' },
+            { id: 'msg-6', title: 'Messaggio 6 — Fase 3 Battaglia Serrata (≤ 25K)', content: '🚨 FASE 3: BATTAGLIA SERRATA (≤ 25K) 🚨\n\n• 🏭 La Fonderia NON dà bonus finale — vincono i punti accumulati.\n• 👑 Capi: Cercate edifici nemici con tanti punti e difesa debole.\n• 💥 Catturarli taglia i loro punti + rilascia Scorte di Proiettili.\n• 🎒 Saccheggiatori: Teletrasporto immediato alla cattura per raccoglierle.\n• 🔒 Difendete i nostri edifici storici — perderne uno costa pesanti punti.\n• 🔥 Se perdiamo un edificio ricco di punti, raduno subito per riprenderlo.' },
+            { id: 'msg-7', title: 'Messaggio 7 — Rinforzi tra Squadre e Accelerazioni', content: '🔒 REGOLE RINFORZI E ACCELERAZIONI 🔒\n\n• 🔷 Fase 1: Rinforza gli edifici di Squadra e Gruppo.\n• 🔥 Fasi 2 e 3: Nessun limite di squadra — tutti rinforzano ogni edificio minacciato (es. A aiuta C).\n• 🚀 Accelerazioni: Accelera se guarnigione critica. Se piena contro un raduno, arriva subito dopo impatto per entrare senza rimbalzare.\n• 💂 Eroi: Sergey/Patrick (60/20/20) prima; se già impegnati, invia eroi Trappola Orso anziché nessun eroe.' }
           ]
         },
         ru: {
@@ -4680,7 +4834,9 @@
             { id: 'msg-2', title: 'Сообщение 2 — Фаза 2 (15-я минута) и планы по Литейной', content: '🔥 ФАЗА 2 (15-Я МИНУТА) 🔥\n\n• 🚀 Команды A и C: Телепорт в центр, захват Литейной и подкрепление.\n• 🚀 Затем Команды B и D в центр (по одному) и подкрепление.\n• Держим Прототипы и станции; берём Склад боеприпасов.\n\n📋 ПЛАНЫ ПО ЛИТЕЙНОЙ 📋\n\n• 🏭 План A: Взять на 15-й минуте. Держим Прототипы и станции.\n• 🕒 План B: Взять за 10 минут до конца. Держим Прототипы и станции.\n• 🏰 План C: Пропустить Литейную. Держим свои здания.' },
             { id: 'msg-3', title: 'Сообщение 3 — Герои и распределение походов', content: '💥 ГЕРОИ И ПОХОДЫ 💥\n\n🅰 ПРОТОТИП / ИМПЕРАТОРСКАЯ ЛИТЕЙНАЯ:\n• 👑 Лидер: Сильнейший отряд | Участник: Нора (50/0/50)\n• 💡 Если Лидер с Соней: Участник Нора (40/20/40)\n\n🅱 РЕМОНТНЫЕ СТАНЦИИ И ПРОЧИЕ:\n• 👑 Лидер: Сильнейший герой | Участник: Джесси или Джассер (50/10/40)\n\n🔒 ГАРНИЗОН ОБОРОНЫ: Сергей или Патрик (60/20/20)\n\n👣 ПОХОДЫ: 1 и 2 для сборов, 3 для трофеев, с 4 по 6 для гарнизона.' },
             { id: 'msg-4', title: 'Сообщение 4 — Фаза 3 (30-я минута) и напоминания', content: '💰 ФАЗА 3 (30-Я МИНУТА) 💰\n\n• 🎁 Собирайте все выпавшие очки в Оружейных мастерских.\n• 🏰 Защитники остаются внутри зданий — не уходите на сбор.\n\n🚨 ВАЖНЫЕ ПРАВИЛА 🚨\n\n• Берегите бесплатные телепорты для Фазы 2.\n• 🚫 Не телепортируйтесь без просьбы лидера.\n• Не оставляйте наши здания пустыми.\n• 👑 Сборы запускают только Лидеры.\n• Фаза 1: сборы вашей Группы; Фаза 2: любые сборы.' },
-            { id: 'msg-5', title: 'Сообщение 5 — Роль и задачи Сборщика', content: '🎒 РОЛЬ И ЗАДАЧИ СБОРЩИКА 🎒\n\n• 💰 При захвате здания с большим числом очков разлетаются Тайники с патронами.\n\n• Собирайте их как можно быстрее, чтобы вернуть или получить лишние очки.\n\n• 👀 Следите за сборами Группы и готовьтесь к предстоящим захватам.\n\n• 🚀 Телепортируйтесь сразу при захвате, чтобы забрать тайники раньше врага.' }
+            { id: 'msg-5', title: 'Сообщение 5 — Роль и задачи Сборщика', content: '🎒 РОЛЬ И ЗАДАЧИ СБОРЩИКА 🎒\n\n• 💰 При захвате здания с большим числом очков разлетаются Тайники с патронами.\n\n• Собирайте их как можно быстрее, чтобы вернуть или получить лишние очки.\n\n• 👀 Следите за сборами Группы и готовьтесь к предстоящим захватам.\n\n• 🚀 Телепортируйтесь сразу при захвате, чтобы забрать тайники раньше врага.' },
+            { id: 'msg-6', title: 'Сообщение 6 — Фаза 3 Равная битва (≤ 25K)', content: '🚨 ФАЗА 3: РАВНАЯ БИТВА (≤ 25K) 🚨\n\n• 🏭 За Литейную НЕТ финального бонуса — решают накопленные очки.\n• 👑 Лидеры: Ищите здания врага с большими очками и слабой защитой.\n• 💥 Захват срезает счёт врага + вылетают Тайники с патронами.\n• 🎒 Сборщики: Сразу телепорт при захвате за тайниками.\n• 🔒 Берегите давние здания — потеря грозит крупной потерей очков.\n• 🔥 Потеряли богатое очками здание — немедленно сбор на возврат.' },
+            { id: 'msg-7', title: 'Сообщение 7 — Межкомандные подкрепления и ускорения', content: '🔒 ПРАВИЛА ПОДКРЕПЛЕНИЙ И УСКОРЕНИЙ 🔒\n\n• 🔷 Фаза 1: Подкрепляйте здания своей Команды и Группы.\n• 🔥 Фазы 2 и 3: Без границ команд — каждый помогает любому зданию под атакой (напр. A помогает C).\n• 🚀 Ускорения: Ускоряйтесь при критическом гарнизоне. Если он полон перед сбором врага, приходите сразу после удара без отскока.\n• 💂 Герои: Сначала Сергей/Патрик (60/20/20); если заняты, шлите героев Медвежьей охоты вместо без героя.' }
           ]
         }
       };
@@ -4697,7 +4853,7 @@
             mercenary: { name: 'Mercenary Camp', buff: 'Sends mercenary strike squads to attack enemy-held buildings.', role: 'Secondary Phase 2 or Phase 3 objective to pressure enemy garrisons.' },
             proto1: { name: 'Prototype 1', buff: 'Major West point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 1 (Team A and Team B) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
             repair1: { name: 'Repair Facility 1', buff: 'Steady Arsenal Points generator on the far-west flank.', role: 'Team A rallies in Phase 1 (Group 1 joins), then retakes or reinforces from the center in Phase 2.' },
-            imperial: { name: 'Imperial Foundry', buff: 'Highest point generator on the battlefield (+1,800 Points per Minute). Main win condition.', role: 'Team A and Team C teleport to center and capture in Phase 2; all teams reinforce in Phase 3.' },
+            imperial: { name: 'Imperial Foundry', buff: 'Highest point generator (+1,800/min). No extra end-of-match bonus — built-up Arsenal Points inside buildings decide close battles.', role: 'Team A and Team C teleport to center and capture in Phase 2; all teams reinforce any threatened building in Phase 2 & 3.' },
             repair2: { name: 'Repair Facility 2', buff: 'Steady Arsenal Points generator on the far-east flank.', role: 'Team C rallies in Phase 1 (Group 2 joins), then retakes or reinforces from the center in Phase 2.' },
             proto2: { name: 'Prototype 2', buff: 'Major East point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 2 (Team C and Team D) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
             munition: { name: 'Munitions Warehouse', buff: 'Attack Buff — grants +15% Damage Dealt to allies and -15% Damage Dealt to enemies.', role: 'Team A captures immediately when Imperial Foundry opens in Phase 2.' },
@@ -4716,7 +4872,7 @@
             mercenary: { name: '용병 캠프', buff: '적 점령 건물을 공격하는 용병 타격대를 파견합니다.', role: '2·3페이즈에 적 주둔군을 압박하는 보조 목표.' },
             proto1: { name: '무기 시험장 1', buff: '서쪽 핵심 포인트 거점 (분당 +1,200). 경기 내내 사수 필수.', role: '1페이즈 1그룹(A·B팀) 인접 텔레포트 및 점령; 2페이즈 중앙에서 지원.' },
             repair1: { name: '무기 정비소 1', buff: '서쪽 외곽의 안정적인 병기 포인트 거점.', role: '1페이즈 A팀 집결 (1그룹 참여), 2페이즈 중앙에서 지원 및 탈환.' },
-            imperial: { name: '왕립 무기공장', buff: '전장 최고 포인트 거점 (분당 +1,800). 핵심 승리 조건.', role: '2페이즈 A·C팀 중앙 텔레포트 후 점령; 3페이즈 전 팀 지원.' },
+            imperial: { name: '왕립 무기공장', buff: '전장 최고 포인트 거점 (분당 +1,800). 종료 시 추가 보너스 없음 — 건물 누적 포인트가 접전의 승부.', role: '2페이즈 A·C팀 중앙 텔레포트 후 점령; 2·3페이즈 팀 구분 없이 위험 건물 지원.' },
             repair2: { name: '무기 정비소 2', buff: '동쪽 외곽의 안정적인 병기 포인트 거점.', role: '1페이즈 C팀 집결 (2그룹 참여), 2페이즈 중앙에서 지원 및 탈환.' },
             proto2: { name: '무기 시험장 2', buff: '동쪽 핵심 포인트 거점 (분당 +1,200). 경기 내내 사수 필수.', role: '1페이즈 2그룹(C·D팀) 인접 텔레포트 및 점령; 2페이즈 중앙에서 지원.' },
             munition: { name: '무기고', buff: '공격 버프 — 아군 피해량 +15%, 적 피해량 -15%.', role: '2페이즈 왕립 무기공장 개방 즉시 A팀이 점령.' },
@@ -4735,7 +4891,7 @@
             mercenary: { name: 'Mercenary Camp', buff: 'Mengirim pasukan bayaran untuk menyerang bangunan musuh.', role: 'Target sekunder Fase 2 atau 3 untuk menekan garnisun musuh.' },
             proto1: { name: 'Prototype 1', buff: 'Penghasil poin utama Barat (+1.200/menit). Wajib dipertahankan sepanjang laga.', role: 'Grup 1 (Tim A & B) teleport menempel dan rebut di Fase 1; lalu diperkuat dari tengah di Fase 2.' },
             repair1: { name: 'Repair Facility 1', buff: 'Penghasil Poin Arsenal stabil di sisi barat jauh.', role: "Tim A rally di Fase 1 (Grup 1 gabung), lalu merebut kembali atau memperkuat dari tengah di Fase 2." },
-            imperial: { name: 'Imperial Foundry', buff: 'Penghasil poin tertinggi (+1.800/menit). Kunci kemenangan utama.', role: "Tim A & C teleport ke tengah dan merebutnya di Fase 2; semua tim memperkuat di Fase 3." },
+            imperial: { name: 'Imperial Foundry', buff: 'Penghasil poin tertinggi (+1.800/menit). Tanpa bonus akhir laga — poin menumpuk di bangunan penentu laga ketat.', role: "Tim A & C teleport ke tengah dan merebutnya di Fase 2; semua tim bantu perkuat bangunan terancam di Fase 2 & 3." },
             repair2: { name: 'Repair Facility 2', buff: 'Penghasil Poin Arsenal stabil di sisi timur jauh.', role: "Tim C rally di Fase 1 (Grup 2 gabung), lalu merebut kembali atau memperkuat dari tengah di Fase 2." },
             proto2: { name: 'Prototype 2', buff: 'Penghasil poin utama Timur (+1.200/menit). Wajib dipertahankan sepanjang laga.', role: 'Grup 2 (Tim C & D) teleport menempel dan rebut di Fase 1; lalu diperkuat dari tengah di Fase 2.' },
             munition: { name: 'Munitions Warehouse', buff: 'Buff Serangan — +15% Damage ke sekutu dan -15% Damage ke musuh.', role: 'Tim A segera merebut saat Imperial Foundry terbuka di Fase 2.' },
@@ -4754,7 +4910,7 @@
             mercenary: { name: '傭兵野営地', buff: '敵占領施設を攻撃する傭兵部隊を派遣します。', role: 'フェーズ2・3で敵防衛に圧力をかけるサブ目標。' },
             proto1: { name: '第1武器試験場', buff: '西側の主要ポイント施設 (+1,200/分)。試合終了まで死守必須。', role: 'フェーズ1でグループ1(A・B)が隣接移転し占領。フェーズ2は中央から増援。' },
             repair1: { name: '第1武器修理工場', buff: '西側外周の安定した兵器ポイント施設。', role: "フェーズ1でチームAが集結(グループ1参加)、フェーズ2で中央から奪還または増援。" },
-            imperial: { name: '王室兵器工場', buff: '戦場最高のポイント施設 (+1,800/分)。勝利の要。', role: 'フェーズ2でチームA・Cが中央移転し占領、フェーズ3で全員増援。' },
+            imperial: { name: '王室兵器工場', buff: '戦場最高のポイント施設 (+1,800/分)。終了時ボーナスなし — 蓄積ポイントが接戦を決める。', role: 'フェーズ2でチームA・Cが中央移転し占領、フェーズ2・3はチーム横断で危機施設を増援。' },
             repair2: { name: '第2武器修理工場', buff: '東側外周の安定した兵器ポイント施設。', role: "フェーズ1でチームCが集結(グループ2参加)、フェーズ2で中央から奪還または増援。" },
             proto2: { name: '第2武器試験場', buff: '東側の主要ポイント施設 (+1,200/分)。試合終了まで死守必須。', role: 'フェーズ1でグループ2(C・D)が隣接移転し占領。フェーズ2は中央から増援。' },
             munition: { name: '兵器倉庫', buff: '攻撃バフ — 味方の与ダメ+15%、敵の与ダメ-15%。', role: 'フェーズ2の王室兵器工場開放と同時にチームAが占領。' },
@@ -4773,7 +4929,7 @@
             mercenary: { name: 'Söldnerlager', buff: 'Schickt Söldnertrupps gegen feindliche Gebäude.', role: 'Sekundärziel in Phase 2 oder 3 gegen feindliche Garnisonen.' },
             proto1: { name: 'Prototyp 1', buff: 'Wichtiger West-Punktegenerator (+1.200/Min). Muss dauerhaft gehalten werden.', role: 'Gruppe 1 (Team A & B) teleportiert direkt daneben und erobert in Phase 1; Verstärkung aus der Mitte in Phase 2.' },
             repair1: { name: 'Reparaturanlage 1', buff: 'Konstanter Punktegenerator an der Westflanke.', role: "Team A startet die Rallye in Phase 1 (Gruppe 1 tritt bei); in Phase 2 aus der Mitte zurückerobern oder verstärken." },
-            imperial: { name: 'Kaiserliche Gießerei', buff: 'Höchster Punktegenerator (+1.800/Min). Haupt-Siegbedingung.', role: "Team A & C teleportieren in Phase 2 ins Zentrum und erobern sie; alle Teams verstärken in Phase 3." },
+            imperial: { name: 'Kaiserliche Gießerei', buff: 'Höchster Punktegenerator (+1.800/Min). Kein Endbonus — angesammelte Arsenalpunkte in Gebäuden entscheiden knappe Schlachten.', role: "Team A & C teleportieren in Phase 2 ins Zentrum und erobern sie; ab Phase 2 verstärkt jedes Team jedes bedrohte Gebäude." },
             repair2: { name: 'Reparaturanlage 2', buff: 'Konstanter Punktegenerator an der Ostflanke.', role: "Team C startet die Rallye in Phase 1 (Gruppe 2 tritt bei); in Phase 2 aus der Mitte zurückerobern oder verstärken." },
             proto2: { name: 'Prototyp 2', buff: 'Wichtiger Ost-Punktegenerator (+1.200/Min). Muss dauerhaft gehalten werden.', role: 'Gruppe 2 (Team C & D) teleportiert direkt daneben und erobert in Phase 1; Verstärkung aus der Mitte in Phase 2.' },
             munition: { name: 'Munitionslager', buff: 'Angriffs-Buff — +15% verursachter Schaden für Verbündete, -15% für Feinde.', role: 'Team A erobert sofort bei Öffnung der Gießerei in Phase 2.' },
@@ -4792,7 +4948,7 @@
             mercenary: { name: 'Camp des Mercenaires', buff: 'Envoie des escouades mercenaires attaquer les bâtiments ennemis.', role: 'Objectif secondaire Phase 2 ou 3 pour mettre la pression.' },
             proto1: { name: 'Prototype 1', buff: 'Générateur majeur Ouest (+1 200 pts/min). À tenir tout le combat.', role: 'Groupe 1 (Équipes A & B) se téléporte à côté et capture en Phase 1 ; renfort depuis le centre en Phase 2.' },
             repair1: { name: 'Station de Réparation 1', buff: 'Générateur stable de Points d\'Arsenal sur le flanc ouest.', role: "Équipe A rallie en Phase 1 (Groupe 1 rejoint), puis reprend ou renforce depuis le centre en Phase 2." },
-            imperial: { name: 'Fonderie Impériale', buff: 'Meilleur générateur de points (+1 800 pts/min). Condition de victoire.', role: "Équipes A & C se téléportent au centre et la capturent en Phase 2 ; toutes les équipes renforcent en Phase 3." },
+            imperial: { name: 'Fonderie Impériale', buff: 'Meilleur générateur de points (+1 800/min). Aucun bonus final — les points accumulés dans les bâtiments décident des matchs serrés.', role: "Équipes A & C se téléportent au centre en Phase 2 ; dès la Phase 2, toutes les équipes renforcent tout bâtiment menacé." },
             repair2: { name: 'Station de Réparation 2', buff: 'Générateur stable de Points d\'Arsenal sur le flanc est.', role: "Équipe C rallie en Phase 1 (Groupe 2 rejoint), puis reprend ou renforce depuis le centre en Phase 2." },
             proto2: { name: 'Prototype 2', buff: 'Générateur majeur Est (+1 200 pts/min). À tenir tout le combat.', role: 'Groupe 2 (Équipes C & D) se téléporte à côté et capture en Phase 1 ; renfort depuis le centre en Phase 2.' },
             munition: { name: 'Entrepôt de Munitions', buff: 'Bonus d\'Attaque — +15% dégâts alliés et -15% dégâts ennemis.', role: 'Équipe A capture dès l\'ouverture de la Fonderie en Phase 2.' },
@@ -4811,7 +4967,7 @@
             mercenary: { name: '雇佣兵营地', buff: '派遣雇佣兵小队攻击敌方占领的建筑。', role: '第二或第三阶段压制敌方驻防的次要目标。' },
             proto1: { name: '武器试验场 1', buff: '西侧核心积分点（+1,200分/分钟），必须全程守住。', role: '第一阶段第一组（A、B队）紧贴迁城并立即占领；第二阶段从中央增援。' },
             repair1: { name: '武器维修厂 1', buff: '西翼稳定积分产出建筑。', role: "第一阶段A队发起集结（第一组加入），第二阶段从中央夺回或增援。" },
-            imperial: { name: '皇家兵工厂', buff: '全场最高积分点（+1,800分/分钟），核心制胜点。', role: '第二阶段A、C队迁城至中央占领；第三阶段全员增援。' },
+            imperial: { name: '皇家兵工厂', buff: '全场最高积分点（+1,800分/分钟），但无终场结算加分——建筑累计军工积分决定焦灼战胜负。', role: '第二阶段A、C队迁城至中央占领；第二、三阶段不限队伍跨队增援受威胁建筑。' },
             repair2: { name: '武器维修厂 2', buff: '东翼稳定积分产出建筑。', role: "第一阶段C队发起集结（第二组加入），第二阶段从中央夺回或增援。" },
             proto2: { name: '武器试验场 2', buff: '东侧核心积分点（+1,200分/分钟），必须全程守住。', role: '第一阶段第二组（C、D队）紧贴迁城并立即占领；第二阶段从中央增援。' },
             munition: { name: '军火库', buff: '攻击增益 — 友军伤害+15%，敌军伤害-15%。', role: '第二阶段皇家兵工厂开放时由A队立即占领。' },
@@ -4830,7 +4986,7 @@
             mercenary: { name: 'Campamento de Mercenarios', buff: 'Envía escuadrones mercenarios a atacar edificios enemigos.', role: 'Objetivo secundario en Fase 2 o 3 para presionar guarniciones.' },
             proto1: { name: 'Prototipo 1', buff: 'Generador principal Oeste (+1,200 pts/min). Debe mantenerse toda la batalla.', role: 'Grupo 1 (Equipos A y B) se teletransporta junto a él y lo captura en Fase 1; refuerzo desde el centro en Fase 2.' },
             repair1: { name: 'Instalación de Reparación 1', buff: 'Generador constante de Puntos de Arsenal en el flanco oeste.', role: "Equipo A hace rally en Fase 1 (Grupo 1 se une), luego la recupera o refuerza desde el centro en Fase 2." },
-            imperial: { name: 'Fundición Imperial', buff: 'Mayor generador de puntos (+1,800 pts/min). Condición principal de victoria.', role: "Equipos A y C se teletransportan al centro y la capturan en Fase 2; todos los equipos refuerzan en Fase 3." },
+            imperial: { name: 'Fundición Imperial', buff: 'Mayor generador de puntos (+1,800/min). Sin bono final — los Puntos de Arsenal acumulados deciden batallas cerradas.', role: "Equipos A y C van al centro en Fase 2; desde Fase 2 todos refuerzan cualquier edificio amenazado." },
             repair2: { name: 'Instalación de Reparación 2', buff: 'Generador constante de Puntos de Arsenal en el flanco este.', role: "Equipo C hace rally en Fase 1 (Grupo 2 se une), luego la recupera o refuerza desde el centro en Fase 2." },
             proto2: { name: 'Prototipo 2', buff: 'Generador principal Este (+1,200 pts/min). Debe mantenerse toda la batalla.', role: 'Grupo 2 (Equipos C y D) se teletransporta junto a él y lo captura en Fase 1; refuerzo desde el centro en Fase 2.' },
             munition: { name: 'Almacén de Municiones', buff: 'Mejora de Ataque — +15% daño a aliados y -15% a enemigos.', role: 'Equipo A captura en cuanto abre la Fundición en Fase 2.' },
@@ -4849,7 +5005,7 @@
             mercenary: { name: 'Paralı Asker Kampı', buff: 'Düşman binalarına saldıran paralı asker birlikleri gönderir.', role: '2. veya 3. Aşamada düşmana baskı kurmak için ikincil hedef.' },
             proto1: { name: 'Prototip 1', buff: 'Ana Batı puan üreticisi (+1.200/dk). Oyun boyu korunmalıdır.', role: 'Grup 1 (Takım A & B) 1. Aşamada yanına ışınlanıp ele geçirir; 2. Aşamada merkezden desteklenir.' },
             repair1: { name: 'Tamir Tesisi 1', buff: 'Batı kanadında düzenli Cephanelik Puanı üreticisi.', role: "1. Aşamada Takım A ralli açar (Grup 1 katılır), 2. Aşamada merkezden geri alır veya takviye eder." },
-            imperial: { name: 'İmparatorluk Dökümhanesi', buff: 'En yüksek puan üreticisi (+1.800/dk). Ana kazanma koşulu.', role: "2. Aşamada Takım A & C merkeze ışınlanıp ele geçirir; 3. Aşamada tüm takımlar takviye eder." },
+            imperial: { name: 'İmparatorluk Dökümhanesi', buff: 'En yüksek puan üreticisi (+1.800/dk). Bitiş bonusu YOK — başa baş maçları binalardaki birikmiş puanlar belirler.', role: "2. Aşamada Takım A & C merkeze ışınlanıp alır; 2. ve 3. Aşamada tüm takımlar tehlikedeki her binayı takviye eder." },
             repair2: { name: 'Tamir Tesisi 2', buff: 'Doğu kanadında düzenli Cephanelik Puanı üreticisi.', role: "1. Aşamada Takım C ralli açar (Grup 2 katılır), 2. Aşamada merkezden geri alır veya takviye eder." },
             proto2: { name: 'Prototip 2', buff: 'Ana Doğu puan üreticisi (+1.200/dk). Oyun boyu korunmalıdır.', role: 'Grup 2 (Takım C & D) 1. Aşamada yanına ışınlanıp ele geçirir; 2. Aşamada merkezden desteklenir.' },
             munition: { name: 'Mühimmat Deposu', buff: 'Saldırı Güçlendirmesi — müttefiklere +%15 Hasar, düşmanlara -%15 Hasar.', role: '2. Aşamada Dökümhane açılır açılmaz Takım A ele geçirir.' },
@@ -4868,7 +5024,7 @@
             mercenary: { name: 'Acampamento de Mercenários', buff: 'Envia esquadrões mercenários para atacar edifícios inimigos.', role: 'Objetivo secundário na Fase 2 ou 3 para pressionar guarnições.' },
             proto1: { name: 'Protótipo 1', buff: 'Gerador principal Oeste (+1.200 pts/min). Manter o jogo inteiro.', role: 'Grupo 1 (Equipes A e B) teleporta ao lado e captura na Fase 1; reforço a partir do centro na Fase 2.' },
             repair1: { name: 'Instalação de Reparos 1', buff: 'Gerador constante de Pontos de Arsenal no flanco oeste.', role: "Equipe A faz rali na Fase 1 (Grupo 1 entra), depois retoma ou reforça a partir do centro na Fase 2." },
-            imperial: { name: 'Forja Imperial', buff: 'Maior gerador de pontos (+1.800 pts/min). Principal condição de vitória.', role: "Equipes A e C teleportam ao centro e a capturam na Fase 2; todas as equipes reforçam na Fase 3." },
+            imperial: { name: 'Forja Imperial', buff: 'Maior gerador de pontos (+1.800/min). Sem bônus final — os Pontos de Arsenal acumulados decidem batalhas acirradas.', role: "Equipes A e C vão ao centro na Fase 2; a partir da Fase 2 todas reforçam qualquer edifício ameaçado." },
             repair2: { name: 'Instalação de Reparos 2', buff: 'Gerador constante de Pontos de Arsenal no flanco leste.', role: "Equipe C faz rali na Fase 1 (Grupo 2 entra), depois retoma ou reforça a partir do centro na Fase 2." },
             proto2: { name: 'Protótipo 2', buff: 'Gerador principal Leste (+1.200 pts/min). Manter o jogo inteiro.', role: 'Grupo 2 (Equipes C e D) teleporta ao lado e captura na Fase 1; reforço a partir do centro na Fase 2.' },
             munition: { name: 'Depósito de Munições', buff: 'Buff de Ataque — +15% de dano a aliados e -15% a inimigos.', role: 'Equipe A captura assim que a Forja abre na Fase 2.' },
@@ -4887,7 +5043,7 @@
             mercenary: { name: 'معسكر المرتزقة', buff: 'يرسل فرق مرتزقة لمهاجمة مباني العدو.', role: 'هدف ثانوي في المرحلة 2 أو 3 للضغط على حاميات العدو.' },
             proto1: { name: 'النموذج الأولي 1', buff: 'مولد نقاط الغرب الرئيسي (\u2066+1,200\u2069/دقيقة). يجب الحفاظ عليه طوال المعركة.', role: 'المجموعة 1 (الفريق A و B) تنتقل بجانبه وتحتله في المرحلة 1؛ ويُعزَّز من الوسط في المرحلة 2.' },
             repair1: { name: 'مرفق الإصلاح 1', buff: 'مولد مستقر لنقاط الترسانة في الجناح الغربي.', role: "الفريق A يحشد في المرحلة 1 (بمشاركة المجموعة 1)، ثم يستعيده أو يعززه من الوسط في المرحلة 2." },
-            imperial: { name: 'مسبك الأسلحة الإمبراطوري', buff: 'أعلى مولد نقاط في المعركة (\u2066+1,800\u2069/دقيقة). شرط الفوز الأساسي.', role: "الفريقان A و C ينتقلان للوسط ويحتلانه في المرحلة 2؛ وجميع الفرق تعززه في المرحلة 3." },
+            imperial: { name: 'مسبك الأسلحة الإمبراطوري', buff: 'أعلى مولد نقاط (\u2066+1,800\u2069/دقيقة). لا توجد مكافأة نهاية — النقاط المتراكمة بالمباني تحسم المعارك المتقاربة.', role: "الفريقان A و C ينتقلان للوسط في المرحلة 2؛ ومن المرحلة 2 فصاعدًا تعزز كل الفرق أي مبنى مهدد." },
             repair2: { name: 'مرفق الإصلاح 2', buff: 'مولد مستقر لنقاط الترسانة في الجناح الشرقي.', role: "الفريق C يحشد في المرحلة 1 (بمشاركة المجموعة 2)، ثم يستعيده أو يعززه من الوسط في المرحلة 2." },
             proto2: { name: 'النموذج الأولي 2', buff: 'مولد نقاط الشرق الرئيسي (\u2066+1,200\u2069/دقيقة). يجب الحفاظ عليه طوال المعركة.', role: 'المجموعة 2 (الفريق C و D) تنتقل بجانبه وتحتله في المرحلة 1؛ ويُعزَّز من الوسط في المرحلة 2.' },
             munition: { name: 'مستودع الذخائر', buff: 'تعزيز الهجوم — يمنح \u2066+15%\u2069 ضرر للحلفاء و \u2066-15%\u2069 ضرر للأعداء.', role: 'الفريق A يحتله فور فتح مسبك الأسلحة الإمبراطوري في المرحلة 2.' },
@@ -4906,7 +5062,7 @@
             mercenary: { name: 'Campo Mercenari', buff: 'Invia squadre mercenarie ad attaccare gli edifici nemici.', role: 'Obiettivo secondario in Fase 2 o 3 per mettere pressione alle guarnigioni nemiche.' },
             proto1: { name: 'Prototipo 1', buff: 'Principale generatore Ovest (+1.200 Punti/Min). Da mantenere tutta la battaglia.', role: 'Gruppo 1 (Squadra A e B) si teletrasporta accanto e cattura in Fase 1; rinforzo dal centro in Fase 2.' },
             repair1: { name: 'Officina Riparazione 1', buff: 'Generatore costante di Punti Arsenale sul fianco ovest.', role: "Squadra A fa raduno in Fase 1 (Gruppo 1 partecipa), poi riprende o rinforza dal centro in Fase 2." },
-            imperial: { name: 'Fonderia Imperiale', buff: 'Miglior generatore di punti (+1.800 Punti/Min). Condizione principale di vittoria.', role: "Squadra A e C si teletrasportano al centro e la catturano in Fase 2; tutte le squadre rinforzano in Fase 3." },
+            imperial: { name: 'Fonderia Imperiale', buff: 'Miglior generatore (+1.800/Min). Nessun bonus finale — i Punti Arsenale accumulati decidono le battaglie serrate.', role: "Squadra A e C vanno al centro in Fase 2; dalla Fase 2 tutte le squadre rinforzano qualsiasi edificio minacciato." },
             repair2: { name: 'Officina Riparazione 2', buff: 'Generatore costante di Punti Arsenale sul fianco est.', role: "Squadra C fa raduno in Fase 1 (Gruppo 2 partecipa), poi riprende o rinforza dal centro in Fase 2." },
             proto2: { name: 'Prototipo 2', buff: 'Principale generatore Est (+1.200 Punti/Min). Da mantenere tutta la battaglia.', role: 'Gruppo 2 (Squadra C e D) si teletrasporta accanto e cattura in Fase 1; rinforzo dal centro in Fase 2.' },
             munition: { name: 'Deposito Munizioni', buff: 'Bonus Attacco — +15% Danni Inflitti agli alleati e -15% ai nemici.', role: 'Squadra A cattura subito all\'apertura della Fonderia Imperiale in Fase 2.' },
@@ -4925,7 +5081,7 @@
             mercenary: { name: 'Лагерь наёмников', buff: 'Отправляет ударные отряды наёмников для атаки вражеских зданий.', role: 'Второстепенная цель в Фазе 2 или 3 для давления на гарнизоны врага.' },
             proto1: { name: 'Прототип 1', buff: 'Главный западный источник очков (+1 200 очков в минуту). Нужно удерживать всю битву.', role: 'Группа 1 (Команды A и B) телепортируется рядом и захватывает в Фазе 1; подкрепление из центра в Фазе 2.' },
             repair1: { name: 'Ремонтная станция 1', buff: 'Стабильный источник Очков арсенала на дальнем западном фланге.', role: 'Команда A запускает сбор в Фазе 1 (участвует Группа 1), затем отбивает или подкрепляет из центра в Фазе 2.' },
-            imperial: { name: 'Императорская литейная', buff: 'Крупнейший источник очков на поле боя (+1 800 очков в минуту). Главное условие победы.', role: 'Команды A и C телепортируются в центр и захватывают в Фазе 2; все команды подкрепляют в Фазе 3.' },
+            imperial: { name: 'Императорская литейная', buff: 'Крупнейший источник очков (+1 800/мин). Финального бонуса нет — исход равных битв решают накопленные очки в зданиях.', role: 'Команды A и C идут в центр в Фазе 2; с Фазы 2 любая команда подкрепляет любое угрожаемое здание.' },
             repair2: { name: 'Ремонтная станция 2', buff: 'Стабильный источник Очков арсенала на дальнем восточном фланге.', role: 'Команда C запускает сбор в Фазе 1 (участвует Группа 2), затем отбивает или подкрепляет из центра в Фазе 2.' },
             proto2: { name: 'Прототип 2', buff: 'Главный восточный источник очков (+1 200 очков в минуту). Нужно удерживать всю битву.', role: 'Группа 2 (Команды C и D) телепортируется рядом и захватывает в Фазе 1; подкрепление из центра в Фазе 2.' },
             munition: { name: 'Склад боеприпасов', buff: 'Бонус атаки — даёт +15% к урону союзникам и -15% к урону врагам.', role: 'Команда A захватывает сразу после открытия Императорской литейной в Фазе 2.' },
@@ -5036,7 +5192,7 @@
           petEffects: ['Attack up to +10%', 'Lethality up to +10%', 'Defense up to +10%', 'Health up to +10%', 'Enemy Health up to -5%', 'Enemy Defense up to -10%', 'Faster marches, Enemy Lethality up to -5%', 'Up to +15,000 troops per march', 'Up to +150,000 troops per rally'],
           step: 'Turn on the 2-hour Counter-recon and the six combat city buffs: Level 1, or Level 2 if you have it. Then use your combat pet skills.',
           stepLeader: 'As a Team Leader, also turn on Deployment Capacity.',
-          boost: 'Your boost so far', hint: 'Tick each buff when it is on in the game.', ready: 'You are ready for battle!', clear: 'Clear checklist', on: 'On', noScout: 'Enemies cannot scout your city', see: 'Open my checklist',
+          boost: 'Your boost so far', hint: 'Tick each buff when it is on in the game.', ready: 'You are ready for battle.', clear: 'Clear checklist', on: 'On', noScout: 'Enemies cannot scout your city', see: 'Open my checklist',
           stage: [{ lead: 'City Buffs:', text: 'Counter-recon and all combat buffs on, 5 minutes before the start. Team Leaders add Deployment Capacity.' }, { lead: 'Pet Buffs:', text: 'Use every combat pet skill you have.' }],
           chatTitle: 'Before the Battle — City & Pet Buffs',
           chat: ['5 MINUTES BEFORE BATTLE', 'CITY BUFFS:', '2-hour Counter-recon', 'Level 1: Lethality, Attack, Defense, Health, Enemy Attack, Enemy Defense', 'Have Level 2? Use it.', 'Team Leaders: add Deployment Capacity', 'PET BUFFS:', 'Use all your combat pet skills', 'Tap Quick Use to turn them on together']
@@ -5059,7 +5215,7 @@
           petEffects: ['공격력 최대 +10%', '파괴력 최대 +10%', '방어력 최대 +10%', '생명력 최대 +10%', '적군 생명력 최대 -5%', '적군 방어력 최대 -10%', '행군 속도 증가, 적군 파괴력 최대 -5%', '행군당 병력 최대 +15,000', '집결당 병력 최대 +150,000'],
           step: '2시간 정찰 방지와 전투용 도시 버프 6종을 켜세요. 레벨 1이면 되고, 레벨 2가 있으면 레벨 2를 쓰세요. 그다음 전투 펫 스킬을 사용하세요.',
           stepLeader: '팀장은 출정 부대 용량도 켜세요.',
-          boost: '지금까지의 강화 효과', hint: '게임에서 켠 버프를 하나씩 체크하세요.', ready: '전투 준비 완료!', clear: '체크리스트 초기화', on: '켜짐', noScout: '적이 내 도시를 정찰할 수 없음', see: '내 체크리스트 열기',
+          boost: '지금까지의 강화 효과', hint: '게임에서 켠 버프를 하나씩 체크하세요.', ready: '전투 준비 완료.', clear: '체크리스트 초기화', on: '켜짐', noScout: '적이 내 도시를 정찰할 수 없음', see: '내 체크리스트 열기',
           stage: [{ lead: '도시 버프:', text: '시작 5분 전까지 정찰 방지와 모든 전투 버프를 켜세요. 팀장은 출정 부대 용량도 추가합니다.' }, { lead: '펫 버프:', text: '보유한 모든 전투 펫 스킬을 사용하세요.' }],
           chatTitle: '전투 전 준비 — 도시 & 펫 버프',
           chat: ['전투 시작 5분 전', '도시 버프:', '2시간 정찰 방지', '레벨 1: 파괴력, 공격력, 방어력, 생명력, 적군 공격력, 적군 방어력', '레벨 2가 있으면 레벨 2 사용', '팀장: 출정 부대 용량 추가', '펫 버프:', '모든 전투 펫 스킬 사용', 'Quick Use 버튼으로 한꺼번에 켜기']
@@ -5082,7 +5238,7 @@
           petEffects: ['Attack hingga +10%', 'Lethality hingga +10%', 'Defense hingga +10%', 'Health hingga +10%', 'Health musuh hingga -5%', 'Defense musuh hingga -10%', 'March lebih cepat, Lethality musuh hingga -5%', 'Hingga +15.000 pasukan per march', 'Hingga +150.000 pasukan per rally'],
           step: 'Aktifkan Counter-recon 2 jam dan enam buff kota untuk tempur: Level 1, atau Level 2 jika punya. Lalu gunakan skill pet tempur Anda.',
           stepLeader: 'Sebagai Ketua Tim, aktifkan juga Deployment Capacity.',
-          boost: 'Peningkatan Anda sejauh ini', hint: 'Tandai setiap buff setelah aktif di dalam game.', ready: 'Anda siap bertempur!', clear: 'Hapus checklist', on: 'Aktif', noScout: 'Musuh tidak bisa mengintai kota Anda', see: 'Buka checklist saya',
+          boost: 'Peningkatan Anda sejauh ini', hint: 'Tandai setiap buff setelah aktif di dalam game.', ready: 'Anda siap bertempur.', clear: 'Hapus checklist', on: 'Aktif', noScout: 'Musuh tidak bisa mengintai kota Anda', see: 'Buka checklist saya',
           stage: [{ lead: 'Buff Kota:', text: 'Counter-recon dan semua buff tempur aktif 5 menit sebelum mulai. Ketua Tim menambah Deployment Capacity.' }, { lead: 'Buff Pet:', text: 'Gunakan semua skill pet tempur yang Anda miliki.' }],
           chatTitle: 'Sebelum Pertempuran — Buff Kota & Pet',
           chat: ['5 MENIT SEBELUM PERTEMPURAN', 'BUFF KOTA:', 'Counter-recon 2 jam', 'Level 1: Lethality, Attack, Defense, Health, Attack Musuh, Defense Musuh', 'Punya Level 2? Gunakan.', 'Ketua Tim: tambah Deployment Capacity', 'BUFF PET:', 'Gunakan semua skill pet tempur', 'Ketuk Quick Use untuk aktifkan sekaligus']
@@ -5105,7 +5261,7 @@
           petEffects: ['攻撃力 最大+10%', '殺傷力 最大+10%', '防御力 最大+10%', 'HP 最大+10%', '敵のHP 最大-5%', '敵の防御力 最大-10%', '行軍速度アップ、敵の殺傷力 最大-5%', '1部隊の兵士数 最大+15,000', '集結の兵士数 最大+150,000'],
           step: '2時間の偵察防止と、戦闘用の都市バフ6種を有効にしましょう。レベル1で十分ですが、レベル2があれば使ってください。続けて戦闘ペットのスキルを使います。',
           stepLeader: 'リーダーは出撃部隊容量も有効にしましょう。',
-          boost: '現在の強化効果', hint: 'ゲーム内で有効にしたバフにチェックを入れましょう。', ready: '戦闘準備完了!', clear: 'チェックをすべて外す', on: '有効', noScout: '敵に都市を偵察されない', see: 'チェックリストを開く',
+          boost: '現在の強化効果', hint: 'ゲーム内で有効にしたバフにチェックを入れましょう。', ready: '戦闘準備完了。', clear: 'チェックをすべて外す', on: '有効', noScout: '敵に都市を偵察されない', see: 'チェックリストを開く',
           stage: [{ lead: '都市バフ:', text: '開始5分前までに偵察防止と戦闘バフをすべて有効に。リーダーは出撃部隊容量も追加。' }, { lead: 'ペットバフ:', text: '持っている戦闘ペットのスキルをすべて使います。' }],
           chatTitle: '開戦前の準備 — 都市バフ & ペットバフ',
           chat: ['開戦5分前', '都市バフ:', '2時間の偵察防止', 'レベル1: 殺傷力、攻撃力、防御力、HP、敵攻撃力、敵防御力', 'レベル2があれば使用', 'リーダー: 出撃部隊容量も追加', 'ペットバフ:', '戦闘ペットのスキルをすべて使用', 'Quick Useボタンでまとめて有効に']
@@ -5128,7 +5284,7 @@
           petEffects: ['Angriff bis zu +10 %', 'Letalität bis zu +10 %', 'Verteidigung bis zu +10 %', 'Gesundheit bis zu +10 %', 'Feindliche Gesundheit bis zu -5 %', 'Feindliche Verteidigung bis zu -10 %', 'Schnellere Märsche, feindliche Letalität bis zu -5 %', 'Bis zu +15.000 Truppen pro Marsch', 'Bis zu +150.000 Truppen pro Rallye'],
           step: 'Aktiviere die 2-Stunden-Aufklärungsabwehr und die sechs Kampf-Buffs der Stadt: Stufe 1, oder Stufe 2, falls du sie hast. Nutze dann die Fähigkeiten deiner Kampf-Haustiere.',
           stepLeader: 'Als Teamleiter aktivierst du auch die Einsatzkapazität.',
-          boost: 'Dein bisheriger Bonus', hint: 'Hake jeden Buff ab, sobald er im Spiel aktiv ist.', ready: 'Du bist bereit für die Schlacht!', clear: 'Checkliste leeren', on: 'Aktiv', noScout: 'Feinde können deine Stadt nicht ausspähen', see: 'Meine Checkliste öffnen',
+          boost: 'Dein bisheriger Bonus', hint: 'Hake jeden Buff ab, sobald er im Spiel aktiv ist.', ready: 'Du bist bereit für die Schlacht.', clear: 'Checkliste leeren', on: 'Aktiv', noScout: 'Feinde können deine Stadt nicht ausspähen', see: 'Meine Checkliste öffnen',
           stage: [{ lead: 'Stadt-Buffs:', text: 'Aufklärungsabwehr und alle Kampf-Buffs 5 Minuten vor Beginn aktivieren. Teamleiter zusätzlich Einsatzkapazität.' }, { lead: 'Haustier-Buffs:', text: 'Nutze die Fähigkeiten aller deiner Kampf-Haustiere.' }],
           chatTitle: 'Vor der Schlacht — Stadt- & Haustier-Buffs',
           chat: ['5 MINUTEN VOR DER SCHLACHT', 'STADT-BUFFS:', '2 Std. Aufklärungsabwehr', 'Stufe 1: Letalität, Angriff, Verteidigung, Gesundheit, feindl. Angriff, feindl. Verteidigung', 'Stufe 2 vorhanden? Nutzen.', 'Teamleiter: auch Einsatzkapazität', 'HAUSTIER-BUFFS:', 'Alle Kampf-Haustiere einsetzen', 'Mit Quick Use alle zusammen aktivieren']
@@ -5151,7 +5307,7 @@
           petEffects: ['Attaque jusqu’à +10 %', 'Létalité jusqu’à +10 %', 'Défense jusqu’à +10 %', 'Santé jusqu’à +10 %', 'Santé ennemie jusqu’à -5 %', 'Défense ennemie jusqu’à -10 %', 'Marches plus rapides, létalité ennemie jusqu’à -5 %', 'Jusqu’à +15 000 troupes par marche', 'Jusqu’à +150 000 troupes par ralliement'],
           step: 'Activez la Contre-reconnaissance de 2 heures et les six bonus de combat de la ville : niveau 1, ou niveau 2 si vous l’avez. Utilisez ensuite les compétences de vos familiers de combat.',
           stepLeader: 'En tant que chef d’équipe, activez aussi la Capacité de déploiement.',
-          boost: 'Vos bonus actuels', hint: 'Cochez chaque bonus une fois activé dans le jeu.', ready: 'Vous êtes prêt pour la bataille !', clear: 'Effacer la liste', on: 'Activé', noScout: 'Les ennemis ne peuvent pas espionner votre ville', see: 'Ouvrir ma liste',
+          boost: 'Vos bonus actuels', hint: 'Cochez chaque bonus une fois activé dans le jeu.', ready: 'Vous êtes prêt pour la bataille.', clear: 'Effacer la liste', on: 'Activé', noScout: 'Les ennemis ne peuvent pas espionner votre ville', see: 'Ouvrir ma liste',
           stage: [{ lead: 'Bonus de ville :', text: 'Contre-reconnaissance et tous les bonus de combat activés 5 minutes avant le début. Les chefs d’équipe ajoutent la Capacité de déploiement.' }, { lead: 'Bonus des familiers :', text: 'Utilisez toutes les compétences de vos familiers de combat.' }],
           chatTitle: 'Avant la bataille — Bonus de ville & familiers',
           chat: ['5 MINUTES AVANT LA BATAILLE', 'BONUS DE VILLE :', 'Contre-reconnaissance 2 heures', 'Niveau 1 : Létalité, Attaque, Défense, Santé, Attaque ennemie, Défense ennemie', 'Niveau 2 en stock ? Utilisez-le.', 'Chefs d’équipe : + Capacité de déploiement', 'BONUS DES FAMILIERS :', 'Utilisez tous vos familiers de combat', 'Quick Use les active ensemble']
@@ -5174,7 +5330,7 @@
           petEffects: ['攻击力最高+10%', '穿透力最高+10%', '防御力最高+10%', '生命值最高+10%', '敌军生命值最高-5%', '敌军防御力最高-10%', '行军加速，敌军穿透力最高-5%', '每队兵力最高+15,000', '集结兵力最高+150,000'],
           step: '开启2小时反侦察和六种战斗类城市增益：用1级即可，有2级就用2级。然后使用战斗宠物技能。',
           stepLeader: '队长还需开启出征上限。',
-          boost: '当前加成', hint: '在游戏中开启后，请逐项勾选。', ready: '战斗准备就绪！', clear: '清空清单', on: '已开启', noScout: '敌人无法侦察您的城市', see: '打开我的清单',
+          boost: '当前加成', hint: '在游戏中开启后，请逐项勾选。', ready: '战斗准备就绪。', clear: '清空清单', on: '已开启', noScout: '敌人无法侦察您的城市', see: '打开我的清单',
           stage: [{ lead: '城市增益：', text: '开战前5分钟开启反侦察和所有战斗增益，队长再加出征上限。' }, { lead: '宠物增益：', text: '使用您拥有的所有战斗宠物技能。' }],
           chatTitle: '开战前准备 — 城市与宠物增益',
           chat: ['开战前5分钟', '城市增益：', '2小时反侦察', '1级：穿透力、攻击力、防御力、生命值、敌军攻击力、敌军防御力', '有2级就用2级', '队长：再加出征上限', '宠物增益：', '使用所有战斗宠物技能', '点击 Quick Use 按钮一起开启']
@@ -5197,7 +5353,7 @@
           petEffects: ['Ataque hasta +10 %', 'Letalidad hasta +10 %', 'Defensa hasta +10 %', 'Salud hasta +10 %', 'Salud enemiga hasta -5 %', 'Defensa enemiga hasta -10 %', 'Marchas más rápidas, letalidad enemiga hasta -5 %', 'Hasta +15,000 tropas por marcha', 'Hasta +150,000 tropas por rally'],
           step: 'Activa el Contrarreconocimiento de 2 horas y las seis mejoras de combate de la ciudad: nivel 1, o nivel 2 si lo tienes. Luego usa las habilidades de tus mascotas de combate.',
           stepLeader: 'Como líder de equipo, activa también la Capacidad de despliegue.',
-          boost: 'Tu mejora hasta ahora', hint: 'Marca cada mejora cuando esté activa en el juego.', ready: '¡Todo listo para la batalla!', clear: 'Borrar lista', on: 'Activa', noScout: 'Los enemigos no pueden explorar tu ciudad', see: 'Abrir mi lista',
+          boost: 'Tu mejora hasta ahora', hint: 'Marca cada mejora cuando esté activa en el juego.', ready: 'Todo listo para la batalla.', clear: 'Borrar lista', on: 'Activa', noScout: 'Los enemigos no pueden explorar tu ciudad', see: 'Abrir mi lista',
           stage: [{ lead: 'Mejoras de ciudad:', text: 'Contrarreconocimiento y todas las mejoras de combate activas 5 minutos antes del inicio. Los líderes de equipo añaden Capacidad de despliegue.' }, { lead: 'Mejoras de mascotas:', text: 'Usa todas las habilidades de tus mascotas de combate.' }],
           chatTitle: 'Antes de la batalla — Mejoras de ciudad y mascotas',
           chat: ['5 MINUTOS ANTES DE LA BATALLA', 'MEJORAS DE CIUDAD:', 'Contrarreconocimiento de 2 horas', 'Nivel 1: Letalidad, Ataque, Defensa, Salud, Ataque enemigo, Defensa enemiga', '¿Tienes nivel 2? Úsalo.', 'Líderes de equipo: + Capacidad de despliegue', 'MEJORAS DE MASCOTAS:', 'Usa todas tus mascotas de combate', 'Quick Use las activa juntas']
@@ -5220,7 +5376,7 @@
           petEffects: ['Saldırı en fazla +%10', 'Ölümcüllük en fazla +%10', 'Savunma en fazla +%10', 'Sağlık en fazla +%10', 'Düşman sağlığı en fazla -%5', 'Düşman savunması en fazla -%10', 'Daha hızlı yürüyüş, düşman ölümcüllüğü en fazla -%5', 'Yürüyüş başına en fazla +15.000 birlik', 'Ralli başına en fazla +150.000 birlik'],
           step: '2 saatlik Keşif Önleme ile altı savaş güçlendirmesini açın: Seviye 1, varsa Seviye 2. Ardından savaş hayvanlarınızın becerilerini kullanın.',
           stepLeader: 'Takım Lideri olarak Konuşlandırma Kapasitesini de açın.',
-          boost: 'Şu ana kadarki kazancınız', hint: 'Oyunda açtığınız her güçlendirmeyi işaretleyin.', ready: 'Savaşa hazırsınız!', clear: 'Listeyi temizle', on: 'Açık', noScout: 'Düşmanlar şehrinizi keşfedemez', see: 'Listemi aç',
+          boost: 'Şu ana kadarki kazancınız', hint: 'Oyunda açtığınız her güçlendirmeyi işaretleyin.', ready: 'Savaşa hazırsınız.', clear: 'Listeyi temizle', on: 'Açık', noScout: 'Düşmanlar şehrinizi keşfedemez', see: 'Listemi aç',
           stage: [{ lead: 'Şehir Güçlendirmeleri:', text: 'Başlangıçtan 5 dakika önce Keşif Önleme ve tüm savaş güçlendirmeleri açık olsun. Takım Liderleri Konuşlandırma Kapasitesini de ekler.' }, { lead: 'Evcil Hayvanlar:', text: 'Tüm savaş hayvanlarınızın becerilerini kullanın.' }],
           chatTitle: 'Savaştan Önce — Şehir & Evcil Hayvan Güçlendirmeleri',
           chat: ['SAVAŞTAN 5 DAKİKA ÖNCE', 'ŞEHİR GÜÇLENDİRMELERİ:', '2 saatlik Keşif Önleme', 'Seviye 1: Ölümcüllük, Saldırı, Savunma, Sağlık, Düşman Saldırısı, Düşman Savunması', 'Seviye 2 varsa onu kullanın', 'Takım Liderleri: + Konuşlandırma Kapasitesi', 'EVCİL HAYVANLAR:', 'Tüm savaş hayvanı becerilerini kullanın', 'Quick Use ile hepsini birlikte açın']
@@ -5243,7 +5399,7 @@
           petEffects: ['Ataque até +10%', 'Letalidade até +10%', 'Defesa até +10%', 'Saúde até +10%', 'Saúde inimiga até -5%', 'Defesa inimiga até -10%', 'Marchas mais rápidas, letalidade inimiga até -5%', 'Até +15.000 tropas por marcha', 'Até +150.000 tropas por rali'],
           step: 'Ative o Contrarreconhecimento de 2 horas e os seis buffs de combate da cidade: nível 1, ou nível 2 se você tiver. Depois use as habilidades dos seus mascotes de combate.',
           stepLeader: 'Como líder de equipe, ative também a Capacidade de envio.',
-          boost: 'Seu bônus até agora', hint: 'Marque cada buff quando estiver ativo no jogo.', ready: 'Tudo pronto para a batalha!', clear: 'Limpar lista', on: 'Ativo', noScout: 'Os inimigos não podem espionar sua cidade', see: 'Abrir minha lista',
+          boost: 'Seu bônus até agora', hint: 'Marque cada buff quando estiver ativo no jogo.', ready: 'Tudo pronto para a batalha.', clear: 'Limpar lista', on: 'Ativo', noScout: 'Os inimigos não podem espionar sua cidade', see: 'Abrir minha lista',
           stage: [{ lead: 'Buffs da cidade:', text: 'Contrarreconhecimento e todos os buffs de combate ativos 5 minutos antes do início. Líderes de equipe adicionam Capacidade de envio.' }, { lead: 'Buffs dos mascotes:', text: 'Use todas as habilidades dos seus mascotes de combate.' }],
           chatTitle: 'Antes da batalha — Buffs da cidade e dos mascotes',
           chat: ['5 MINUTOS ANTES DA BATALHA', 'BUFFS DA CIDADE:', 'Contrarreconhecimento de 2 horas', 'Nível 1: Letalidade, Ataque, Defesa, Saúde, Ataque inimigo, Defesa inimiga', 'Tem nível 2? Use.', 'Líderes de equipe: + Capacidade de envio', 'BUFFS DOS MASCOTES:', 'Use todos os mascotes de combate', 'Quick Use ativa todas juntas']
@@ -5266,7 +5422,7 @@
           petEffects: ['الهجوم حتى \u2066+10%\u2069', 'الفتك حتى \u2066+10%\u2069', 'الدفاع حتى \u2066+10%\u2069', 'الصحة حتى \u2066+10%\u2069', 'صحة العدو حتى \u2066-5%\u2069', 'دفاع العدو حتى \u2066-10%\u2069', 'مسيرات أسرع، وفتك العدو حتى \u2066-5%\u2069', 'حتى \u2066+15,000\u2069 جندي لكل مسيرة', 'حتى \u2066+150,000\u2069 جندي لكل حشد'],
           step: 'فعّل منع الاستطلاع لمدة ساعتين وتعزيزات المدينة القتالية الستة: المستوى 1، أو المستوى 2 إذا كان لديك. ثم استخدم مهارات حيواناتك القتالية.',
           stepLeader: 'بصفتك قائد فريق، فعّل أيضًا سعة الإرسال.',
-          boost: 'تعزيزاتك حتى الآن', hint: 'ضع علامة على كل تعزيز بعد تفعيله في اللعبة.', ready: 'أنت جاهز للمعركة!', clear: 'مسح القائمة', on: 'مفعّل', noScout: 'لا يستطيع الأعداء استطلاع مدينتك', see: 'افتح قائمتي',
+          boost: 'تعزيزاتك حتى الآن', hint: 'ضع علامة على كل تعزيز بعد تفعيله في اللعبة.', ready: 'أنت جاهز للمعركة.', clear: 'مسح القائمة', on: 'مفعّل', noScout: 'لا يستطيع الأعداء استطلاع مدينتك', see: 'افتح قائمتي',
           stage: [{ lead: 'تعزيزات المدينة:', text: 'فعّل منع الاستطلاع وكل التعزيزات القتالية قبل البداية بـ 5 دقائق. ويضيف قادة الفرق سعة الإرسال.' }, { lead: 'تعزيزات الحيوانات الأليفة:', text: 'استخدم كل مهارات حيواناتك القتالية.' }],
           chatTitle: 'قبل المعركة — تعزيزات المدينة والحيوانات الأليفة',
           chat: ['قبل المعركة بـ 5 دقائق', 'تعزيزات المدينة:', 'منع الاستطلاع لمدة ساعتين', 'المستوى 1: الفتك، الهجوم، الدفاع، الصحة، هجوم العدو، دفاع العدو', 'لديك المستوى 2؟ استخدمه.', 'قادة الفرق: أضيفوا سعة الإرسال', 'تعزيزات الحيوانات الأليفة:', 'استخدم كل مهارات حيواناتك القتالية', 'اضغط ⁨Quick Use⁩ لتفعيلها معًا']
@@ -5289,7 +5445,7 @@
           petEffects: ['Attacco fino a +10%', 'Letalità fino a +10%', 'Difesa fino a +10%', 'Salute fino a +10%', 'Salute nemica fino a -5%', 'Difesa nemica fino a -10%', 'Marce più veloci, letalità nemica fino a -5%', 'Fino a +15.000 truppe per marcia', 'Fino a +150.000 truppe per raduno'],
           step: 'Attiva la Contro-ricognizione da 2 ore e i sei bonus città da combattimento: livello 1, o livello 2 se lo hai. Poi usa le abilità dei tuoi animali da combattimento.',
           stepLeader: 'Come Capo Squadra, attiva anche la Capacità di schieramento.',
-          boost: 'I tuoi bonus finora', hint: 'Spunta ogni bonus quando è attivo nel gioco.', ready: 'Tutto pronto per la battaglia!', clear: 'Svuota la lista', on: 'Attivo', noScout: 'I nemici non possono spiare la tua città', see: 'Apri la mia lista',
+          boost: 'I tuoi bonus finora', hint: 'Spunta ogni bonus quando è attivo nel gioco.', ready: 'Tutto pronto per la battaglia.', clear: 'Svuota la lista', on: 'Attivo', noScout: 'I nemici non possono spiare la tua città', see: 'Apri la mia lista',
           stage: [{ lead: 'Bonus città:', text: 'Contro-ricognizione e tutti i bonus da combattimento attivi 5 minuti prima dell’inizio. I Capi Squadra aggiungono la Capacità di schieramento.' }, { lead: 'Bonus animali:', text: 'Usa tutte le abilità dei tuoi animali da combattimento.' }],
           chatTitle: 'Prima della battaglia — Bonus città e animali',
           chat: ['5 MINUTI PRIMA DELLA BATTAGLIA', 'BONUS CITTÀ:', 'Contro-ricognizione da 2 ore', 'Livello 1: Letalità, Attacco, Difesa, Salute, Attacco nemico, Difesa nemica', 'Hai il livello 2? Usalo.', 'Capi Squadra: + Capacità di schieramento', 'BONUS ANIMALI:', 'Usa tutti gli animali da combattimento', 'Quick Use le attiva insieme']
@@ -5312,7 +5468,7 @@
           petEffects: ['Атака до +10%', 'Смертоносность до +10%', 'Защита до +10%', 'Здоровье до +10%', 'Здоровье врага до -5%', 'Защита врага до -10%', 'Быстрее походы, смертоносность врага до -5%', 'До +15 000 войск в походе', 'До +150 000 войск в сборе'],
           step: 'Включите 2-часовую Антиразведку и шесть боевых усилений города: Уровень 1 или Уровень 2, если он у вас есть. Затем активируйте навыки боевых питомцев.',
           stepLeader: 'Как лидер команды, дополнительно включите «Лимит отряда».',
-          boost: 'Ваши усиления сейчас', hint: 'Отмечайте каждое усиление после включения в игре.', ready: 'Вы готовы к битве!', clear: 'Очистить список', on: 'Вкл.', noScout: 'Враги не смогут разведать ваш город', see: 'Открыть мой чек-лист',
+          boost: 'Ваши усиления сейчас', hint: 'Отмечайте каждое усиление после включения в игре.', ready: 'Вы готовы к битве.', clear: 'Очистить список', on: 'Вкл.', noScout: 'Враги не смогут разведать ваш город', see: 'Открыть мой чек-лист',
           stage: [{ lead: 'Усиления города:', text: 'Антиразведка и все боевые усиления включены за 5 минут до старта. Лидеры команд добавляют «Лимит отряда».' }, { lead: 'Усиления питомцев:', text: 'Используйте навыки всех имеющихся боевых питомцев.' }],
           chatTitle: 'Перед битвой — Усиления города и питомцев',
           chat: ['ЗА 5 МИНУТ ДО БИТВЫ', 'УСИЛЕНИЯ ГОРОДА:', 'Антиразведка на 2 часа', 'Уровень 1: Смертоносность, Атака, Защита, Здоровье, Атака и Защита врага', 'Есть Уровень 2? Используйте его.', 'Лидеры команд: + Лимит отряда', 'УСИЛЕНИЯ ПИТОМЦЕВ:', 'Включите навыки всех боевых питомцев', 'Нажмите Quick Use для активации вместе']
@@ -5639,7 +5795,7 @@
         { id: 'mercenary', name: 'Mercenary Camp', x: 480, y: 252, unlockPhase: 2, firstControl: 1200, ppm: 240, buff: 'Sends mercenary strike squads to attack enemy-held buildings.', role: 'Secondary Phase 2 or Phase 3 objective to pressure enemy garrisons.' },
         { id: 'proto1', name: 'Prototype 1', x: 195, y: 345, unlockPhase: 1, firstControl: 6000, ppm: 1200, buff: 'Major West point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 1 (Team A and Team B) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
         { id: 'repair1', name: 'Repair Facility 1', x: 150, y: 575, unlockPhase: 1, firstControl: 3000, ppm: 600, buff: 'Steady Arsenal Points generator on the far-west flank.', role: 'Team A rallies in Phase 1 (Group 1 joins), then retakes or reinforces from the center in Phase 2.' },
-        { id: 'imperial', name: 'Imperial Foundry', x: 480, y: 460, unlockPhase: 2, firstControl: 9000, ppm: 1800, buff: 'Highest point generator on the battlefield (+1,800 Points per Minute). Main win condition.', role: 'Team A and Team C teleport to center and capture in Phase 2; all teams reinforce in Phase 3.' },
+        { id: 'imperial', name: 'Imperial Foundry', x: 480, y: 460, unlockPhase: 2, firstControl: 9000, ppm: 1800, buff: 'Highest point generator on the battlefield (+1,800 Points per Minute). No extra end-of-match bonus — value comes from points/min and built-up points.', role: 'Team A and Team C teleport to center and capture in Phase 2; all teams reinforce in Phase 3.' },
         { id: 'repair2', name: 'Repair Facility 2', x: 810, y: 345, unlockPhase: 1, firstControl: 3000, ppm: 600, buff: 'Steady Arsenal Points generator on the far-east flank.', role: 'Team C rallies in Phase 1 (Group 2 joins), then retakes or reinforces from the center in Phase 2.' },
         { id: 'proto2', name: 'Prototype 2', x: 765, y: 575, unlockPhase: 1, firstControl: 6000, ppm: 1200, buff: 'Major East point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 2 (Team C and Team D) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
         { id: 'munition', name: 'Munitions Warehouse', x: 480, y: 668, unlockPhase: 2, firstControl: 1200, ppm: 240, buff: 'Attack Buff — grants +15% Damage Dealt to allies and -15% Damage Dealt to enemies.', role: 'Team A captures immediately when Imperial Foundry opens in Phase 2.' },
@@ -5783,6 +5939,16 @@
           id: 'msg-5',
           title: 'Message 5 — Looter Role & Duties',
           content: '🎒 LOOTER ROLE & DUTIES 🎒\n\n• 💰 When our alliance captures a building with significant arsenal points, Bullet Stashes fly out.\n\n• Collect them as soon as possible to recover or earn extra points.\n\n• 👀 Stay alert for upcoming captures and monitor your Group rallies.\n\n• 🚀 Teleport immediately upon capture to grab flying Bullet Stashes before the enemy.'
+        },
+        {
+          id: 'msg-6',
+          title: 'Message 6 — Phase 3 Close-Battle Strategy (≤ 25K Gap)',
+          content: '🚨 PHASE 3: CLOSE BATTLE (≤ 25K GAP) 🚨\n\n• 🏭 Foundry gives NO end-of-match bonus — built-up points win.\n• 👑 Leaders: Scout enemy buildings with high built-up points & weak defense.\n• 💥 Capturing one cuts enemy score & drops Bullet Stashes (double swing).\n• 🎒 Looters: Teleport on capture to grab flying Bullet Stashes fast.\n• 🔒 Protect our long-held buildings — losing one causes heavy point loss.\n• 🔥 If we lose a high-point building, rally to retake it immediately.'
+        },
+        {
+          id: 'msg-7',
+          title: 'Message 7 — Cross-Team Reinforcement & Smart Speedups',
+          content: '🔒 REINFORCEMENT & SPEEDUP RULES 🔒\n\n• 🔷 Phase 1: Reinforce your own Team & Group buildings.\n• 🔥 Phase 2 & 3: No team limits — anyone reinforces any threatened building (e.g., Team A helps Team C).\n• 🚀 Smart Speedups: Speed up if garrison is critical. If full vs incoming rally, land right after impact so troops enter and do not bounce back.\n• 💂 Garrison Heroes: Sergey or Patrick (60/20/20) first; if already garrisoned, send Bear Trap heroes over no hero.'
         }
       ];
 
@@ -6209,8 +6375,17 @@
               '</div>' +
               '<div class="plan-step">' +
                 '<div class="eyebrow" style="color:var(--team-b);">' + escapeHtml(t('phase3Eyebrow')) + '</div>' +
-                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(isLooter ? t('phase3Looter') : t('phase3Normal')) + '</p>' +
+                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(isLeader ? t('phase3Leader') : (isLooter ? t('phase3Looter') : t('phase3Normal'))) + '</p>' +
               '</div>' +
+            '</div>' +
+
+            '<div style="border:1px solid var(--captured-red-border); background:var(--captured-red-soft); border-radius:10px; padding:12px 14px; font-size:0.86rem; display:flex; flex-direction:column; gap:8px;">' +
+              '<div class="eyebrow" style="color:var(--captured-red-dark);">' + escapeHtml(t('closeBattleTitle')) + '</div>' +
+              '<ul class="narrative-bullets">' +
+                (t('closeBattleBullets') || I18N.en.closeBattleBullets).map(function (item) {
+                  return '<li><span class="bullet-dot" style="color:var(--captured-red-dark);">•</span><span><strong>' + escapeHtml(item.lead) + '</strong> ' + escapeHtml(item.text) + '</span></li>';
+                }).join('') +
+              '</ul>' +
             '</div>' +
 
             '<div style="border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.86rem; display:flex; flex-direction:column; gap:6px;">' +
@@ -6747,9 +6922,9 @@
           var looter = tm.players.find(function (p) { return p.role === 'Looter'; });
           var teamIcon = (tid === 'A' || tid === 'B') ? '🔷 ' : '🔶 ';
           var lines = [
-            teamIcon + translateTeamName(tid) + ':',
+            teamIcon + translateTeamName(tid) + ' (' + tm.players.length + '):',
             '• 👑 ' + rLoc.leader + ': ' + (leader ? leader.name : rLoc.unassigned),
-            '• 👥 ' + rLoc.members + ': ' + members.join(', ')
+            '• 👤 ' + rLoc.members + ': ' + members.join(', ')
           ];
           if (looter) lines.push('• 🎒 ' + rLoc.looter + ': ' + looter.name);
           return lines.join('\n');
@@ -6833,10 +7008,13 @@
           ];
 
           groupsEl.innerHTML = groups.map(function (g) {
+            var groupPlayerCount = 0;
             var cards = g.teams.map(function (tid) {
               var team = legion.teams.find(function (tm) { return tm.id === tid; });
               var meta = TEAM_META[tid];
               var steps = getTeamLocalizedSteps(tid);
+              var teamCount = team.players.length;
+              groupPlayerCount += teamCount;
               var rows = team.players.map(function (p) {
                 return (
                   '<button type="button" class="player-row" data-pick-legion="' + escapeHtml(legion.id) + '" data-pick-name="' + escapeHtml(p.name) + '">' +
@@ -6855,7 +7033,7 @@
                 '<div class="team-card">' +
                   '<div class="team-card-head" style="background:' + meta.softBg + '; border-color:' + meta.border + '; color:' + meta.color + ';">' +
                     '<div>' +
-                      '<div style="font-weight:800; font-size:0.95rem;">' + escapeHtml(translateTeamName(tid)) + '</div>' +
+                      '<div style="font-weight:800; font-size:0.95rem;">' + escapeHtml(translateTeamName(tid)) + ' <span style="font-weight:700; font-size:0.78rem; opacity:0.85;">(' + teamCount + ' ' + escapeHtml(t('playersLabel')) + ')</span></div>' +
                       '<div style="font-size:0.76rem; font-weight:600; opacity:0.9;">' + escapeHtml(steps.p1Target) + '</div>' +
                     '</div>' +
                     (team.power ? '<div style="font-weight:800; font-size:0.82rem;">' + formatNumber(team.power) + ' ' + escapeHtml(t('powerWord')) + '</div>' : '') +
@@ -6868,7 +7046,7 @@
             return (
               '<div style="display:flex; flex-direction:column; gap:10px;">' +
                 '<div class="group-heading">' +
-                  '<h3 style="font-size:1.1rem; font-weight:700;">' + escapeHtml(g.title) + '</h3>' +
+                  '<h3 style="font-size:1.1rem; font-weight:700;">' + escapeHtml(g.title) + ' <span style="font-size:0.84rem; font-weight:700; color:var(--ink-muted);">(' + groupPlayerCount + ' ' + escapeHtml(t('playersLabel')) + ')</span></h3>' +
                   '<span style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">' + escapeHtml(g.subtitle) + '</span>' +
                 '</div>' +
                 '<div class="two-col-grid">' + cards + '</div>' +
