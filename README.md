@@ -1,6 +1,6 @@
 # AVG Foundry Battle Guide
 
-One page, `index.html`, in 12 languages. GitHub Pages serves the `main` branch at
+One page, `index.html`, in 13 languages. GitHub Pages serves the `main` branch at
 https://codexomega404.github.io/avg-foundry-battle-guide/, so a push to `main` goes live.
 
 - Rosters and power: `LEGIONS`. Battle date: `brandTitle` and `findNameSubtitle` in each language of `I18N`.
