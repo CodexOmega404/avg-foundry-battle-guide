@@ -13,6 +13,7 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.svg': 'image/svg+xml'
@@ -49,7 +50,9 @@ function sendOptimizedFile(req, res, filePath) {
   const mime = MIME_TYPES[ext] || 'application/octet-stream';
   const rel = path.relative(ROOT_DIR, filePath);
 
-  if (rel.startsWith('assets' + path.sep)) {
+  if (rel.startsWith('fonts' + path.sep)) {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else if (rel.startsWith('assets' + path.sep)) {
     res.setHeader('Cache-Control', 'public, max-age=604800');
   } else if (rel.startsWith('locales' + path.sep)) {
     res.setHeader('Cache-Control', 'public, max-age=86400');
@@ -113,7 +116,7 @@ app.use((req, res) => {
     return;
   }
 
-  if (reqPath.startsWith('/assets/') || reqPath.startsWith('/locales/')) {
+  if (reqPath.startsWith('/assets/') || reqPath.startsWith('/locales/') || reqPath.startsWith('/fonts/')) {
     return res.status(404).end();
   }
 
