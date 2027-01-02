@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>show</title><body style="margin:0;background:#888"><div id="f" style="display:flex;gap:6px"></div><script>
+const Q=new URLSearchParams(location.search),wait=ms=>new Promise(r=>setTimeout(r,ms)),W=+(Q.get('w')||390),H=+(Q.get('h')||900),Y=+(Q.get('y')||0);
+(async()=>{await wait(6000);for(const l of (Q.get('l')||'en,ar,zh').split(',')){['wos_resource_event_stacker_lang_v1','wos_foundry_lang_v1'].forEach(k=>localStorage.setItem(k,l));
+const f=document.createElement('iframe');f.style.cssText=`width:${W}px;height:${H}px;border:0;flex:none`;f.src='./?s='+l;document.getElementById('f').append(f);await new Promise(r=>f.onload=r);await wait(1800);
+if(Y){f.contentWindow.scrollTo(0,Y);const s=f.contentDocument.querySelector('.scroll-viewport');if(s)s.scrollTop=Y}}
+['wos_resource_event_stacker_lang_v1','wos_foundry_lang_v1'].forEach(k=>localStorage.setItem(k,'en'))})()</script>
