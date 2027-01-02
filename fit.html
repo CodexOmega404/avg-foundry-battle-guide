@@ -47,7 +47,7 @@ const CF={
    steps:async(w,go)=>{const d=w.document,N=()=>[...d.querySelectorAll('nav')].map(n=>[...n.querySelectorAll('button')]).filter(b=>b.length>=5&&vis(b[0]))[0]||[];
    for(let i=0;i<5;i++){const b=N()[i];if(!b)continue;b.click();await wait(500);if(i===0)for(const j of [0,1,2,3]){const s=[...d.querySelectorAll('main ol button, main [aria-label*="tep"] button')].filter(vis)[j];if(s){s.click();await wait(300)}await go('tab1 step'+(j+1))}else await go('tab'+(i+1));d.querySelectorAll('details:not([open])').forEach(x=>x.open=true)}
    }},
- any:{steps:async(w,go)=>{const d=w.document;const tabs=[...new Set([...d.querySelectorAll('button[data-tab]')].map(b=>b.dataset.tab))];
+ any:{steps:async(w,go)=>{const d=w.document;if(H.includes('icefire')){const b=[...d.querySelectorAll('button[data-tab="pick"]')].find(vis);if(b){b.click();await wait(300)}for(let i=0;i<9;i++){const h=[...d.querySelectorAll('[data-pick-hero]')].filter(vis)[i*3+1];if(h){h.click();await wait(60)}}await wait(300)}const tabs=[...new Set([...d.querySelectorAll('button[data-tab]')].map(b=>b.dataset.tab))];
    for(const t of tabs.length?tabs:['']){if(t){const b=[...d.querySelectorAll(`button[data-tab="${t}"]`)].find(vis);if(!b)continue;b.click();await wait(350)}
      d.querySelectorAll('details:not([open])').forEach(x=>x.open=true);await go(t||'page');
      const subs=[...d.querySelectorAll('.mode-btn,[role=tab]')].filter(b=>!b.dataset.tab&&vis(b)).slice(0,10);
