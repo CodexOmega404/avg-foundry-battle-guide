@@ -20,7 +20,7 @@ function measure(w){
       const over=Math.max(b.right-q.right,q.left-b.left);
       if(cs(e).display!=='inline'){
       if(/auto|scroll/.test(s.ox)){if(over>1&&e.scrollWidth>e.clientWidth+1){out.push(['SCROLL',sig(e),'',e.scrollWidth-e.clientWidth]);scrolled=true;}break}
-      if(/hidden|clip/.test(s.ox)&&over>1){out.push([s.to==='ellipsis'?'DOTS':'CUT',sig(p),t,over]);scrolled=true;break}
+      const pr=s.to==='ellipsis'&&e===p?parseFloat(cs(e).paddingRight)+parseFloat(cs(e).borderRightWidth):0;if(/hidden|clip/.test(s.ox)&&over+pr>1&&(over>1||e.scrollWidth>e.clientWidth)){out.push([s.to==='ellipsis'?'DOTS':'CUT',sig(p),t,over]);scrolled=true;break}
       if(!boxed&&s.box&&lvl<4){boxed=true;if(over>1.5)out.push(['SPILL',sig(e),t,over])}
       if(/hidden|clip/.test(s.oy)&&b.bottom-q.bottom>3){out.push([s.clamp!=='none'?'CLAMP':'CUTLOW',sig(p),t,b.bottom-q.bottom]);break}
       lvl++}
@@ -38,11 +38,11 @@ const CF={
    for(const v of ['time','chief','troops','progress','account','roster','insights','history','sheet','castle','plan','settings']){if(await c(`#nav [data-v="${v}"]`,500)||v==='time')await go(v)}
    await c('#nav [data-v="chief"]',300);await c('[data-act="mode"][data-v="manual"],[data-v="manual"]',400);await go('chief by hand');
    await c('#nav [data-v="troops"]',300);await c('[data-v="manual"]',400);await c('[data-act="addTroop"]',200);await go('troops by hand');
-   await c('#nav [data-v="roster"]',500);await c('.person',400);await go('player pop-up');await c('#popup .modal-close');
+   await c('#nav [data-v="roster"]',500);w.__tt=([...d.querySelectorAll('.troop')].find(x=>/Helios/.test(x.textContent))||{}).outerHTML;await c('.person',400);await go('player pop-up');await c('#popup .modal-close');const P=[...d.querySelectorAll('.person')].filter(vis)[1];if(P){P.click();await wait(400);await go('2nd player pop-up');await c('#popup .modal-close')}
    await c('#nav [data-v="plan"]',600);await c('[data-act="togglePlanDemo"]',900);d.querySelectorAll('details').forEach(x=>x.open=true);
    const de=d.documentElement.lang==='de';await go('plan demo');
    d.querySelectorAll('.rp-slot .h-tag').forEach(e=>{const k=e.textContent.split(' · ');e.textContent='Gen 19 · '+(w.__mk||'Marksman')});await wait(50);await go('plan, Gen 19 in every card');
-   await c('[data-act="openHeroPick"]',500);await go('hero list');await c('[data-act="heroInfo"],[data-act="heroLook"]',300);await go('hero detail')}},
+   await c('[data-act="openHeroPick"]',500);await go('hero list');await c('[data-act="heroInfo"],[data-act="heroLook"]',300);await go('hero detail');await c('#popup .modal-close');await c('#nav [data-v="account"]',300);await c('[data-act="leave"]',300);await c('[data-act="leave"]',300);if(await c('[data-act="demo"][data-v="900000002"]',900))for(const v of ['account','troops','progress'])if(await c(`#nav [data-v="${v}"]`,500)){await go('rep '+v);if(v==='troops'&&w.__tt){const T=w.__tt.replace(/<small[^>]*>\+.*?<\/small>/,''),n=[...d.querySelectorAll('section.army h4')].map(x=>x.textContent),z={de:['Jetzt','Diese Version','Was'],ru:['Сейчас','Эта версия','Что']}[d.documentElement.lang]||['Now','This version','What'];const q=d.createElement('div');q.innerHTML=`<ul class="versions"><li class="version"><div>Jan 2, 2027</div><div class="facts">${n.map(x=>`<span>${x}: ${T}</span>`).join('')}</div><details open><summary>x</summary><div class="scroll"><table class="diff"><thead><tr><th>${z[2]}</th><th>${z[0]}</th><th>${z[1]}</th></tr></thead><tbody>${n.map(x=>`<tr><th scope="row">${x}</th><td>${T}</td><td class="new">${T}</td></tr>`).join('')}</tbody></table></div></details></li></ul>`;[...d.querySelectorAll('main .card')].pop().append(q.firstChild);await wait(60);await go('versions')}}}},
  heroes:{seed:()=>{const r={};IDS.forEach((i,k)=>r[i]={star:k%5,widget:k%11});const s=JSON.stringify({profile:{currentGen:10,spenderTier:'small',focusPriority:['svs','bear','arena']},roster:r,customPlan:IDS.slice(-6).map(h=>({heroId:h,targetStar:5,targetWidget:10,ownedShards:12,ownedWidgetChests:3,priority:'high',note:''})),step1Completed:true,auditMode:'full',selectedHeroIds:[]});['avg_hero_invest_state_v1','avg_hero_invest_state_backup_v1'].forEach(k=>localStorage.setItem(k,s))},
    steps:async(w,go)=>{const d=w.document,N=()=>[...d.querySelectorAll('nav')].map(n=>[...n.querySelectorAll('button')]).filter(b=>b.length>=5&&vis(b[0]))[0]||[];
    for(let i=0;i<5;i++){const b=N()[i];if(!b)continue;b.click();await wait(500);if(i===0)for(const j of [0,1,2,3]){const s=[...d.querySelectorAll('main ol button, main [aria-label*="tep"] button')].filter(vis)[j];if(s){s.click();await wait(300)}await go('tab1 step'+(j+1))}else await go('tab'+(i+1));d.querySelectorAll('details:not([open])').forEach(x=>x.open=true)}
@@ -69,7 +69,18 @@ async function one(src,lang,W){
   await cf.steps(w,async v=>{await d.fonts.ready;views++;for(const [k,g,t,px] of measure(w)){const key=k+' | '+v+' | '+g;let x=R.get(key);if(!x)R.set(key,x={new:{},old:{},t:''});const at=lang+W;x[src][at]=Math.max(x[src][at]||0,Math.round(px));if(src==='new'&&px>=Math.max(...Object.values(x.new)))x.t=t.slice(0,40)}});
 }
 const fmt=o=>{const k=Object.keys(o);return k.slice(0,9).map(x=>x+':'+o[x]).join(' ')+(k.length>9?` +${k.length-9}`:'')};
-(async()=>{const all=[];for(const l of LANGS)for(const W of WS)for(const s of SRC)all.push([s,l,W]);let i=0;
+async function sweep(src,lang){
+  localStorage.setItem('wos_resource_event_stacker_lang_v1',lang);const fr=document.createElement('iframe');fr.style.cssText='width:1280px;height:900px;border:0';document.getElementById('f').replaceChildren(fr);
+  fr.src=src==='old'?'old/index.html':'./?fit='+Date.now();await new Promise(r=>fr.onload=r);const w=fr.contentWindow,d=w.document;await wait(700);
+  const c=async(q,ms)=>{const e=[...d.querySelectorAll(q)].find(vis);if(e){e.click();await wait(ms)}};
+  await c('[data-act="demo"][data-v="900000001"]',900);await c('#nav [data-v="plan"]',700);await c('[data-act="togglePlanDemo"]',1000);d.querySelectorAll('details').forEach(x=>x.open=true);
+  const T=[...d.querySelectorAll('.rp-slot .h-tag')];T.forEach(e=>{e.textContent=({en:'Gen 19 · ',de:'Gen 19 · ',ru:'Пок. 19 · '})[lang]+MK[lang]});[...d.querySelectorAll('.rp-slot-num bdi, .rp-jwho bdi')].forEach((e,i)=>{e.textContent=['Barry De Brook','Ivy','꧁༺Frost༻꧂','Wwwwwwwwwwwwwww','Серебряный Лис'][i%5]});await d.fonts.ready;
+  if(Q.get('fb')){const z=d.createElement('style');z.textContent=`.h-tag{font-family:${Q.get('fb')}!important}`;d.head.append(z);await wait(100)}
+  const more=[...d.querySelectorAll('.rp-slot-num,.rp-jwho')];
+  const out=[];let lo=[];for(let W=+(Q.get('from')||300);W<=+(Q.get('to')||1500);W+=+(Q.get('step')||5)){fr.style.width=W+'px';void d.body.offsetWidth;await new Promise(r=>requestAnimationFrame(r));let m=0,lines=0,sl=999;T.forEach(e=>{if(!e.clientWidth)return;const rr=d.createRange();rr.selectNodeContents(e);const M=e.closest('.rp-slot-main');if(M){const c=w.getComputedStyle(M),P=M.firstElementChild.getBoundingClientRect().width;sl=Math.min(sl,M.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-P-(parseFloat(c.columnGap)||0)-12-rr.getBoundingClientRect().width)}m=Math.max(m,e.scrollWidth-e.clientWidth);if(e.offsetHeight>26)lines++});let n=0;more.forEach(e=>{n=Math.max(n,e.scrollWidth-e.clientWidth)});lo.push([sl.toFixed(1),W]);if(m>0||lines||n>1)out.push(W+':'+m+(lines?'L'+lines:'')+(n>1?'N'+n:''))}
+  return `${src} ${lang} cards ${T.length} ${w.getComputedStyle(T[0]).fontFamily.slice(0,20)} ${w.getComputedStyle(T[0]).fontSize} names ${more.length}: ${out.join(' ')} ROOM ${lo.sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1]+'='+x[0]).join(' ')}`}
+(async()=>{if(Q.get('sweep')){let o='';for(const l of Q.get('sweep').split(','))for(const s of SRC){document.getElementById('o').textContent='at '+s+l;o+=await sweep(s,l)+'\n'}document.getElementById('f').replaceChildren();document.getElementById('o').textContent=o+'ZZEND';document.title='ZZEND';return}
+const all=[];for(const l of LANGS)for(const W of WS)for(const s of SRC)all.push([s,l,W]);let i=0;
 for(const a of all){document.getElementById('o').textContent='at '+(++i)+' of '+all.length;try{await one(...a)}catch(e){errs.push(a+' '+e)}}
 document.getElementById('f').replaceChildren();
 const A=[],B=[];for(const [k,x] of R){const nw={},both={};for(const [at,p] of Object.entries(x.new)){if(p>(x.old[at]||0)+1)nw[at]=p+(x.old[at]?'('+x.old[at]+')':'');else both[at]=p}
