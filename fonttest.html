@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>font test</title>
+<body style="margin:0;font:14px monospace"><pre id="o">running</pre><div id="f"></div>
+<script>
+const KEYS=['wos_resource_event_stacker_lang_v1','wos_foundry_lang_v1'];
+const Q=new URLSearchParams(location.search);const W=+(Q.get('w')||390);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function one(src,lang){
+  KEYS.forEach(k=>localStorage.setItem(k,lang));
+  const fr=document.createElement('iframe');fr.style.cssText=`width:${W}px;height:844px;border:0`;document.getElementById('f').replaceChildren(fr);
+  fr.src=src+'?t='+Date.now()+'&lang='+lang;
+  await new Promise(r=>fr.onload=r);const w=fr.contentWindow,d=w.document;let cls=0,lcp=0,sh=[];
+  new w.PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput){cls+=e.value;if(e.value>.002)sh.push((e.startTime|0)+':'+e.value.toFixed(3))}})).observe({type:'layout-shift',buffered:true});
+  new w.PerformanceObserver(l=>l.getEntries().forEach(e=>lcp=e.startTime)).observe({type:'largest-contentful-paint',buffered:true});
+  await wait(3200);
+  const fonts=w.performance.getEntriesByType('resource').filter(e=>/fonts?\/|fonts\.g|woff2/.test(e.name));
+  const fcp=(w.performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime||0;
+  const fams={};let miss=new Set();
+  const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=tw.nextNode()){const s=n.data.trim();const p=n.parentElement;if(!s||!p||/SCRIPT|STYLE|NOSCRIPT|OPTION|TEMPLATE/.test(p.tagName)||!p.getClientRects().length)continue;
+    const c=w.getComputedStyle(p);const k=c.fontFamily.split(',').slice(0,2).join(',');fams[k]=(fams[k]||0)+1;
+    if(/Fraunces/.test(k))for(const ch of s)if(ch>'\u024f')miss.add(ch)}
+  const loaded=[...d.fonts].filter(f=>f.status!=='unloaded').map(f=>f.family.replace(/["']/g,'')+' '+f.weight+' '+f.status);
+  return `${src} ${lang} html=${d.documentElement.lang} title="${d.title.slice(0,30)}" FCP ${fcp|0} LCP ${lcp|0} CLS ${cls.toFixed(4)} [${sh.join(' ')}]\n  files: ${fonts.map(e=>e.name.replace(/^.*\//,'').slice(0,14)+' '+(e.transferSize/1024).toFixed(1)+'K@'+(e.responseEnd|0)).join(', ')} = ${(fonts.reduce((a,e)=>a+e.transferSize,0)/1024).toFixed(1)}K\n  ok: ${[...new Set(loaded.filter(x=>/loaded/.test(x)&&!/Stand/.test(x)).map(x=>x.replace(/ [\d ]+ loaded/,'')))].join(',')} used: ${JSON.stringify(fams).replace(/[\\"]/g,'')}\n`;
+}
+(async()=>{await wait(5000);let o='';const list=(Q.get('l')||'old:en,new:en,new:tr,new:ru,new:ar,new:ko,new:zh,new:ja').split(',');
+for(const x of list){const [a,l]=x.split(':');try{o+=await one(a==='old'?'old.html':'./',l)}catch(e){o+=x+' '+e+'\n'}}
+document.getElementById('f').replaceChildren();document.getElementById('o').textContent=o+'ZZEND';document.title='ZZEND'})();
+</script>
