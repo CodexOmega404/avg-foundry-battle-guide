@@ -1,0 +1,4103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>State 2931 • AVG Alliance — Foundry Battle Guide • Dec. 27, 2026</title>
+  <meta name="description" content="State 2931 AVG Alliance Foundry Battle Guide for Whiteout Survival. Interactive battle map, phase strategies, hero setups, pre-battle buff checklist, and team rosters in 13 languages." />
+  <meta name="theme-color" content="#F6F1E7" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1917'/%3E%3Cpath d='M32 10l18 8v15c0 11.4-7.7 19.6-18 22-10.3-2.4-18-10.6-18-22V18l18-8z' fill='%23D97706'/%3E%3Cpath d='M32 17l11 5v10.5c0 7.4-4.7 13-11 14.8-6.3-1.8-11-7.4-11-14.8V22l11-5z' fill='%23FBF8F1'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <style>
+    /* ======================================================================
+       DESIGN TOKENS & PERMANENT MOBILE / GOOGLE SITES IFRAME SCROLL FIX
+       ====================================================================== */
+    :root {
+      --bg-cream: #F6F1E7;
+      --bg-card: #FBF8F1;
+      --bg-map: #EAE2D3;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --border: #E2D9C8;
+      --border-strong: #C5B9A5;
+      --team-a: #0F766E;
+      --team-a-soft: #E6F4F1;
+      --team-a-border: #99D5CC;
+      --team-b: #15803D;
+      --team-b-soft: #E8F5EC;
+      --team-b-border: #A7D7B7;
+      --team-c: #D97706;
+      --team-c-soft: #FEF3C7;
+      --team-c-border: #FCD34D;
+      --team-d: #7C3AED;
+      --team-d-soft: #F3E8FF;
+      --team-d-border: #D8B4FE;
+      --captured-red: #DC2626;
+      --captured-red-dark: #991B1B;
+      --captured-red-soft: #FEE2E2;
+      --captured-red-border: #FCA5A5;
+      --gold: #B45309;
+      --gold-soft: #FDF2E4;
+      --gold-border: #E8C597;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dedicated Mobile & Google Sites Iframe Scroll Container */
+    .foundry-scroll-viewport {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      background: var(--bg-cream);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* ======================================================================
+       STICKY HEADER, LANGUAGE BUTTON & COMPACT 4-TAB BAR
+       ====================================================================== */
+    .sticky-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 248, 241, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+      padding: 10px 0 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.2;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      min-height: 40px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      background: #FBE6CB;
+      border-color: var(--gold);
+    }
+
+    .lang-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .legion-switcher {
+      display: inline-flex;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .legion-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .legion-btn.active {
+      background: var(--ink);
+      color: var(--bg-card);
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 0;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 6px 6px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-cream);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+
+    .tab-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    /* ======================================================================
+       OFFLINE LANGUAGE SELECTOR MODAL (MOBILE & GOOGLE SITES IFRAME SAFE)
+       ====================================================================== */
+    .lang-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(5px);
+      display: none;
+      /* Top-align on mobile so Google Sites' oversized iframe height never pushes the modal below the browser bar */
+      align-items: flex-start;
+      justify-content: center;
+      padding: 8px 12px 16px;
+      overscroll-behavior: contain;
+    }
+
+    .lang-modal-backdrop.open {
+      display: flex;
+    }
+
+    .lang-modal-card {
+      width: 100%;
+      max-width: 472px;
+      /* Hard-capped to fit within the ~520px visible window on mobile Google Sites (between site header & browser bar) */
+      max-height: min(490px, calc(100% - 24px));
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(28, 25, 23, 0.3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lang-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px 9px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .lang-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lang-modal-subtitle {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .lang-modal-foot {
+      flex-shrink: 0;
+      padding: 9px 14px 11px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .lang-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.2;
+      max-width: 100%;
+    }
+
+    .lang-eyebrow span {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-close-btn:hover {
+      background: #EDE6D8;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .lang-grid {
+      display: grid;
+      /* minmax(0, 1fr) prevents wide labels/badges from blowing out column widths */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .lang-option {
+      width: 100%;
+      min-width: 0;
+      min-height: 41px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    /* Span Recommended (English) full-width so the remaining 10 languages form a balanced 5x2 grid */
+    .lang-option.is-recommended {
+      grid-column: 1 / -1;
+      min-height: 42px;
+      padding: 6px 10px;
+    }
+
+    .lang-option:hover {
+      border-color: var(--border-strong);
+      background: #EFE8DA;
+    }
+
+    .lang-option.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .lang-option-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .lang-flag {
+      width: 20px;
+      height: 15px;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.14);
+      display: inline-flex;
+    }
+
+    .lang-option.active .lang-flag {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-option-native {
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-option-en {
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-option.active .lang-option-en {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .lang-rec-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      background: var(--bg-card);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lang-option.active .lang-rec-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+    }
+
+    .lang-continue-btn {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease;
+    }
+
+    .lang-continue-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* ======================================================================
+       MAIN CONTENT & PHYSICAL BOTTOM SAFE-AREA SPACER
+       ====================================================================== */
+    main {
+      padding-top: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .bottom-safe-spacer {
+      height: calc(300px + env(safe-area-inset-bottom, 34px));
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       CARDS, BADGES, TYPOGRAPHY & BUTTONS
+       ====================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .card-strong {
+      border: 2px solid var(--ink);
+    }
+
+    .card-callout {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .card-dashed {
+      border-style: dashed;
+      text-align: center;
+      padding: 22px 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .body-text {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .muted-text {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .badge-dark {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--bg-card);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--bg-cream);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFFFFF;
+      border-color: var(--gold);
+    }
+
+    /* ======================================================================
+       TAB 1: SEARCH & PERSONAL PLAN
+       ====================================================================== */
+    .search-wrap {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 44px 10px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+    }
+
+    .search-results {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      overflow: hidden;
+      display: none;
+    }
+
+    .search-result-item {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--bg-cream);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .plan-step {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .golden-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .golden-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .golden-num {
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       TAB 2: BATTLE MAP
+       ====================================================================== */
+    .map-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-map);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.08);
+    }
+
+    .control-tray {
+      background: var(--bg-map);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.06);
+    }
+
+    .tray-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tray-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+
+    .segment-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(28, 25, 23, 0.06);
+      padding: 3px;
+      border-radius: 9px;
+    }
+
+    .segment-btn {
+      min-height: 36px;
+      padding: 5px 6px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .segment-btn.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.14);
+    }
+
+    .filter-scroll-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .filter-scroll-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .narrative-bullets {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .narrative-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .bullet-dot {
+      color: var(--gold);
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .march-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+    }
+
+    .march-badge {
+      min-width: 86px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg-card);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .map-bleed {
+      margin: 0 -16px;
+    }
+
+    .map-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 960 / 920;
+      max-height: 760px;
+      background: var(--bg-map);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      user-select: none;
+      touch-action: pan-y;
+      direction: ltr;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-floating-tools {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .map-tool-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: rgba(251, 248, 241, 0.94);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.12);
+    }
+
+    .map-tool-btn.dark {
+      background: rgba(28, 25, 23, 0.92);
+      color: var(--bg-card);
+      border-color: rgba(251, 248, 241, 0.25);
+    }
+
+    .pan-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(28, 25, 23, 0.82);
+      color: var(--bg-card);
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
+      display: none;
+    }
+
+    .playback-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .stage-pill {
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stage-pill.active {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+
+    .stage-pill-time {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    .stage-pill-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    /* Animated SVG paths & workshops */
+    @keyframes marchDash {
+      to { stroke-dashoffset: -36; }
+    }
+    .svg-march {
+      animation: marchDash 1.15s linear infinite;
+    }
+    @keyframes warmPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .svg-pulse {
+      animation: warmPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Full Screen Map Modal */
+    .fullscreen-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg-map);
+      display: none;
+      flex-direction: column;
+    }
+
+    .fullscreen-modal.open {
+      display: flex;
+    }
+
+    .fullscreen-bar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .fullscreen-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .fullscreen-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       TAB 3: HEROES & TROOP RATIO BARS
+       ====================================================================== */
+    .toggle-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .toggle-option {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .toggle-option.active {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+
+    .ratio-bar {
+      width: 100%;
+      height: 46px;
+      border-radius: 9px;
+      border: 1px solid var(--ink);
+      overflow: hidden;
+      display: flex;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      direction: ltr;
+    }
+
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: width 0.25s ease;
+      unicode-bidi: plaintext;
+    }
+
+    .seg-inf { background: var(--team-a); }
+    .seg-lan { background: var(--team-c); border-left: 1px solid rgba(255,255,255,0.45); border-right: 1px solid rgba(255,255,255,0.45); }
+    .seg-mrk { background: var(--team-b); }
+
+    .ratio-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ======================================================================
+       TAB 4: ROSTER & CHAT
+       ====================================================================== */
+    .group-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .team-card-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-row {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-row:last-child {
+      border-bottom: none;
+    }
+
+    .player-row:hover {
+      background: var(--bg-cream);
+    }
+
+    .chat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+      unicode-bidi: plaintext;
+      text-align: start;
+    }
+
+    .chat-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ======================================================================
+       BEFORE THE BATTLE: CITY BUFFS & PET BUFFS
+       ====================================================================== */
+    .prep-when {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .prep-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; font-size: 1.08rem; font-weight: 700; }
+    .prep-heading + .body-text, .prep-hint { margin-top: 8px; }
+    .prep-how { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .prep-shot { position: relative; flex: 0 0 auto; width: 100%; max-width: 300px; }
+    .prep-shot img { display: block; width: 100%; height: auto; border-radius: 9px; }
+    .prep-ring {
+      position: absolute;
+      left: 0.5%;
+      top: 70%;
+      width: 22%;
+      height: 29%;
+      border: 3px solid var(--captured-red);
+      border-radius: 10px;
+    }
+    .prep-group { margin-top: 12px; }
+    .prep-leader { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+    .prep-rows { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .prep-rows > li { min-width: 0; }
+    .prep-row, .prep-pet {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-cream);
+      text-align: start;
+    }
+    .prep-row.is-on, .prep-pet.is-on { background: var(--team-b-soft); border-color: var(--team-b-border); }
+    .prep-row img, .prep-pet img { flex: 0 0 auto; border-radius: 8px; }
+    .prep-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+    .prep-name strong { display: block; font-size: 0.84rem; line-height: 1.3; }
+    .prep-name > span { display: block; margin-top: 2px; font-size: 0.76rem; line-height: 1.35; color: var(--ink-muted); }
+    .prep-buttons { flex: 0 0 auto; display: flex; gap: 6px; }
+    .prep-level {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 66px;
+      min-height: 44px;
+      padding: 4px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-card);
+      font-size: 0.74rem;
+      line-height: 1.25;
+    }
+    .prep-level b { display: block; font-size: 0.86rem; }
+    .prep-level.is-on { background: var(--team-b); border-color: var(--team-b); color: #FFFFFF; }
+    .prep-check { width: 14px; height: 14px; flex: 0 0 auto; }
+    .prep-box {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-inline-end: 6px;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: #FFFFFF;
+    }
+    .prep-pet.is-on .prep-box { background: var(--team-b); border-color: var(--team-b); }
+    .prep-boost { margin-top: 18px; padding: 12px; border-radius: 9px; background: var(--team-b-soft); border: 1px solid var(--team-b-border); }
+    .prep-boost ul { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .prep-boost li { padding: 4px 9px; border-radius: 7px; background: var(--bg-card); font-size: 0.8rem; line-height: 1.4; }
+    .prep-levels-title { font-size: 0.9rem; }
+    .prep-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .prep-levels > div { padding: 10px; border: 1px solid var(--border-strong); border-radius: 9px; font-size: 0.82rem; line-height: 1.45; }
+    .prep-levels strong { display: block; font-size: 0.92rem; }
+    .prep-levels b { display: block; margin-top: 2px; font-weight: 700; color: var(--gold); }
+    .prep-levels p { margin-top: 5px; }
+    @media (min-width: 640px) {
+      .prep-how { flex-direction: row; align-items: center; gap: 16px; }
+      .prep-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ======================================================================
+       FLOATING SCROLL-TO-TOP BUTTON
+       ====================================================================== */
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(120px + env(safe-area-inset-bottom, 20px));
+      z-index: 40;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg-card);
+      border: 1px solid rgba(251, 248, 241, 0.25);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.25);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scroll-top-btn.visible {
+      display: inline-flex;
+    }
+
+    /* ======================================================================
+       RESPONSIVE BREAKPOINTS
+       ====================================================================== */
+    @media (min-width: 640px) {
+      .brand-title { font-size: 1.3rem; }
+      .bottom-safe-spacer { height: 120px; }
+      .scroll-top-btn { bottom: 24px; }
+      .ratio-seg { font-size: 0.8rem; padding: 0 6px; }
+      .tab-btn { font-size: 0.86rem; }
+      .tab-icon { display: block; }
+      .card { padding: 20px; }
+      .lang-modal-backdrop { align-items: center; padding: 16px; }
+      .lang-modal-card { max-height: min(640px, calc(100% - 32px)); border-radius: 18px; }
+      .lang-modal-head { padding: 16px 20px 14px; }
+      .lang-modal-body { padding: 14px 20px; gap: 12px; }
+      .lang-modal-subtitle { font-size: 0.86rem; line-height: 1.45; -webkit-line-clamp: unset; }
+      .lang-modal-foot { padding: 14px 20px 16px; }
+      .lang-close-btn { width: 36px; height: 36px; }
+      .lang-grid { gap: 10px; }
+      .lang-option { min-height: 52px; padding: 9px 12px; border-radius: 12px; }
+      .lang-option.is-recommended { min-height: 54px; padding: 10px 14px; }
+      .lang-flag { width: 22px; height: 16px; }
+      .lang-option-native { font-size: 0.88rem; }
+      .lang-option-en { font-size: 0.72rem; margin-top: 2px; }
+      .lang-continue-btn { min-height: 46px; }
+      .control-tray {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .tray-section.view-col {
+        flex: 0 0 320px;
+      }
+      .tray-section.filter-col {
+        flex: 1 1 auto;
+      }
+      .map-bleed { margin: 0; }
+      .map-canvas-wrap {
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+      }
+      .stage-grid { grid-template-columns: repeat(5, 1fr); }
+      .two-col-grid { grid-template-columns: repeat(2, 1fr); }
+      .toggle-grid { grid-template-columns: repeat(2, 1fr); }
+      .fs-label { display: inline !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dedicated Mobile & Google Sites Iframe Scroll Viewport -->
+  <div id="scrollViewport" class="foundry-scroll-viewport">
+
+    <!-- Sticky Header & Compact 4-Tab Bar -->
+    <header class="sticky-chrome">
+      <div class="container">
+        <div class="header-row">
+          <div style="min-width: 0; flex: 1 1 200px;">
+            <div id="brandEyebrow" class="brand-eyebrow">State 2931 • AVG Alliance</div>
+            <h1 id="brandTitle" class="brand-title">Foundry Battle Guide • Dec. 27, 2026</h1>
+          </div>
+          <div class="header-controls">
+            <button id="langSwitcherBtn" type="button" class="lang-btn" aria-label="Change language">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span id="langSwitcherCode">English</span>
+              <svg style="width:13px;height:13px;opacity:0.75;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="legion-switcher" role="group" aria-label="Select Legion">
+              <button type="button" class="legion-btn active" data-legion="legion1" id="legion1Btn">Legion 1 (26)</button>
+              <button type="button" class="legion-btn" data-legion="legion2" id="legion2Btn">Legion 2 (18)</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="tab-bar" aria-label="Main Navigation">
+          <button type="button" class="tab-btn active" data-tab="plan">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span id="tabLabelPlan">Find Your Plan</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="map">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span id="tabLabelMap">Battle Map</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="heroes">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="tabLabelHeroes">Heroes</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="roster">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="tabLabelRoster">Roster &amp; Chat</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+      <!-- ================================================================
+           TAB 1: MY PLAN (3-SECOND BEGINNER ONBOARDING)
+           ================================================================ -->
+      <section id="panel-plan" class="tab-panel active" aria-label="Find Your Plan">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <h2 id="findNameHeading" class="section-title">Find Your Name</h2>
+            <span id="planLegionBadge" class="badge">Legion 1 · 26 Players</span>
+          </div>
+          <p id="findNameSubtitle" class="muted-text" style="margin-top:4px;">
+            Search across all 44 players in Legion 1 and Legion 2 for the December 27 battle to see your Group, Team, and step-by-step battle plan.
+          </p>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="playerSearchInput" class="search-input" type="text" placeholder="Type your in-game name..." autocomplete="off" />
+            <button id="playerSearchClear" type="button" class="search-clear" aria-label="Clear search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div id="playerSearchResults" class="search-results"></div>
+
+          <div style="margin-top:14px;">
+            <div id="quickTapLabel" class="eyebrow">Quick Tap (Legion 1 Leaders &amp; Looters)</div>
+            <div id="quickTapChips" class="chip-row"></div>
+          </div>
+        </div>
+
+        <!-- Personal Battle Plan Container -->
+        <div id="personalPlanContainer"></div>
+
+        <!-- Before the Battle: City Buffs & Pet Buffs -->
+        <div id="prepCard" class="card"></div>
+
+        <!-- 3 Golden Rules for Beginners -->
+        <div class="card">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            <h3 id="goldenRulesTitle" class="section-title" style="font-size:1.15rem;">3 Golden Rules for Beginners</h3>
+          </div>
+          <ol id="goldenRulesList" class="golden-list"></ol>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: BATTLE MAP (960x920 DIAMOND CRATER SVG)
+           ================================================================ -->
+      <section id="panel-map" class="tab-panel" aria-label="Battle Map">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Upgraded Stage Header Row -->
+          <div class="map-header-bar">
+            <div>
+              <div id="mapStageEyebrow" class="eyebrow" style="color:var(--gold);">STAGE 2 OF 5</div>
+              <h2 id="mapStageTitle" class="section-title" style="font-size:1.28rem;">Phase 1 — Opening Capture</h2>
+              <div class="stage-meta-row">
+                <span class="clock-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span id="mapStageClock">00:55:00 remaining</span>
+                </span>
+                <span id="mapPointsBadge" class="badge" style="background:var(--team-a-soft); color:var(--team-a); border-color:var(--team-a-border);">+4,800 Points per Minute</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unified Recessed Control Tray -->
+          <div class="control-tray">
+            <div class="tray-section view-col">
+              <div id="trayLabelMapView" class="tray-label">MAP VIEW</div>
+              <div id="sectorPills" class="segment-track" role="group" aria-label="Quick-Zoom Sectors"></div>
+            </div>
+            <div class="tray-section filter-col">
+              <div id="trayLabelHighlightTeam" class="tray-label">HIGHLIGHT TEAM</div>
+              <div id="teamFilterPills" class="filter-scroll-strip" role="group" aria-label="Filter by Group or Team"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Bleed Map Container -->
+        <div class="map-bleed">
+          <div id="inlineMapHost" class="map-canvas-wrap"></div>
+        </div>
+
+        <!-- Map Legend -->
+        <div id="mapLegendRow" class="ratio-legend" style="justify-content:center; padding:4px 0;"></div>
+
+        <!-- Playback Controls & 5 Stage Pills -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="playback-row">
+            <div style="display:flex; gap:8px;">
+              <button id="prevStageBtn" type="button" class="btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span id="prevStageLabel">Previous</span>
+              </button>
+              <button id="nextStageBtn" type="button" class="btn-secondary">
+                <span id="nextStageLabel">Next</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <button id="autoPlayBtn" type="button" class="btn-primary">
+              <svg id="autoPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="autoPlayLabel">Auto-Play</span>
+            </button>
+          </div>
+          <div id="stagePillsGrid" class="stage-grid"></div>
+        </div>
+
+        <!-- Inline Stage Briefing (Concise Bullet Points) + Building Inspector -->
+        <div class="two-col-grid">
+          <div class="card">
+            <div id="playbookEyebrow" class="eyebrow" style="color:var(--gold);">Battle Playbook — Key Actions</div>
+            <h3 id="stageBriefTitle" class="section-title" style="font-size:1.15rem; margin-top:4px;">Phase 1 — Opening Capture</h3>
+            <ul id="stageBriefList" class="narrative-bullets"></ul>
+          </div>
+
+          <div id="buildingInspectorCard" class="card card-strong"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: HEROES & TROOP FORMATIONS
+           ================================================================ -->
+      <section id="panel-heroes" class="tab-panel" aria-label="Heroes and Troop Formations">
+        <div id="heroesContentHost" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: ROSTER & IN-GAME CHAT
+           ================================================================ -->
+      <section id="panel-roster" class="tab-panel" aria-label="Roster and Chat">
+        <div id="rosterHeaderCard" class="card"></div>
+        <div id="rosterGroupsContainer" style="display:flex; flex-direction:column; gap:18px;"></div>
+
+        <div style="margin-top:6px;">
+          <h2 id="chatSectionTitle" class="section-title">Ready-to-Paste In-Game Chat Messages</h2>
+          <p id="chatSectionSubtitle" class="muted-text" style="margin-top:4px;">
+            Formatted with • bullets, zero abbreviations, under 500 characters and 11 line breaks for Alliance Chat.
+          </p>
+          <div id="chatMessagesGrid" class="two-col-grid" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- Physical Bottom Safe-Area Spacer for Mobile & Google Sites Iframe -->
+      <div class="bottom-safe-spacer" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Scroll to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <span id="scrollTopLabel">Top</span>
+  </button>
+
+  <!-- Offline Language Selector Modal -->
+  <div id="langModalBackdrop" class="lang-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+    <div class="lang-modal-card">
+      <div class="lang-modal-head">
+        <div style="min-width:0; flex:1 1 auto;">
+          <div class="lang-eyebrow" id="langModalEyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>LANGUAGE · 언어 · BAHASA · 言語 · SPRACHE · LANGUE</span>
+          </div>
+          <h2 id="langModalTitle" class="section-title" style="font-size:1.15rem; margin-top:2px;">Choose Your Language</h2>
+        </div>
+        <button id="langModalCloseBtn" type="button" class="lang-close-btn" aria-label="Close language selector">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lang-modal-body">
+        <p id="langModalSubtitle" class="lang-modal-subtitle">
+          Select your preferred language for the Foundry Battle Field Guide. You can switch anytime from the top bar.
+        </p>
+        <div id="langOptionsGrid" class="lang-grid"></div>
+      </div>
+      <div class="lang-modal-foot">
+        <button id="langContinueBtn" type="button" class="lang-continue-btn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Map Modal -->
+  <div id="fullscreenModal" class="fullscreen-modal" role="dialog" aria-modal="true" aria-label="Full Screen Battle Map">
+    <div class="fullscreen-bar">
+      <div style="min-width:0;">
+        <div id="fsStageTitle" style="font-weight:800; font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Phase 1: Opening</div>
+        <div id="fsStageClock" style="font-size:0.75rem; color:var(--ink-muted);">00:55:00 remaining</div>
+      </div>
+      <button id="closeFullscreenBtn" type="button" class="btn-primary" style="min-height:40px; padding:6px 14px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span id="fsCloseLabel">Close</span>
+      </button>
+    </div>
+    <div id="fullscreenMapHost" class="fullscreen-stage"></div>
+    <div class="fullscreen-footer">
+      <button id="fsPrevBtn" type="button" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span id="fsPrevLabel">Previous</span>
+      </button>
+      <button id="fsPlayBtn" type="button" class="btn-primary">
+        <span id="fsPlayLabel">Auto-Play</span>
+      </button>
+      <button id="fsNextBtn" type="button" class="btn-secondary">
+        <span id="fsNextLabel">Next</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ====================================================================
+         0. OFFLINE LANGUAGE SELECTOR MODULE (13 LANGUAGES · 100% OFFLINE)
+         ==================================================================== */
+      var LANG_STORAGE_KEY = 'wos_foundry_lang_v1';
+
+      var LANGUAGES = [
+        {
+          code: 'en', badge: 'EN', native: 'English', en: 'English', dir: 'ltr', recommended: true,
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0 L24 16 M24 0 L0 16" stroke="#FFF" stroke-width="3"/><path d="M0 0 L24 16 M24 0 L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0 V16 M0 8 H24" stroke="#FFF" stroke-width="5"/><path d="M12 0 V16 M0 8 H24" stroke="#C8102E" stroke-width="2.8"/></svg>'
+        },
+        {
+          code: 'ko', badge: 'KO', native: '한국어', en: 'Korean', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="16" fill="#FFF"/><circle cx="12" cy="8" r="4.2" fill="#CD2E3A"/><path d="M7.8 8 A4.2 4.2 0 0 0 16.2 8 A2.1 2.1 0 0 1 12 8 A2.1 2.1 0 0 0 7.8 8 Z" fill="#0047A0"/><g stroke="#1C1917" stroke-width="1"><line x1="3.5" y1="3.5" x2="6" y2="6"/><line x1="20.5" y1="3.5" x2="18" y2="6"/><line x1="3.5" y1="12.5" x2="6" y2="10"/><line x1="20.5" y1="12.5" x2="18" y2="10"/></g></svg>'
+        },
+        {
+          code: 'id', badge: 'ID', native: 'Bahasa Indonesia', en: 'Indonesian', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="8" fill="#CE1126"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>'
+        },
+        {
+          code: 'ja', badge: 'JA', native: '日本語', en: 'Japanese', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="16" fill="#FFFFFF"/><circle cx="12" cy="8" r="4.3" fill="#BC002D"/></svg>'
+        },
+        {
+          code: 'de', badge: 'DE', native: 'Deutsch', en: 'German', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="5.33" fill="#1C1917"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/></svg>'
+        },
+        {
+          code: 'fr', badge: 'FR', native: 'Français', en: 'French', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg>'
+        },
+        {
+          code: 'zh', badge: 'ZH', native: '中文', en: 'Chinese', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="16" fill="#DE2910"/><polygon points="5,2.6 5.7,4.7 7.9,4.7 6.1,6 6.8,8.1 5,6.8 3.2,8.1 3.9,6 2.1,4.7 4.3,4.7" fill="#FFDE00"/><circle cx="9.6" cy="2.6" r="0.7" fill="#FFDE00"/><circle cx="11" cy="4.4" r="0.7" fill="#FFDE00"/><circle cx="11" cy="6.6" r="0.7" fill="#FFDE00"/><circle cx="9.6" cy="8.2" r="0.7" fill="#FFDE00"/></svg>'
+        },
+        {
+          code: 'es', badge: 'ES', native: 'Español', en: 'Spanish', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/></svg>'
+        },
+        {
+          code: 'tr', badge: 'TR', native: 'Türkçe', en: 'Turkish', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="16" fill="#E30A17"/><circle cx="9.5" cy="8" r="4" fill="#FFFFFF"/><circle cx="10.7" cy="8" r="3.2" fill="#E30A17"/><polygon points="15.2,6.4 15.6,7.6 16.9,7.6 15.8,8.3 16.2,9.5 15.2,8.8 14.2,9.5 14.6,8.3 13.5,7.6 14.8,7.6" fill="#FFFFFF"/></svg>'
+        },
+        {
+          code: 'pt', badge: 'PT', native: 'Português', en: 'Portuguese', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="9.5" height="16" fill="#006600"/><rect x="9.5" width="14.5" height="16" fill="#FF0000"/><circle cx="9.5" cy="8" r="3.2" fill="#FFCC00"/></svg>'
+        },
+        {
+          code: 'it', badge: 'IT', native: 'Italiano', en: 'Italian', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>'
+        },
+        {
+          code: 'ar', badge: 'AR', native: 'العربية', en: 'Arabic', dir: 'rtl',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="16" fill="#006C35"/><rect x="4.5" y="6.2" width="15" height="1.5" rx="0.7" fill="#FFFFFF"/><rect x="6" y="9.2" width="12" height="1" rx="0.5" fill="#FFFFFF"/></svg>'
+        },
+        {
+          code: 'ru', badge: 'RU', native: 'Русский', en: 'Russian', dir: 'ltr',
+          flagSvg: '<svg viewBox="0 0 24 16" width="22" height="16" aria-hidden="true"><rect width="24" height="5.33" fill="#FFFFFF"/><rect y="5.33" width="24" height="5.34" fill="#0039A6"/><rect y="10.67" width="24" height="5.33" fill="#D52B1E"/></svg>'
+        }
+      ];
+
+      var I18N = {
+        en: {
+          planLabel: 'Plan {x}:',
+          rankLabel: 'Rank {n}',
+          recommendedLabel: 'Recommended',
+          ariaChangeLang: 'Change language',
+          ariaSelectLegion: 'Select Legion',
+          ariaMainNav: 'Main navigation',
+          ariaClearSearch: 'Clear search',
+          ariaZoomIn: 'Zoom in',
+          ariaZoomOut: 'Zoom out',
+          ariaResetZoom: 'Reset zoom',
+          brandEyebrow: 'State 2931 • AVG Alliance',
+          brandTitle: 'Foundry Battle Guide • Dec. 27, 2026',
+          legion1: 'Legion 1',
+          legion2: 'Legion 2',
+          tabPlan: 'Find Your Plan',
+          tabMap: 'Battle Map',
+          tabHeroes: 'Heroes',
+          tabRoster: 'Roster & Chat',
+          topBtn: 'Top',
+          langModalEyebrow: 'OFFLINE LANGUAGE SELECTOR',
+          langModalTitle: 'Select Your Language',
+          langModalSubtitle: 'Choose your preferred language — works 100% offline with instant switching.',
+          findNameHeading: 'Find Your Name',
+          playersLabel: 'Players',
+          findNameSubtitle: 'Search across all 44 players in Legion 1 and Legion 2 for the December 27 battle to see your Group, Team, and step-by-step battle plan.',
+          searchPlaceholder: 'Type your in-game name...',
+          quickTapLabel: 'Quick Tap ({legion} Leaders & Looters)',
+          emptyPlanTitle: 'Tap any name above or type your in-game name to see your personal battle plan.',
+          emptyPlanSub: 'New to Foundry Battle? Start by finding your name — it takes 3 seconds.',
+          noMatchPrefix: 'No player found matching',
+          noMatchSuffix: 'Check the full list in',
+          personalPlanEyebrow: 'Your Personal Battle Plan',
+          troopPower: 'Troop Power',
+          yourTeamLeader: 'Your Team Leader:',
+          youAreLeader: ' (That is you — start rallies for your team.)',
+          groupRallyPartner: 'Group Rally Partner:',
+          groupRallyPartnerNote: 'in Phase 1, join any rally within',
+          orWord: 'or',
+          specialLooterDuty: 'Special Looter Duty',
+          looterBullets: [
+            'When our alliance captures a building with significant arsenal points, Bullet Stashes fly out.',
+            'Collect them as soon as possible to recover or earn extra points.',
+            'Stay alert for upcoming captures and monitor your Group rallies.',
+            'Teleport immediately upon capture to grab flying Bullet Stashes before the enemy.'
+          ],
+          phase1Eyebrow: 'Phase 1 (Minute 0)',
+          phase2Eyebrow: 'Phase 2 (Minute 15) — Imperial Foundry Opens',
+          phase3Eyebrow: 'Phase 3 (Minute 30) — Weapon Workshops & Finish',
+          phase3Looter: 'Prioritize sending March 3 to collect dropped Arsenal Points at Weapon Workshops and grab flying Bullet Stashes, while keeping your main squad ready to help defend.',
+          phase3Leader: 'Watch the score gap. In a close battle (up to 25K gap), Imperial Foundry gives no end-of-match bonus — scout enemy buildings with high built-up Arsenal Points and weak defense, rally to flip them (slashes their score + drops Bullet Stashes), and protect our long-held buildings from heavy point losses.',
+          phase3Normal: 'Send March 3 to gather at Weapon Workshops and collect dropped points. Defenders stay inside held buildings — do not leave to gather. In a close battle (≤ 25K gap), join leader rallies on vulnerable high-point enemy buildings immediately.',
+          closeBattleTitle: 'Phase 3 Close-Battle & Reinforcement Playbook (≤ 25K Gap)',
+          closeBattleBullets: [
+            { lead: 'No End-of-Match Foundry Bonus:', text: 'Holding Imperial Foundry at 00:00 gives no extra bonus — built-up Arsenal Points inside buildings decide close battles.' },
+            { lead: 'Cross-Team Reinforcement (Phase 2 & 3):', text: 'Phase 1: reinforce your own Team/Group buildings. From Phase 2 onward, team borders drop — anyone (e.g., Team A) can and must reinforce any threatened building (even Team C or D) on time.' },
+            { lead: 'Smart March Speedups & Garrison Heroes:', text: 'Use March Speedups immediately when a garrison is at critical health with open slots. If the garrison is full and an enemy rally is incoming, do not speed up early — time your march to land right after the rally hits so troops enter cleanly instead of bouncing back on a long return trip. Priority is Sergey or Patrick (60/20/20); if both are already garrisoned, send Bear Trap / offensive buff heroes rather than no hero.' },
+            { lead: 'Prevent Heavy Point Losses & Instant Retake:', text: 'Losing a long-held building can cost a massive amount of points at once. Defenders never leave to gather — if we lose one, rally to retake it immediately while Looters grab dropped Bullet Stashes.' },
+            { lead: 'Leaders Hunt Vulnerable High-Point Targets:', text: 'When within 25K points, Team Leaders scout enemy buildings with huge built-up points and thin garrisons — flipping one slashes their score AND scatters Bullet Stashes for our Looters.' }
+          ],
+          foundryPlansTitle: 'Imperial Foundry Plans & Marches',
+          planA: 'Take Imperial Foundry at minute 15. Hold Prototypes & Repair Facilities.',
+          planB: 'Take Imperial Foundry in the last 10 minutes. Hold Prototypes & Repair Facilities.',
+          planC: 'Skip Imperial Foundry. Hold our own buildings.',
+          marchesShort: 'Marches:',
+          marchesShortVal: '1 & 2 for rallies · 3 for loot · 4 to 6 for garrison (Defense: Sergey or Patrick 60/20/20).',
+          heroReminderTitle: 'Hero & Troop Ratio Reminder',
+          mainObjLabel: 'Prototype 1, Prototype 2, or Imperial Foundry:',
+          sideObjLabel: 'Repair Facilities and Other Buildings:',
+          leaderMainHint: 'Lead with your Strongest Hero Squad.',
+          joinerMainHint: 'Join with Norah — 50% Infantry, 0% Lancers, 50% Marksmen (or 40% Infantry, 20% Lancers, 40% Marksmen if the Rally Leader uses Sonya).',
+          leaderSideHint: 'Lead with your Strongest Hero available.',
+          joinerSideHint: 'Join with Jessie or Jasser — 50% Infantry, 10% Lancers, 40% Marksmen.',
+          seeMyTeamMap: 'See My Team on Battle Map',
+          clearSelection: 'Clear Selection',
+          goldenRulesTitle: '3 Golden Rules for Beginners',
+          goldenRules: [
+            'Save free teleports for Phase 2 — do not teleport unless a leader asks you.',
+            'Never leave one of our buildings empty — defenders stay inside held buildings.',
+            'Only Leaders start rallies — in Phase 1 join any rally within your Group; in Phase 2 join any.'
+          ],
+          roleLeader: 'Team Leader',
+          roleMember: 'Member',
+          roleLooter: 'Looter',
+          group1Label: 'Group 1 (West)',
+          group2Label: 'Group 2 (East)',
+          teamPrefix: 'Team',
+          stageOf: 'STAGE {n} OF {total}',
+          remaining: 'remaining',
+          ppmLabel: 'Points per Minute',
+          mapViewLabel: 'MAP VIEW',
+          highlightTeamLabel: 'HIGHLIGHT TEAM',
+          sectorFull: 'Full Map',
+          sectorWest: 'West',
+          sectorCenter: 'Center',
+          sectorEast: 'East',
+          filterAll: 'All Teams',
+          legendCaptured: 'Captured Building',
+          legendNeutral: 'Neutral Building',
+          legendWorkshops: 'Weapon Workshops (Phase 3)',
+          prevBtn: 'Previous',
+          nextBtn: 'Next',
+          autoPlayBtn: 'Auto-Play',
+          pauseBtn: 'Pause',
+          fullScreenBtn: 'Full Screen',
+          closeBtn: 'Close',
+          panHint: 'Drag map to pan',
+          playbookEyebrow: 'Battle Playbook — Key Actions',
+          inspectorEyebrow: 'Building Inspector (Tap any building)',
+          opensPhase: 'Opens in Phase {n}',
+          statusCaptured: 'Captured',
+          statusNeutral: 'Neutral',
+          perMinute: '/ minute',
+          firstCapture: 'First Capture:',
+          strategicBuff: 'Strategic Buff:',
+          tacticalAssignment: 'Tactical Assignment:',
+          heroesCalloutTitle: 'Important Rule for Rally Joiners',
+          heroesCalloutBody: 'Always place your Joiner Hero in the <strong>1st (leftmost) Hero Slot</strong> of your march. Only the leftmost hero’s 1st Expedition Skill applies when joining a rally.',
+          cardAEyebrow: 'Card A — Main Objectives',
+          cardATitle: 'Prototype 1, Prototype 2, or Imperial Foundry',
+          cardASub: '<strong>Rally Leader:</strong> Strongest Hero Squad · <strong>Rally Joiner:</strong> Norah',
+          sonyaQuestion: 'Does your Rally Leader use Sonya as their strongest Lancer?',
+          sonyaNo: 'No — Standard Norah (50% Infantry · 0% Lancers · 50% Marksmen)',
+          sonyaYes: 'Yes — Leader Uses Sonya (40% Infantry · 20% Lancers · 40% Marksmen)',
+          joinerNorah: 'Joiner Hero: Norah',
+          infantry: 'Infantry',
+          lancers: 'Lancers',
+          marksmen: 'Marksmen',
+          norahWhyOff: 'Why this works: Norah stacks +15% Damage Dealt and -15% Damage Taken for Infantry and Marksmen only, so sending 0% Lancers gives 100% of your troops her buff.',
+          norahWhyOn: 'Why this works: Norah stacks +15% Damage Dealt and -15% Damage Taken for Infantry and Marksmen. Keeping 20% Lancers alive triggers Sonya’s +25% All-Troop Attack buff and 1-turn stun without starving your frontline or Marksmen.',
+          cardBEyebrow: 'Card B — Side Objectives',
+          cardBTitle: 'Repair Facilities and Other Buildings',
+          cardBSub: '<strong>Rally Leader:</strong> Strongest Hero available · <strong>Rally Joiner:</strong> Jessie or Jasser',
+          joinerJessie: 'Joiner Hero: Jessie or Jasser',
+          jessieWhy: 'Why this works: Jessie and Jasser boost Damage Dealt by +25% for all troop types. Keeping 50% Infantry protects your frontline while 40% Marksmen quickly clear Repair Facilities.',
+          cardCEyebrow: 'Card C — Defense Garrison',
+          cardCTitle: 'Defending Held Buildings',
+          cardCSub: '<strong>Garrison Joiner:</strong> Sergey or Patrick',
+          garrisonHero: 'Garrison Hero: Sergey or Patrick',
+          sergeyWhy: 'Why this works: Sergey reduces incoming damage and Patrick boosts squad health (60% Infantry fortifies the frontline). Priority is Sergey or Patrick; if both are already garrisoned elsewhere, send your Bear Trap / offensive buff heroes — an offensive buff is better than no hero.',
+          cardDEyebrow: 'Card D — March Allocation Guide',
+          cardDTitle: 'Marches 1 to 6',
+          cardDSub: 'Keep your squads organized so rallies fill fast and held buildings are never left empty.',
+          march12Badge: 'Marches 1 & 2',
+          march12Desc: '<strong>Rallies</strong> — Primary capture and attack marches.',
+          march3Badge: 'March 3',
+          march3Desc: '<strong>Loot</strong> — Flying Bullet Stashes and Phase 3 Weapon Workshops.',
+          march46Badge: 'Marches 4 to 6',
+          march46Desc: '<strong>Garrison</strong> — Reinforcing and holding captured buildings.',
+          rosterTitle: '{legion} Roster',
+          rosterSub: 'Tap any player name to open their Personal Battle Plan.',
+          totalPower: 'Total Power',
+          powerWord: 'Power',
+          viewPlanArrow: 'View Plan →',
+          g1Heading: 'Group 1 (West) — Prototype 1',
+          g1Sub: 'Team A and Team B share rallies in Phase 1',
+          g2Heading: 'Group 2 (East) — Prototype 2',
+          g2Sub: 'Team C and Team D share rallies in Phase 1',
+          chatSectionTitle: 'Ready-to-Paste In-Game Chat Messages',
+          chatSectionSubtitle: 'Formatted with • bullets, zero abbreviations, under 500 characters and 11 line breaks for Alliance Chat.',
+          charsWord: 'chars',
+          lineBreaksWord: 'line breaks',
+          copyBtn: 'Copy Message',
+          copiedBtn: 'Copied',
+          stagePills: ['Pre-Battle', 'Phase 1: Opening', 'Phase 2: Center Push', 'Phase 2: Consolidation', 'Phase 3: Workshops'],
+          stageTitles: ['Pre-Battle Setup', 'Phase 1 — Opening Capture', 'Phase 2 — Part 1: Center Push', 'Phase 2 — Part 2: Center Consolidation', 'Phase 3 — Weapon Workshops & Finish'],
+          stageBullets: [
+            [
+              { lead: 'Squad Setup:', text: 'Prepare Marches 1 & 2 for rallies, March 3 for loot, and Marches 4 to 6 for garrison.' },
+              { lead: 'Group 1 (West):', text: 'Team A & Team B prepare to teleport close to Prototype 1.' },
+              { lead: 'Group 2 (East):', text: 'Team C & Team D prepare to teleport close to Prototype 2.' },
+              { lead: 'Teleports:', text: 'Save your free teleports for Phase 2 — never teleport unless a leader asks.' }
+            ],
+            [
+              { lead: 'Group 1 (West):', text: 'Team A & Team B teleport to hug Prototype 1 and capture it immediately.' },
+              { lead: 'West Rallies:', text: 'Team A rallies Repair Facility 1; Team B rallies Repair Facility 3.' },
+              { lead: 'Group 2 (East):', text: 'Team C & Team D teleport to hug Prototype 2 and capture it immediately.' },
+              { lead: 'East Rallies:', text: 'Team C rallies Repair Facility 2; Team D rallies Repair Facility 4.' },
+              { lead: 'Group Rally Rule:', text: 'Join any rally within your Group (Group 1 or Group 2).' }
+            ],
+            [
+              { lead: 'Center Push:', text: 'Team A & Team C teleport to hug Imperial Foundry and capture it.' },
+              { lead: 'Group 1 Control:', text: 'Team A captures Munitions Warehouse and reinforces Prototype 1 & Repair Facility 1.' },
+              { lead: 'Group 2 Control:', text: 'Team C reinforces Prototype 2 & Repair Facility 2.' },
+              { lead: 'Imperial Foundry Plans:', text: 'Plan A takes at minute 15; Plan B takes in last 10 minutes; Plan C skips Imperial Foundry to hold our buildings.' }
+            ],
+            [
+              { lead: 'Second Teleport Wave:', text: 'Once Team A & Team C settle, Team B & Team D teleport center (1-by-1).' },
+              { lead: 'Group 1 Defense:', text: 'Team A & Team B hold Imperial Foundry, Prototype 1, Munitions Warehouse, Repair Facility 1, and Repair Facility 3.' },
+              { lead: 'Group 2 Defense:', text: 'Team C & Team D hold Imperial Foundry, Prototype 2, Repair Facility 2, and Repair Facility 4.' },
+              { lead: 'Cross-Team Reinforcement & Speedups:', text: 'No team limits from Phase 2 onward — any team (e.g. Team A) reinforces any threatened building (even Team C/D). Prioritize Sergey/Patrick (60/20/20), or Bear Trap heroes if both are garrisoned. Speed up immediately if health is critical; if full vs an incoming rally, land right after impact so troops enter instead of bouncing back.' }
+            ],
+            [
+              { lead: 'Close Battle (≤ 25K Gap):', text: 'Imperial Foundry gives no end-of-match bonus. Watch the score gap and focus on built-up Arsenal Points inside buildings.' },
+              { lead: 'Hunt Vulnerable Enemy Buildings:', text: 'Team Leaders scout enemy buildings with high built-up points and weak defense — flipping one slashes their score and drops Bullet Stashes.' },
+              { lead: 'Prevent Heavy Point Losses:', text: 'Defenders never leave our long-held buildings to gather. If we lose a high-point building, rally to retake it immediately.' },
+              { lead: 'Looters & Bullet Stashes:', text: 'Watch rallies on high-point buildings and teleport immediately on capture to grab flying Bullet Stashes before the enemy.' },
+              { lead: 'Weapon Workshops (March 3 Only):', text: 'Send only March 3 (spare squad) to gather at Weapon Workshops — keep main squads ready to rally or defend.' }
+            ]
+          ],
+          teamSteps: {
+            A: {
+              p1Target: 'Prototype 1 and Repair Facility 1',
+              p1: 'Teleport right next to Prototype 1 and capture it with Group 1 (Team A and Team B). Team A rallies Repair Facility 1. Hold Prototype 1. In Phase 1, join any rally within Group 1 (Team A or Team B).',
+              p2: 'Teleport to the center to capture and hold Imperial Foundry, capture Munitions Warehouse, reinforce Prototype 1, and rally to hold or retake Repair Facility 1. In Phase 2, you can join any alliance rally.'
+            },
+            B: {
+              p1Target: 'Prototype 1 and Repair Facility 3',
+              p1: 'Teleport right next to Prototype 1 and capture it with Group 1 (Team A and Team B). Team B rallies Repair Facility 3. Hold Prototype 1. In Phase 1, join any rally within Group 1 (Team A or Team B).',
+              p2: 'Wait until Team A and Team C settle in the center. Then teleport to the center one-by-one, reinforce Prototype 1, and rally from the center to retake or reinforce Repair Facilities. In Phase 2, you can join any alliance rally.'
+            },
+            C: {
+              p1Target: 'Prototype 2 and Repair Facility 2',
+              p1: 'Teleport right next to Prototype 2 and capture it with Group 2 (Team C and Team D). Team C rallies Repair Facility 2. Hold Prototype 2. In Phase 1, join any rally within Group 2 (Team C or Team D).',
+              p2: 'Teleport to the center immediately when Imperial Foundry opens. Capture Imperial Foundry and reinforce Prototype 2. In Phase 2, you can join any alliance rally.'
+            },
+            D: {
+              p1Target: 'Prototype 2 and Repair Facility 4',
+              p1: 'Teleport right next to Prototype 2 and capture it with Group 2 (Team C and Team D). Team D rallies Repair Facility 4. Hold Prototype 2. In Phase 1, join any rally within Group 2 (Team C or Team D).',
+              p2: 'Wait until Team A and Team C settle in the center. Then teleport to the center one-by-one, reinforce Prototype 2, and rally from the center to retake or reinforce Repair Facilities. In Phase 2, you can join any alliance rally.'
+            }
+          }
+        }
+      };
+
+      var CHAT_I18N = {
+        en: {
+          roster: { titleG1: '{legion} Roster — Group 1 (West)', titleG2: '{legion} Roster — Group 2 (East)', headerG1: '🚩 {LEGION}: GROUP 1 (WEST) 🚩', headerG2: '🚩 {LEGION}: GROUP 2 (EAST) 🚩', leader: 'Leader', members: 'Members', looter: 'Looter', unassigned: 'Unassigned' },
+          strategy: [
+            { id: 'msg-1', title: 'Message 1 — Phase 1 (Minute 0)', content: '📍 PHASE 1 (MINUTE 0) 📍\n• Join any rally within your Group.\n\n🔷 GROUP 1 (WEST):\n• Team A & Team B: Teleport & capture Prototype 1.\n• Team A: Rally Repair Facility 1.\n• Team B: Rally Repair Facility 3.\n\n🔶 GROUP 2 (EAST):\n• Team C & Team D: Teleport & capture Prototype 2.\n• Team C: Rally Repair Facility 2.\n• Team D: Rally Repair Facility 4.' },
+            { id: 'msg-2', title: 'Message 2 — Phase 2 (Minute 15) & Imperial Foundry Plans', content: '🔥 PHASE 2 (MINUTE 15) 🔥\n\n• 🚀 Team A & Team C: Teleport center, take Imperial Foundry & reinforce.\n• 🚀 Once arrived, Team B & Team D teleport center (1-by-1) & reinforce.\n• Hold Prototypes & Repair Facilities; take Munitions Warehouse.\n\n📋 IMPERIAL FOUNDRY PLANS 📋\n\n• 🏭 Plan A: Take at minute 15. Hold Prototypes & Repair Facilities.\n• 🕒 Plan B: Take in last 10 minutes. Hold Prototypes & Repair Facilities.\n• 🏰 Plan C: Skip Imperial Foundry. Hold our own buildings.' },
+            { id: 'msg-3', title: 'Message 3 — Hero Setup & Marches', content: '💥 HERO SETUP & MARCHES 💥\n\n🅰 PROTOTYPE / IMPERIAL FOUNDRY:\n• 👑 Leader: Strongest Squad | Joiner: Norah (50/0/50)\n• 💡 If Leader uses Sonya: Joiner Norah (40/20/40)\n\n🅱 REPAIR FACILITIES & OTHERS:\n• 👑 Leader: Strongest Hero | Joiner: Jessie or Jasser (50/10/40)\n\n🔒 DEFENSE GARRISON: Sergey or Patrick (60/20/20)\n\n👣 MARCHES: 1 and 2 for rallies, 3 for loot, 4 to 6 for garrison.' },
+            { id: 'msg-4', title: 'Message 4 — Phase 3 (Minute 30) & Reminders', content: '💰 PHASE 3 (MINUTE 30) 💰\n\n• 🎁 Gather at Weapon Workshops & collect all points that drop.\n• 🏰 Defenders stay inside held buildings—do not leave to gather.\n\n🚨 QUICK REMINDERS 🚨\n\n• Save free teleports for Phase 2.\n• 🚫 Do not teleport unless a leader asks you.\n• Never leave one of our buildings empty.\n• 👑 Only Leaders start rallies.\n• Phase 1: Join rallies in your Group; Phase 2: Join any.' },
+            { id: 'msg-5', title: 'Message 5 — Looter Role & Duties', content: '🎒 LOOTER ROLE & DUTIES 🎒\n\n• 💰 When our alliance captures a building with significant arsenal points, Bullet Stashes fly out.\n\n• Collect them as soon as possible to recover or earn extra points.\n\n• 👀 Stay alert for upcoming captures and monitor your Group rallies.\n\n• 🚀 Teleport immediately upon capture to grab flying Bullet Stashes before the enemy.' },
+            { id: 'msg-6', title: 'Message 6 — Phase 3 Close-Battle Strategy (≤ 25K Gap)', content: '🚨 PHASE 3: CLOSE BATTLE (≤ 25K GAP) 🚨\n\n• 🏭 Foundry gives NO end-of-match bonus — built-up points win.\n• 👑 Leaders: Scout enemy buildings with high built-up points & weak defense.\n• 💥 Capturing one cuts enemy score & drops Bullet Stashes (double swing).\n• 🎒 Looters: Teleport on capture to grab flying Bullet Stashes fast.\n• 🔒 Protect our long-held buildings — losing one causes heavy point loss.\n• 🔥 If we lose a high-point building, rally to retake it immediately.' },
+            { id: 'msg-7', title: 'Message 7 — Cross-Team Reinforcement & Smart Speedups', content: '🔒 REINFORCEMENT & SPEEDUP RULES 🔒\n\n• 🔷 Phase 1: Reinforce your own Team & Group buildings.\n• 🔥 Phase 2 & 3: No team limits — anyone reinforces any threatened building (e.g., Team A helps Team C).\n• 🚀 Smart Speedups: Speed up if garrison is critical. If full vs incoming rally, land right after impact so troops enter and do not bounce back.\n• 💂 Garrison Heroes: Sergey or Patrick (60/20/20) first; if already garrisoned, send Bear Trap heroes over no hero.' }
+          ]
+        }
+      };
+
+      var MAP_I18N = {
+        en: {
+          westGroup: 'WEST · GROUP 1',
+          eastGroup: 'EAST · GROUP 2',
+          teleportProto: 'Teleport close to Prototype',
+          centerZone: 'Center Teleport Zone',
+          buildings: {
+            boiler: { name: 'Boiler Room', buff: 'Faster Occupation — cuts building capture time in half (from 2 minutes to 1 minute).', role: 'Opportunistic Group 1 (West) capture when spare marches are available.' },
+            repair4: { name: 'Repair Facility 4', buff: 'Steady Arsenal Points generator on the upper-east ridge.', role: 'Team D rallies in Phase 1 (Group 2 joins), then retakes or reinforces from the center in Phase 2.' },
+            mercenary: { name: 'Mercenary Camp', buff: 'Sends mercenary strike squads to attack enemy-held buildings.', role: 'Secondary Phase 2 or Phase 3 objective to pressure enemy garrisons.' },
+            proto1: { name: 'Prototype 1', buff: 'Major West point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 1 (Team A and Team B) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
+            repair1: { name: 'Repair Facility 1', buff: 'Steady Arsenal Points generator on the far-west flank.', role: 'Team A rallies in Phase 1 (Group 1 joins), then retakes or reinforces from the center in Phase 2.' },
+            imperial: { name: 'Imperial Foundry', buff: 'Highest point generator (+1,800/min). No extra end-of-match bonus — built-up Arsenal Points inside buildings decide close battles.', role: 'Team A and Team C teleport to center and capture in Phase 2; all teams reinforce any threatened building in Phase 2 & 3.' },
+            repair2: { name: 'Repair Facility 2', buff: 'Steady Arsenal Points generator on the far-east flank.', role: 'Team C rallies in Phase 1 (Group 2 joins), then retakes or reinforces from the center in Phase 2.' },
+            proto2: { name: 'Prototype 2', buff: 'Major East point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 2 (Team C and Team D) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
+            munition: { name: 'Munitions Warehouse', buff: 'Attack Buff — grants +15% Damage Dealt to allies and -15% Damage Dealt to enemies.', role: 'Team A captures immediately when Imperial Foundry opens in Phase 2.' },
+            repair3: { name: 'Repair Facility 3', buff: 'Steady Arsenal Points generator on the lower-west ridge.', role: 'Team B rallies in Phase 1 (Group 1 joins), then retakes or reinforces from the center in Phase 2.' },
+            transit: { name: 'Transit Station', buff: 'Faster Teleport Cooldown — cuts Advanced Teleport cooldown in half.', role: 'Opportunistic Group 2 (East) capture when spare marches are available.' }
+          }
+        }
+      };
+
+      function getLangDict(langCode) {
+        return I18N[langCode] || I18N.en;
+      }
+
+      function t(key, vars) {
+        var dict = getLangDict(state.lang);
+        var val = (dict && dict[key] !== undefined) ? dict[key] : I18N.en[key];
+        if (typeof val === 'string' && vars) {
+          Object.keys(vars).forEach(function (k) {
+            val = val.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+          });
+        }
+        return val;
+      }
+
+      function translateRole(role) {
+        if (role === 'Team Leader') return t('roleLeader');
+        if (role === 'Looter') return t('roleLooter');
+        return t('roleMember');
+      }
+
+      function translateRank(rank) {
+        var m = /(\d+)/.exec(rank || '');
+        return m ? t('rankLabel', { n: m[1] }) : (rank || '');
+      }
+
+      /* Keeps "+4,800" in the right order inside right-to-left (Arabic) text */
+      function signedNumber(n) {
+        return '\u2066+' + formatNumber(n) + '\u2069';
+      }
+
+      function translateTeamName(tid) {
+        return t('teamPrefix') + ' ' + tid;
+      }
+
+      function translateGroupLabel(groupId) {
+        return groupId === 1 ? t('group1Label') : t('group2Label');
+      }
+
+      function translateLegionName(legionId) {
+        return legionId === 'legion1' ? t('legion1') : t('legion2');
+      }
+
+      function getTeamLocalizedSteps(tid) {
+        var dict = getLangDict(state.lang);
+        if (dict && dict.teamSteps && dict.teamSteps[tid]) {
+          return dict.teamSteps[tid];
+        }
+        return I18N.en.teamSteps[tid];
+      }
+
+      function getStageLocalized(idx) {
+        var dict = getLangDict(state.lang);
+        var pill = (dict.stagePills && dict.stagePills[idx]) || I18N.en.stagePills[idx];
+        var title = (dict.stageTitles && dict.stageTitles[idx]) || I18N.en.stageTitles[idx];
+        var bullets = (dict.stageBullets && dict.stageBullets[idx]) || I18N.en.stageBullets[idx];
+        if (idx === 0) bullets = getPrepLocale().stage.concat(bullets);
+        return { pill: pill, title: title, bullets: bullets };
+      }
+
+      function getMapLocale() {
+        return MAP_I18N[state.lang] || MAP_I18N.en;
+      }
+
+      function getBuildingLocalized(b) {
+        var ml = getMapLocale();
+        var loc = ml.buildings && ml.buildings[b.id];
+        return {
+          name: (loc && loc.name) || b.name,
+          buff: (loc && loc.buff) || b.buff,
+          role: (loc && loc.role) || b.role
+        };
+      }
+
+      /* ====================================================================
+         BEFORE THE BATTLE: CITY BUFFS AND PET BUFFS (13 LANGUAGES)
+         buffs: Counter-recon, Lethality, Attack, Defense, Health,
+                Enemy Attack, Enemy Defense, Deployment Capacity
+         petNames / petEffects follow the order of PREP_PETS
+         ==================================================================== */
+      var PREP_BUFF_KEYS = ['recon', 'lethality', 'attack', 'defense', 'health', 'enemyAttack', 'enemyDefense', 'capacity'];
+      var PREP_PETS = ['Cave Lion', 'Saber-tooth Tiger', 'Mammoth', 'Frost Gorilla', 'Titan Roc', 'Frostscale Chameleon', 'Snow Leopard', 'Snow Ape', 'Iron Rhino'];
+      var PREP_I18N = {
+        en: {
+          title: 'Before the Battle',
+          when: 'Have these on 5 minutes before the battle starts. Turning them on right at the start is fine too, and your buffs then last longer after the battle.',
+          cityTitle: 'City Buffs',
+          how: 'Tap the arrow under your profile picture. In City Bonus, stay on the Wars tab, tap a buff, then tap Use next to the level you want.',
+          everyone: 'Everyone', leaders: 'Team Leaders only',
+          buffs: ['Counter-recon', 'Troops’ Lethality', 'Troops’ Attack', 'Troops’ Defense', 'Troops’ Health', 'Enemy Attack', 'Enemy Defense', 'Deployment Capacity'],
+          recon: '2-hour version · 400 gems',
+          levels: 'Which level?',
+          lv1: 'Level 1', lv1Facts: '10% for 2 hours · 2,000 gems', lv1Note: 'Enough for everyone. Best value if you have to buy it.',
+          lv2: 'Level 2', lv2Facts: '20% for 12 hours · 20,000 gems', lv2Note: 'Recommended if you already have one. Buy it only if you can spare the gems.',
+          petTitle: 'Pet Buffs',
+          petHow: 'Use the skill of every combat pet you have. It costs no gems and lasts 2 hours. It needs 20 hours to recharge, so save it for the battle.',
+          petQuick: 'Tap Quick Use on your pet skills to turn them on together.',
+          petNames: ['Cave Lion', 'Saber-tooth Tiger', 'Mammoth', 'Frost Gorilla', 'Titan Roc', 'Frostscale Chameleon', 'Snow Leopard', 'Snow Ape', 'Iron Rhino'],
+          petEffects: ['Attack up to +10%', 'Lethality up to +10%', 'Defense up to +10%', 'Health up to +10%', 'Enemy Health up to -5%', 'Enemy Defense up to -10%', 'Faster marches, Enemy Lethality up to -5%', 'Up to +15,000 troops per march', 'Up to +150,000 troops per rally'],
+          step: 'Turn on the 2-hour Counter-recon and the six combat city buffs: Level 1, or Level 2 if you have it. Then use your combat pet skills.',
+          stepLeader: 'As a Team Leader, also turn on Deployment Capacity.',
+          boost: 'Your boost so far', hint: 'Tick each buff when it is on in the game.', ready: 'You are ready for battle.', clear: 'Clear checklist', on: 'On', noScout: 'Enemies cannot scout your city', see: 'Open my checklist',
+          stage: [{ lead: 'City Buffs:', text: 'Counter-recon and all combat buffs on, 5 minutes before the start. Team Leaders add Deployment Capacity.' }, { lead: 'Pet Buffs:', text: 'Use every combat pet skill you have.' }],
+          chatTitle: 'Before the Battle — City & Pet Buffs',
+          chat: ['5 MINUTES BEFORE BATTLE', 'CITY BUFFS:', '2-hour Counter-recon', 'Level 1: Lethality, Attack, Defense, Health, Enemy Attack, Enemy Defense', 'Have Level 2? Use it.', 'Team Leaders: add Deployment Capacity', 'PET BUFFS:', 'Use all your combat pet skills', 'Tap Quick Use to turn them on together']
+        }
+      };
+
+      function getPrepLocale() {
+        return PREP_I18N[state.lang] || PREP_I18N.en;
+      }
+
+      function buildPrepChatMessage() {
+        var c = getPrepLocale().chat;
+        return {
+          id: 'msg-prep',
+          title: getPrepLocale().chatTitle,
+          content: [
+            '🔔 ' + c[0] + ' 🔔', '',
+            '💪 ' + c[1], '• ' + c[2], '• ' + c[3], '• ' + c[4], '• 👑 ' + c[5], '',
+            '🐾 ' + c[6], '• ' + c[7], '💡 ' + c[8]
+          ].join('\n')
+        };
+      }
+
+      /* Checklist: { b0..b7: 1 or 2 (buff level), p0..p8: 1 (pet skill used) }.
+         Kept on this device only, and cleared 12 hours after the last tick (the longest buff). */
+      var PREP_STORAGE_KEY = 'wos_foundry_prep_v1';
+      var PREP_KEEP_MS = 12 * 60 * 60 * 1000;
+      var PREP_LEADER_ITEMS = { b7: true };
+      var prepTicks = loadPrepTicks();
+
+      function loadPrepTicks() {
+        var ticks = {};
+        try {
+          var saved = JSON.parse(localStorage.getItem(PREP_STORAGE_KEY));
+          if (saved && saved.ticks && Date.now() - saved.at < PREP_KEEP_MS) {
+            Object.keys(saved.ticks).forEach(function (key) {
+              var level = saved.ticks[key];
+              if (/^b[1-7]$/.test(key) && (level === 1 || level === 2)) ticks[key] = level;
+              if (/^(b0|p[0-8])$/.test(key) && level === 1) ticks[key] = level;
+            });
+          }
+        } catch (e) {}
+        return ticks;
+      }
+
+      function savePrepTicks() {
+        try {
+          localStorage.setItem(PREP_STORAGE_KEY, JSON.stringify({ at: Date.now(), ticks: prepTicks }));
+        } catch (e) {}
+      }
+
+      function togglePrepTick(key, level) {
+        if (prepTicks[key] === level) delete prepTicks[key];
+        else prepTicks[key] = level;
+        savePrepTicks();
+        renderPrepCard();
+        var btn = document.querySelector('#prepCard [data-prep-key="' + key + '"][data-prep-level="' + level + '"]');
+        if (btn) btn.focus({ preventScroll: true });
+      }
+
+      function prepPercent(i, level) {
+        return '\u2066' + (i === 5 || i === 6 ? '-' : '+') + (level * 10) + '%\u2069';
+      }
+
+      function renderPrepCard() {
+        var host = byId('prepCard');
+        if (!host) return;
+        var p = getPrepLocale();
+        var isLeader = !!state.selectedPlayer && state.selectedPlayer.role === 'Team Leader';
+        var check = '<svg class="prep-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg>';
+
+        function count(prefix, total) {
+          var done = 0;
+          var needed = 0;
+          for (var i = 0; i < total; i++) {
+            if (PREP_LEADER_ITEMS[prefix + i] && !isLeader) continue;
+            needed++;
+            if (prepTicks[prefix + i]) done++;
+          }
+          return { done: done, needed: needed, text: '\u2066' + done + ' / ' + needed + '\u2069' };
+        }
+
+        function levelButton(i, level, top, bottom) {
+          var on = prepTicks['b' + i] === level;
+          return '<button type="button" class="prep-level' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-prep-key="b' + i + '" data-prep-level="' + level + '" aria-label="' + escapeHtml(p.buffs[i] + ', ' + top + (bottom ? ', ' + bottom : '')) + '">' +
+            (on ? check : '') + '<span>' + escapeHtml(top) + (bottom ? '<b>' + bottom + '</b>' : '') + '</span></button>';
+        }
+
+        function buffRow(i) {
+          var buttons = i === 0
+            ? levelButton(0, 1, p.on, '')
+            : levelButton(i, 1, p.lv1, prepPercent(i, 1)) + levelButton(i, 2, p.lv2, prepPercent(i, 2));
+          return '<li class="prep-row' + (prepTicks['b' + i] ? ' is-on' : '') + '">' +
+            '<img src="' + PREP_IMAGES[PREP_BUFF_KEYS[i]] + '" width="44" height="44" loading="lazy" decoding="async" alt="" />' +
+            '<div class="prep-name"><strong>' + escapeHtml(p.buffs[i]) + '</strong>' + (i === 0 ? '<span>' + escapeHtml(p.recon) + '</span>' : '') + '</div>' +
+            '<div class="prep-buttons">' + buttons + '</div></li>';
+        }
+
+        function petRow(i) {
+          var on = !!prepTicks['p' + i];
+          var name = p.petNames[i];
+          var label = name === PREP_PETS[i] ? name : name + ' · \u2068' + PREP_PETS[i] + '\u2069';
+          return '<li><button type="button" class="prep-pet' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" data-prep-key="p' + i + '" data-prep-level="1">' +
+            '<img src="' + PREP_IMAGES[PREP_PETS[i]] + '" width="44" height="44" loading="lazy" decoding="async" alt="" />' +
+            '<span class="prep-name"><strong>' + escapeHtml(p.petEffects[i].replace(/ %/g, '\u00a0%')) + '</strong><span>' + escapeHtml(label) + '</span></span>' +
+            '<span class="prep-box">' + (on ? check : '') + '</span></button></li>';
+        }
+
+        function group(label, forLeaders, list, make) {
+          return '<div class="prep-group"><span class="badge' + (forLeaders ? ' prep-leader' : ' badge-dark') + '">' + escapeHtml(label) + '</span>' +
+            '<ul class="prep-rows">' + list.map(make).join('') + '</ul></div>';
+        }
+
+        var city = count('b', PREP_BUFF_KEYS.length);
+        var pets = count('p', PREP_PETS.length);
+        var ready = city.done === city.needed && pets.done === pets.needed;
+        var gains = PREP_BUFF_KEYS.map(function (key, i) {
+          var level = prepTicks['b' + i];
+          if (!level) return '';
+          return '<li>' + escapeHtml(i === 0 ? p.noScout : p.buffs[i]) + (i === 0 ? '' : ' <b>' + prepPercent(i, level) + '</b>') + '</li>';
+        }).concat(p.petEffects.map(function (effect, i) {
+          return prepTicks['p' + i] ? '<li>🐾 ' + escapeHtml(effect) + '</li>' : '';
+        })).join('');
+
+        host.innerHTML =
+          '<h3 class="section-title">' + escapeHtml(p.title) + '</h3>' +
+          '<p class="prep-when">' + escapeHtml(p.when) + '</p>' +
+          '<p class="body-text prep-hint">' + escapeHtml(p.hint) + '</p>' +
+
+          '<h4 class="prep-heading"><span>1. ' + escapeHtml(p.cityTitle) + '</span><span class="badge">' + city.text + '</span></h4>' +
+          '<div class="prep-how">' +
+            '<div class="prep-shot"><img src="' + PREP_IMAGES.path + '" width="380" height="215" loading="lazy" decoding="async" alt="" /><span class="prep-ring"></span></div>' +
+            '<p class="body-text">' + escapeHtml(p.how) + '</p>' +
+          '</div>' +
+          '<div class="prep-group"><strong class="prep-levels-title">' + escapeHtml(p.levels) + '</strong>' +
+            '<div class="prep-levels">' +
+              '<div><strong>' + escapeHtml(p.lv1) + '</strong><b>' + escapeHtml(p.lv1Facts) + '</b><p>' + escapeHtml(p.lv1Note) + '</p></div>' +
+              '<div><strong>' + escapeHtml(p.lv2) + '</strong><b>' + escapeHtml(p.lv2Facts) + '</b><p>' + escapeHtml(p.lv2Note) + '</p></div>' +
+            '</div>' +
+          '</div>' +
+          group(p.everyone, false, [0, 1, 2, 3, 4, 5, 6], buffRow) +
+          group(p.leaders, true, [7], buffRow) +
+
+          '<h4 class="prep-heading"><span>2. ' + escapeHtml(p.petTitle) + '</span><span class="badge">' + pets.text + '</span></h4>' +
+          '<p class="body-text">' + escapeHtml(p.petHow) + '</p>' +
+          '<p class="body-text prep-hint">💡 <strong>' + escapeHtml(p.petQuick) + '</strong></p>' +
+          /* Same order as the pet skills in the game */
+          group(p.everyone, false, [4, 6, 0, 7, 1, 2, 3, 5, 8], petRow) +
+
+          (gains
+            ? '<div class="prep-boost"><strong>' + escapeHtml(ready ? p.ready : p.boost) + '</strong><ul>' + gains + '</ul>' +
+                '<button id="clearPrepBtn" type="button" class="btn-secondary">' + escapeHtml(p.clear) + '</button></div>'
+            : '');
+      }
+
+      /* Game pictures from the alliance's own screen recording */
+      var PREP_IMAGES = {
+        'recon': './assets/prep/recon.webp',
+        'lethality': './assets/prep/lethality.webp',
+        'attack': './assets/prep/attack.webp',
+        'defense': './assets/prep/defense.webp',
+        'health': './assets/prep/health.webp',
+        'enemyAttack': './assets/prep/enemyattack.webp',
+        'enemyDefense': './assets/prep/enemydefense.webp',
+        'capacity': './assets/prep/capacity.webp',
+        'Titan Roc': './assets/prep/titan-roc.webp',
+        'Snow Leopard': './assets/prep/snow-leopard.webp',
+        'Cave Lion': './assets/prep/cave-lion.webp',
+        'Snow Ape': './assets/prep/snow-ape.webp',
+        'Iron Rhino': './assets/prep/iron-rhino.webp',
+        'Saber-tooth Tiger': './assets/prep/saber-tooth-tiger.webp',
+        'Mammoth': './assets/prep/mammoth.webp',
+        'Frost Gorilla': './assets/prep/frost-gorilla.webp',
+        'Frostscale Chameleon': './assets/prep/frostscale-chameleon.webp',
+        'path': './assets/prep/path.webp'
+      };
+
+      function getChatLocale() {
+        return CHAT_I18N[state.lang] || CHAT_I18N.en;
+      }
+
+      function calcSvgPillWidth(text, minW) {
+        var str = String(text || '');
+        var w = 26;
+        for (var i = 0; i < str.length; i++) {
+          var code = str.charCodeAt(i);
+          w += (code > 0x2E7F) ? 15.5 : 9.4;
+        }
+        return Math.max(minW || 110, Math.ceil(w));
+      }
+
+      /* ====================================================================
+         1. DATA DEFINITIONS (ZERO ABBREVIATIONS)
+         ==================================================================== */
+      var TEAM_KEYS = ['A', 'B', 'C', 'D'];
+
+      var TEAM_META = {
+        A: { id: 'A', name: 'Team A', groupId: 1, groupLabel: 'Group 1 (West)', partnerTeam: 'B', sectorKey: 'west', color: '#0F766E', softBg: '#E6F4F1', border: '#99D5CC' },
+        B: { id: 'B', name: 'Team B', groupId: 1, groupLabel: 'Group 1 (West)', partnerTeam: 'A', sectorKey: 'west', color: '#15803D', softBg: '#E8F5EC', border: '#A7D7B7' },
+        C: { id: 'C', name: 'Team C', groupId: 2, groupLabel: 'Group 2 (East)', partnerTeam: 'D', sectorKey: 'east', color: '#D97706', softBg: '#FEF3C7', border: '#FCD34D' },
+        D: { id: 'D', name: 'Team D', groupId: 2, groupLabel: 'Group 2 (East)', partnerTeam: 'C', sectorKey: 'east', color: '#7C3AED', softBg: '#F3E8FF', border: '#D8B4FE' }
+      };
+
+      var LEGIONS = {
+        legion1: {
+          id: 'legion1',
+          name: 'Legion 1',
+          totalPlayers: 26,
+          totalPower: 217775,
+          westPower: 109991,
+          eastPower: 107784,
+          quickPicks: ['Name', 'Gol din', '༺Kleene_Isa༻', 'Semtyyy', 'Romeo63', 'Zigreinᵃᵛᵍ', 'Daemonium Skarfo', 'Fatih 666ᵃᵛᵍ'],
+          teams: [
+            {
+              id: 'A',
+              power: 55301,
+              players: [
+                { name: 'Name', rank: 'Rank 3', power: 15309, role: 'Team Leader' },
+                { name: 'Ho Ho Ho DaSouza', rank: 'Rank 3', power: 12192, role: 'Member' },
+                { name: 'Thanasisᴶᴱᴺ♡', rank: 'Rank 4', power: 9219, role: 'Member' },
+                { name: 'Springfild', rank: 'Rank 3', power: 7554, role: 'Member' },
+                { name: 'JensWieSven', rank: 'Rank 3', power: 5949, role: 'Member' },
+                { name: 'Romeo63', rank: 'Rank 3', power: 5078, role: 'Looter' }
+              ]
+            },
+            {
+              id: 'B',
+              power: 54690,
+              players: [
+                { name: 'Gol din', rank: 'Rank 4', power: 13669, role: 'Team Leader' },
+                { name: 'Highmage Sciona', rank: 'Rank 3', power: 8977, role: 'Member' },
+                { name: 'Grendizer', rank: 'Rank 3', power: 7020, role: 'Member' },
+                { name: 'Maryam', rank: 'Rank 3', power: 6583, role: 'Member' },
+                { name: "Rampy's Lil Elf", rank: 'Rank 3', power: 6420, role: 'Member' },
+                { name: 'J@SsY', rank: 'Rank 3', power: 6078, role: 'Member' },
+                { name: 'Zigreinᵃᵛᵍ', rank: 'Rank 3', power: 5943, role: 'Looter' }
+              ]
+            },
+            {
+              id: 'C',
+              power: 56780,
+              players: [
+                { name: '༺Kleene_Isa༻', rank: 'Rank 4', power: 14469, role: 'Team Leader' },
+                { name: 'Schippe', rank: 'Rank 3', power: 10158, role: 'Member' },
+                { name: '☪︎ EyüpSultan ☪︎', rank: 'Rank 3', power: 7364, role: 'Member' },
+                { name: 'Princess Granny', rank: 'Rank 3', power: 6621, role: 'Member' },
+                { name: 'Hope Xo', rank: 'Rank 3', power: 6593, role: 'Member' },
+                { name: 'Clemente59', rank: 'Rank 3', power: 6224, role: 'Member' },
+                { name: 'Daemonium Skarfo', rank: 'Rank 4', power: 5351, role: 'Looter' }
+              ]
+            },
+            {
+              id: 'D',
+              power: 51004,
+              players: [
+                { name: 'Semtyyy', rank: 'Rank 3', power: 12048, role: 'Team Leader' },
+                { name: 'ℒadyℒove', rank: 'Rank 4', power: 9933, role: 'Member' },
+                { name: 'Ravenᴶᵃᵉᵇᵘᵍᴶᴱᴺ♡', rank: 'Rank 3', power: 8586, role: 'Member' },
+                { name: 'Semtiii', rank: 'Rank 5', power: 8174, role: 'Member' },
+                { name: 'Jaedynᴿᵃᵛᵉᴺᴶᴱᴺ', rank: 'Rank 3', power: 7660, role: 'Member' },
+                { name: 'Fatih 666ᵃᵛᵍ', rank: 'Rank 3', power: 4603, role: 'Looter' }
+              ]
+            }
+          ]
+        },
+        legion2: {
+          id: 'legion2',
+          name: 'Legion 2',
+          totalPlayers: 18,
+          totalPower: 117436,
+          westPower: 59001,
+          eastPower: 58435,
+          quickPicks: ['Jenny Wren', 'Jon Santa Snow', 'Raccoon', '『TEDDY BEAR』', 'XPRO', 'ShadKorn'],
+          teams: [
+            {
+              id: 'A',
+              power: 27905,
+              players: [
+                { name: 'Jenny Wren', rank: 'Rank 3', power: 9309, role: 'Team Leader' },
+                { name: 'Cyaa', rank: 'Rank 3', power: 6468, role: 'Member' },
+                { name: 'Lord ST', rank: 'Rank 3', power: 6235, role: 'Member' },
+                { name: 'JoyBoy†', rank: 'Rank 3', power: 5893, role: 'Member' }
+              ]
+            },
+            {
+              id: 'B',
+              power: 31096,
+              players: [
+                { name: 'Jon Santa Snow', rank: 'Rank 3', power: 7635, role: 'Team Leader' },
+                { name: 'Defiand', rank: 'Rank 3', power: 6419, role: 'Member' },
+                { name: 'Chill', rank: 'Rank 4', power: 5631, role: 'Member' },
+                { name: '冬Dauryx冬', rank: 'Rank 3', power: 5226, role: 'Member' },
+                { name: 'XPRO', rank: 'Rank 4', power: 6185, role: 'Looter' }
+              ]
+            },
+            {
+              id: 'C',
+              power: 27435,
+              players: [
+                { name: 'Raccoon', rank: 'Rank 3', power: 9002, role: 'Team Leader' },
+                { name: 'OG Chief', rank: 'Rank 3', power: 6719, role: 'Member' },
+                { name: 'Slinkeb', rank: 'Rank 3', power: 5989, role: 'Member' },
+                { name: 'Ame', rank: 'Rank 3', power: 5725, role: 'Member' }
+              ]
+            },
+            {
+              id: 'D',
+              power: 31000,
+              players: [
+                { name: '『TEDDY BEAR』', rank: 'Rank 4', power: 7303, role: 'Team Leader' },
+                { name: 'CEyy________', rank: 'Rank 3', power: 5853, role: 'Member' },
+                { name: 'Turtleˢᵃᵛᵉ', rank: 'Rank 3', power: 5575, role: 'Member' },
+                { name: 'ChristmasPea', rank: 'Rank 4', power: 5424, role: 'Member' },
+                { name: 'ShadKorn', rank: 'Rank 3', power: 6845, role: 'Looter' }
+              ]
+            }
+          ]
+        }
+      };
+
+      var BUILDINGS = [
+        { id: 'boiler', name: 'Boiler Room', x: 310, y: 125, unlockPhase: 1, firstControl: 1200, ppm: 240, buff: 'Faster Occupation — cuts building capture time in half (from 2 minutes to 1 minute).', role: 'Opportunistic Group 1 (West) capture when spare marches are available.' },
+        { id: 'repair4', name: 'Repair Facility 4', x: 650, y: 125, unlockPhase: 1, firstControl: 3000, ppm: 600, buff: 'Steady Arsenal Points generator on the upper-east ridge.', role: 'Team D rallies in Phase 1 (Group 2 joins), then retakes or reinforces from the center in Phase 2.' },
+        { id: 'mercenary', name: 'Mercenary Camp', x: 480, y: 252, unlockPhase: 2, firstControl: 1200, ppm: 240, buff: 'Sends mercenary strike squads to attack enemy-held buildings.', role: 'Secondary Phase 2 or Phase 3 objective to pressure enemy garrisons.' },
+        { id: 'proto1', name: 'Prototype 1', x: 195, y: 345, unlockPhase: 1, firstControl: 6000, ppm: 1200, buff: 'Major West point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 1 (Team A and Team B) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
+        { id: 'repair1', name: 'Repair Facility 1', x: 150, y: 575, unlockPhase: 1, firstControl: 3000, ppm: 600, buff: 'Steady Arsenal Points generator on the far-west flank.', role: 'Team A rallies in Phase 1 (Group 1 joins), then retakes or reinforces from the center in Phase 2.' },
+        { id: 'imperial', name: 'Imperial Foundry', x: 480, y: 460, unlockPhase: 2, firstControl: 9000, ppm: 1800, buff: 'Highest point generator on the battlefield (+1,800 Points per Minute). No extra end-of-match bonus — value comes from points/min and built-up points.', role: 'Team A and Team C teleport to center and capture in Phase 2; all teams reinforce in Phase 3.' },
+        { id: 'repair2', name: 'Repair Facility 2', x: 810, y: 345, unlockPhase: 1, firstControl: 3000, ppm: 600, buff: 'Steady Arsenal Points generator on the far-east flank.', role: 'Team C rallies in Phase 1 (Group 2 joins), then retakes or reinforces from the center in Phase 2.' },
+        { id: 'proto2', name: 'Prototype 2', x: 765, y: 575, unlockPhase: 1, firstControl: 6000, ppm: 1200, buff: 'Major East point generator (+1,200 Points per Minute). Must be held all game.', role: 'Group 2 (Team C and Team D) teleports right next to and captures in Phase 1; reinforced from center in Phase 2.' },
+        { id: 'munition', name: 'Munitions Warehouse', x: 480, y: 668, unlockPhase: 2, firstControl: 1200, ppm: 240, buff: 'Attack Buff — grants +15% Damage Dealt to allies and -15% Damage Dealt to enemies.', role: 'Team A captures immediately when Imperial Foundry opens in Phase 2.' },
+        { id: 'repair3', name: 'Repair Facility 3', x: 310, y: 790, unlockPhase: 1, firstControl: 3000, ppm: 600, buff: 'Steady Arsenal Points generator on the lower-west ridge.', role: 'Team B rallies in Phase 1 (Group 1 joins), then retakes or reinforces from the center in Phase 2.' },
+        { id: 'transit', name: 'Transit Station', x: 650, y: 790, unlockPhase: 1, firstControl: 1200, ppm: 240, buff: 'Faster Teleport Cooldown — cuts Advanced Teleport cooldown in half.', role: 'Opportunistic Group 2 (East) capture when spare marches are available.' }
+      ];
+
+      var WORKSHOP_CLUSTERS = [
+        { cx: 330, cy: 262, offsets: [[-13, -10], [10, -12], [12, 10], [-12, 11]] },
+        { cx: 605, cy: 256, offsets: [[-12, -12], [12, -10], [12, 11], [-12, 10]] },
+        { cx: 262, cy: 572, offsets: [[-12, -10], [12, -12], [12, 10], [-10, 12]] },
+        { cx: 625, cy: 627, offsets: [[-12, -12], [12, -10], [10, 12], [-12, 10]] }
+      ];
+
+      var SECTOR_PRESETS = [
+        { key: 'full', labelKey: 'sectorFull', zoom: 1, cx: 480, cy: 460 },
+        { key: 'west', labelKey: 'sectorWest', zoom: 1.75, cx: 245, cy: 495 },
+        { key: 'center', labelKey: 'sectorCenter', zoom: 1.9, cx: 480, cy: 460 },
+        { key: 'east', labelKey: 'sectorEast', zoom: 1.75, cx: 715, cy: 440 }
+      ];
+
+      var BATTLE_STAGES = [
+        {
+          id: 0,
+          shortTime: '01:00:00',
+          phase: 0,
+          heldBuildings: [],
+          showWorkshops: false,
+          teamPositions: { A: { x: 292, y: 311 }, B: { x: 292, y: 352 }, C: { x: 668, y: 541 }, D: { x: 668, y: 582 } },
+          arrows: []
+        },
+        {
+          id: 1,
+          shortTime: '00:55:00',
+          phase: 1,
+          heldBuildings: ['proto1', 'proto2', 'repair1', 'repair2', 'repair3', 'repair4'],
+          showWorkshops: false,
+          teamPositions: { A: { x: 195, y: 282 }, B: { x: 292, y: 345 }, C: { x: 765, y: 512 }, D: { x: 668, y: 575 } },
+          arrows: [
+            { team: 'A', from: { x: 195, y: 298 }, ctrl: { x: 195, y: 308 }, to: { x: 195, y: 317 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 153, y: 286 }, ctrl: { x: 72, y: 425 }, to: { x: 132, y: 551 }, kind: 'rally' },
+            { team: 'B', from: { x: 250, y: 345 }, ctrl: { x: 236, y: 345 }, to: { x: 223, y: 345 }, kind: 'reinforce' },
+            { team: 'B', from: { x: 292, y: 362 }, ctrl: { x: 290, y: 560 }, to: { x: 308, y: 762 }, kind: 'rally' },
+            { team: 'C', from: { x: 765, y: 528 }, ctrl: { x: 765, y: 538 }, to: { x: 765, y: 547 }, kind: 'reinforce' },
+            { team: 'C', from: { x: 740, y: 498 }, ctrl: { x: 695, y: 420 }, to: { x: 784, y: 355 }, kind: 'rally' },
+            { team: 'D', from: { x: 710, y: 575 }, ctrl: { x: 724, y: 575 }, to: { x: 737, y: 575 }, kind: 'reinforce' },
+            { team: 'D', from: { x: 668, y: 558 }, ctrl: { x: 658, y: 340 }, to: { x: 652, y: 154 }, kind: 'rally' }
+          ]
+        },
+        {
+          id: 2,
+          shortTime: '00:45:00',
+          phase: 2,
+          heldBuildings: ['imperial', 'munition', 'proto1', 'proto2', 'repair1', 'repair2', 'repair3', 'repair4'],
+          showWorkshops: false,
+          teamPositions: { A: { x: 388, y: 434 }, B: { x: 292, y: 345 }, C: { x: 572, y: 434 }, D: { x: 668, y: 575 } },
+          arrows: [
+            { team: 'A', from: { x: 424, y: 444 }, ctrl: { x: 435, y: 448 }, to: { x: 446, y: 452 }, kind: 'rally' },
+            { team: 'A', from: { x: 396, y: 452 }, ctrl: { x: 426, y: 555 }, to: { x: 466, y: 642 }, kind: 'rally' },
+            { team: 'A', from: { x: 356, y: 422 }, ctrl: { x: 295, y: 388 }, to: { x: 222, y: 354 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 358, y: 448 }, ctrl: { x: 265, y: 518 }, to: { x: 176, y: 564 }, kind: 'rally' },
+            { team: 'B', from: { x: 250, y: 345 }, ctrl: { x: 236, y: 345 }, to: { x: 223, y: 345 }, kind: 'reinforce' },
+            { team: 'B', from: { x: 292, y: 362 }, ctrl: { x: 290, y: 560 }, to: { x: 308, y: 762 }, kind: 'rally' },
+            { team: 'C', from: { x: 536, y: 444 }, ctrl: { x: 525, y: 448 }, to: { x: 514, y: 452 }, kind: 'rally' },
+            { team: 'C', from: { x: 604, y: 446 }, ctrl: { x: 670, y: 505 }, to: { x: 738, y: 566 }, kind: 'reinforce' },
+            { team: 'C', from: { x: 610, y: 424 }, ctrl: { x: 702, y: 384 }, to: { x: 782, y: 354 }, kind: 'rally' },
+            { team: 'D', from: { x: 710, y: 575 }, ctrl: { x: 724, y: 575 }, to: { x: 737, y: 575 }, kind: 'reinforce' },
+            { team: 'D', from: { x: 668, y: 558 }, ctrl: { x: 658, y: 340 }, to: { x: 652, y: 154 }, kind: 'rally' }
+          ]
+        },
+        {
+          id: 3,
+          shortTime: '00:40:00',
+          phase: 2,
+          heldBuildings: ['imperial', 'munition', 'proto1', 'proto2', 'repair1', 'repair2', 'repair3', 'repair4'],
+          showWorkshops: false,
+          teamPositions: { A: { x: 388, y: 428 }, B: { x: 378, y: 478 }, C: { x: 572, y: 428 }, D: { x: 582, y: 478 } },
+          arrows: [
+            { team: 'A', from: { x: 426, y: 438 }, ctrl: { x: 436, y: 444 }, to: { x: 446, y: 450 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 356, y: 416 }, ctrl: { x: 292, y: 382 }, to: { x: 222, y: 354 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 404, y: 446 }, ctrl: { x: 440, y: 550 }, to: { x: 468, y: 642 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 348, y: 432 }, ctrl: { x: 225, y: 468 }, to: { x: 170, y: 554 }, kind: 'rally' },
+            { team: 'B', from: { x: 344, y: 464 }, ctrl: { x: 265, y: 420 }, to: { x: 215, y: 368 }, kind: 'reinforce' },
+            { team: 'B', from: { x: 368, y: 496 }, ctrl: { x: 332, y: 635 }, to: { x: 314, y: 762 }, kind: 'rally' },
+            { team: 'C', from: { x: 534, y: 438 }, ctrl: { x: 524, y: 444 }, to: { x: 514, y: 450 }, kind: 'reinforce' },
+            { team: 'C', from: { x: 604, y: 440 }, ctrl: { x: 682, y: 500 }, to: { x: 742, y: 558 }, kind: 'reinforce' },
+            { team: 'C', from: { x: 610, y: 418 }, ctrl: { x: 702, y: 380 }, to: { x: 782, y: 354 }, kind: 'rally' },
+            { team: 'D', from: { x: 616, y: 492 }, ctrl: { x: 682, y: 530 }, to: { x: 738, y: 566 }, kind: 'reinforce' },
+            { team: 'D', from: { x: 590, y: 460 }, ctrl: { x: 682, y: 300 }, to: { x: 652, y: 154 }, kind: 'rally' }
+          ]
+        },
+        {
+          id: 4,
+          shortTime: '00:30:00',
+          phase: 3,
+          heldBuildings: ['imperial', 'munition', 'proto1', 'proto2', 'repair1', 'repair2', 'repair3', 'repair4'],
+          showWorkshops: true,
+          teamPositions: { A: { x: 388, y: 428 }, B: { x: 378, y: 478 }, C: { x: 572, y: 428 }, D: { x: 582, y: 478 } },
+          arrows: [
+            { team: 'A', from: { x: 426, y: 438 }, ctrl: { x: 436, y: 444 }, to: { x: 446, y: 450 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 356, y: 416 }, ctrl: { x: 292, y: 382 }, to: { x: 222, y: 354 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 404, y: 446 }, ctrl: { x: 440, y: 550 }, to: { x: 468, y: 642 }, kind: 'reinforce' },
+            { team: 'A', from: { x: 348, y: 432 }, ctrl: { x: 225, y: 468 }, to: { x: 170, y: 554 }, kind: 'rally' },
+            { team: 'B', from: { x: 344, y: 464 }, ctrl: { x: 265, y: 420 }, to: { x: 215, y: 368 }, kind: 'reinforce' },
+            { team: 'B', from: { x: 368, y: 496 }, ctrl: { x: 332, y: 635 }, to: { x: 314, y: 762 }, kind: 'rally' },
+            { team: 'C', from: { x: 534, y: 438 }, ctrl: { x: 524, y: 444 }, to: { x: 514, y: 450 }, kind: 'reinforce' },
+            { team: 'C', from: { x: 604, y: 440 }, ctrl: { x: 682, y: 500 }, to: { x: 742, y: 558 }, kind: 'reinforce' },
+            { team: 'C', from: { x: 610, y: 418 }, ctrl: { x: 702, y: 380 }, to: { x: 782, y: 354 }, kind: 'rally' },
+            { team: 'D', from: { x: 616, y: 492 }, ctrl: { x: 682, y: 530 }, to: { x: 738, y: 566 }, kind: 'reinforce' },
+            { team: 'D', from: { x: 590, y: 460 }, ctrl: { x: 682, y: 300 }, to: { x: 652, y: 154 }, kind: 'rally' },
+            { team: 'A', from: { x: 380, y: 410 }, ctrl: { x: 362, y: 345 }, to: { x: 337, y: 288 }, kind: 'loot' },
+            { team: 'B', from: { x: 344, y: 494 }, ctrl: { x: 325, y: 532 }, to: { x: 289, y: 560 }, kind: 'loot' },
+            { team: 'C', from: { x: 578, y: 410 }, ctrl: { x: 602, y: 345 }, to: { x: 604, y: 283 }, kind: 'loot' },
+            { team: 'D', from: { x: 590, y: 496 }, ctrl: { x: 612, y: 550 }, to: { x: 621, y: 601 }, kind: 'loot' }
+          ]
+        }
+      ];
+
+      /* ====================================================================
+         2. APPLICATION STATE & INITIAL LANGUAGE CHECK
+         ==================================================================== */
+      var pendingLocales = {};
+
+      function isSupportedLang(code) {
+        return !!code && LANGUAGES.some(function (l) { return l.code === code; });
+      }
+
+      function loadLocale(langCode, onDone) {
+        if (!isSupportedLang(langCode) || I18N[langCode]) {
+          if (onDone) onDone();
+          return;
+        }
+        if (pendingLocales[langCode]) {
+          if (onDone) pendingLocales[langCode].push(onDone);
+          return;
+        }
+        pendingLocales[langCode] = onDone ? [onDone] : [];
+        if (typeof fetch !== 'function') {
+          var syncCbs = pendingLocales[langCode];
+          delete pendingLocales[langCode];
+          syncCbs.forEach(function (cb) { cb(); });
+          return;
+        }
+        fetch('./locales/' + langCode + '.json')
+          .then(function (res) {
+            if (!res.ok) throw new Error('Locale fetch failed');
+            return res.json();
+          })
+          .then(function (bundle) {
+            if (bundle && bundle.i18n) I18N[langCode] = bundle.i18n;
+            if (bundle && bundle.map) MAP_I18N[langCode] = bundle.map;
+            if (bundle && bundle.chat) CHAT_I18N[langCode] = bundle.chat;
+            if (bundle && bundle.prep) PREP_I18N[langCode] = bundle.prep;
+          })
+          .catch(function () {})
+          .then(function () {
+            var cbs = pendingLocales[langCode] || [];
+            delete pendingLocales[langCode];
+            cbs.forEach(function (cb) { cb(); });
+          });
+      }
+
+      var savedLang = null;
+      try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      } catch (e) {
+        savedLang = null;
+      }
+      var hasSavedLang = isSupportedLang(savedLang);
+
+      var state = {
+        lang: hasSavedLang ? savedLang : 'en',
+        langModalOpen: !hasSavedLang,
+        activeTab: 'plan',
+        legionId: 'legion1',
+        selectedPlayer: null,
+        stageIndex: 1,
+        isPlaying: false,
+        mapFilter: 'all',
+        selectedBuildingId: 'imperial',
+        zoom: 1,
+        centerX: 480,
+        centerY: 460,
+        activeSector: 'full',
+        isFullScreen: false,
+        leaderUsesSonya: false,
+        copiedId: null
+      };
+
+      var autoPlayTimer = null;
+      var dragState = null;
+
+      /* Flatten all 44 players across both Legions for instant search */
+      var ALL_PLAYERS = [];
+      Object.keys(LEGIONS).forEach(function (lid) {
+        var legion = LEGIONS[lid];
+        legion.teams.forEach(function (team) {
+          var leader = team.players.find(function (p) { return p.role === 'Team Leader'; });
+          var meta = TEAM_META[team.id];
+          team.players.forEach(function (p) {
+            ALL_PLAYERS.push({
+              name: p.name,
+              rank: p.rank,
+              power: p.power,
+              role: p.role,
+              teamId: team.id,
+              groupId: meta.groupId,
+              groupLabel: meta.groupLabel,
+              teamLeaderName: leader ? leader.name : 'Team Leader',
+              legionId: legion.id,
+              legionName: legion.name
+            });
+          });
+        });
+      });
+
+      /* ====================================================================
+         3. UTILITY HELPERS
+         ==================================================================== */
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNumber(n) {
+        return typeof n === 'number' ? n.toLocaleString('en-US') : '';
+      }
+
+      function clampCenter(nx, ny, z) {
+        var halfW = 960 / (2 * z);
+        var halfH = 920 / (2 * z);
+        return {
+          x: Math.max(halfW, Math.min(960 - halfW, nx)),
+          y: Math.max(halfH, Math.min(920 - halfH, ny))
+        };
+      }
+
+      function isTeamVisible(tid) {
+        if (state.mapFilter === 'all') return true;
+        if (state.mapFilter === 'group1') return tid === 'A' || tid === 'B';
+        if (state.mapFilter === 'group2') return tid === 'C' || tid === 'D';
+        return state.mapFilter === tid;
+      }
+
+      function scrollToTopSmooth() {
+        var vp = byId('scrollViewport');
+        if (vp && vp.scrollTo) {
+          vp.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (vp) {
+          vp.scrollTop = 0;
+        }
+      }
+
+      /* Scrolls only our own viewport: scrollIntoView would also move the Google Site around it */
+      function scrollToPrepCard() {
+        var vp = byId('scrollViewport');
+        var card = byId('prepCard');
+        var chrome = document.querySelector('.sticky-chrome');
+        if (!vp || !card) return;
+        var top = vp.scrollTop + card.getBoundingClientRect().top - vp.getBoundingClientRect().top - (chrome ? chrome.offsetHeight : 0) - 12;
+        if (vp.scrollTo) vp.scrollTo({ top: top, behavior: 'smooth' });
+        else vp.scrollTop = top;
+      }
+
+      function copyTextSafe(text, id) {
+        var success = false;
+        try {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          success = document.execCommand('copy');
+          document.body.removeChild(textarea);
+        } catch (e) {
+          success = false;
+        }
+        if (!success && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        state.copiedId = id;
+        renderChatMessages();
+        setTimeout(function () {
+          if (state.copiedId === id) {
+            state.copiedId = null;
+            renderChatMessages();
+          }
+        }, 2000);
+      }
+
+      var CONTINUE_LABELS = {
+        en: 'Continue',
+        ko: '계속하기',
+        id: 'Lanjutkan',
+        ja: '続ける',
+        de: 'Weiter',
+        fr: 'Continuer',
+        zh: '继续',
+        es: 'Continuar',
+        tr: 'Devam Et',
+        pt: 'Continuar',
+        it: 'Continua',
+        ar: 'متابعة',
+        ru: 'Продолжить'
+      };
+
+      var MODAL_SUBTITLES = {
+        en: 'Select your preferred language for the Foundry Battle Field Guide. You can switch anytime from the top bar.',
+        ko: '무기공장 쟁탈전 가이드의 언어를 선택하세요. 상단 바에서 언제든 변경할 수 있습니다.',
+        id: 'Pilih bahasa pilihan Anda untuk Panduan Foundry Battle. Anda dapat menggantinya kapan saja dari bilah atas.',
+        ja: '兵器工場戦ガイドの表示言語を選択してください。上部バーからいつでも変更できます。',
+        de: 'Wähle deine bevorzugte Sprache für den Gießerei-Leitfaden. Du kannst sie jederzeit oben ändern.',
+        fr: 'Sélectionnez votre langue pour le Guide de la Fonderie. Vous pouvez changer à tout moment en haut.',
+        zh: '请选择兵工厂争夺战实战指南的显示语言。您可以随时在顶部栏切换。',
+        es: 'Selecciona tu idioma preferido para la Guía de Batalla de Fundición. Puedes cambiarlo en cualquier momento desde la barra superior.',
+        tr: 'Dökümhane Savaşı Rehberi için tercih ettiğiniz dili seçin. Üst çubuktan istediğiniz zaman değiştirebilirsiniz.',
+        pt: 'Selecione seu idioma preferido para o Guia da Batalha da Forja. Você pode alterar a qualquer momento na barra superior.',
+        it: 'Seleziona la tua lingua preferita per la Guida alla Battaglia della Fonderia. Puoi cambiarla in qualsiasi momento dalla barra in alto.',
+        ar: 'اختر لغتك المفضلة لدليل معركة مسبك الأسلحة. يمكنك التبديل في أي وقت من الشريط العلوي.',
+        ru: 'Выберите предпочитаемый язык для гайда по Битве за Литейную. Вы можете переключить его в любой момент в верхней панели.'
+      };
+
+      var MODAL_TITLES = {
+        en: 'Choose Your Language',
+        ko: '언어를 선택하세요',
+        id: 'Pilih Bahasa Anda',
+        ja: '言語を選択してください',
+        de: 'Sprache auswählen',
+        fr: 'Choisissez votre langue',
+        zh: '选择您的语言',
+        es: 'Elige tu idioma',
+        tr: 'Dilinizi Seçin',
+        pt: 'Escolha seu idioma',
+        it: 'Scegli la tua lingua',
+        ar: 'اختر لغتك',
+        ru: 'Выберите язык'
+      };
+
+      function setLanguage(langCode, closeModal) {
+        if (!isSupportedLang(langCode)) langCode = 'en';
+        state.lang = langCode;
+        if (closeModal) {
+          state.langModalOpen = false;
+        }
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, langCode);
+        } catch (e) {}
+        var langObj = LANGUAGES.find(function (l) { return l.code === langCode; }) || LANGUAGES[0];
+        document.documentElement.setAttribute('lang', langObj.code);
+        document.documentElement.setAttribute('dir', langObj.dir);
+        if (I18N[langCode]) {
+          renderAll();
+          var searchBox = byId('playerSearchInput');
+          if (searchBox && searchBox.value) renderSearchResults(searchBox.value);
+          return;
+        }
+        renderChrome();
+        renderLanguageModal();
+        loadLocale(langCode, function () {
+          if (state.lang !== langCode) return;
+          renderAll();
+          var searchBox = byId('playerSearchInput');
+          if (searchBox && searchBox.value) renderSearchResults(searchBox.value);
+        });
+      }
+
+      /* ====================================================================
+         4. RENDER: HEADER, NAVIGATION & LANGUAGE MODAL
+         ==================================================================== */
+      function renderLanguageModal() {
+        var backdrop = byId('langModalBackdrop');
+        if (!state.langModalOpen) {
+          if (backdrop) backdrop.classList.remove('open');
+          return;
+        }
+        var title = byId('langModalTitle');
+        var subtitle = byId('langModalSubtitle');
+        var grid = byId('langOptionsGrid');
+        var continueBtn = byId('langContinueBtn');
+
+        if (title) title.textContent = MODAL_TITLES[state.lang] || MODAL_TITLES.en;
+        if (subtitle) subtitle.textContent = MODAL_SUBTITLES[state.lang] || MODAL_SUBTITLES.en;
+        if (continueBtn) continueBtn.textContent = CONTINUE_LABELS[state.lang] || CONTINUE_LABELS.en;
+
+        if (grid) {
+          grid.innerHTML = LANGUAGES.map(function (lang) {
+            var active = lang.code === state.lang;
+            var cls = 'lang-option' + (active ? ' active' : '') + (lang.recommended ? ' is-recommended' : '');
+            return (
+              '<button type="button" class="' + cls + '" data-select-lang="' + lang.code + '">' +
+                '<div class="lang-option-left">' +
+                  '<span class="lang-flag">' + lang.flagSvg + '</span>' +
+                  '<div style="min-width:0;">' +
+                    '<div class="lang-option-native">' + escapeHtml(lang.native) + '</div>' +
+                    '<div class="lang-option-en">' + escapeHtml(lang.en) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                (lang.recommended ? '<span class="lang-rec-pill">' + escapeHtml(t('recommendedLabel')) + '</span>' : '') +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        if (backdrop) {
+          backdrop.classList.add('open');
+        }
+      }
+
+      function renderChrome() {
+        var langObj = LANGUAGES.find(function (l) { return l.code === state.lang; }) || LANGUAGES[0];
+        document.documentElement.setAttribute('lang', langObj.code);
+        document.documentElement.setAttribute('dir', langObj.dir);
+
+        document.title = t('brandEyebrow') + ' — ' + t('brandTitle');
+        [
+          ['#langSwitcherBtn', 'ariaChangeLang'],
+          ['.legion-switcher', 'ariaSelectLegion'],
+          ['.tab-bar', 'ariaMainNav'],
+          ['#panel-plan', 'tabPlan'],
+          ['#panel-map', 'tabMap'],
+          ['#panel-heroes', 'tabHeroes'],
+          ['#panel-roster', 'tabRoster'],
+          ['#playerSearchClear', 'ariaClearSearch'],
+          ['#sectorPills', 'mapViewLabel'],
+          ['#teamFilterPills', 'highlightTeamLabel'],
+          ['#scrollTopBtn', 'topBtn'],
+          ['#langModalCloseBtn', 'closeBtn'],
+          ['#fullscreenModal', 'tabMap']
+        ].forEach(function (pair) {
+          var el = document.querySelector(pair[0]);
+          if (el) el.setAttribute('aria-label', t(pair[1]));
+        });
+
+        var brandEyebrow = byId('brandEyebrow');
+        var brandTitle = byId('brandTitle');
+        var langCodeEl = byId('langSwitcherCode');
+        var leg1Btn = byId('legion1Btn');
+        var leg2Btn = byId('legion2Btn');
+
+        if (brandEyebrow) brandEyebrow.textContent = t('brandEyebrow');
+        if (brandTitle) brandTitle.textContent = t('brandTitle');
+        if (langCodeEl) langCodeEl.textContent = langObj.native;
+        if (leg1Btn) leg1Btn.textContent = t('legion1') + ' (26)';
+        if (leg2Btn) leg2Btn.textContent = t('legion2') + ' (18)';
+
+        var tabPlan = byId('tabLabelPlan');
+        var tabMap = byId('tabLabelMap');
+        var tabHeroes = byId('tabLabelHeroes');
+        var tabRoster = byId('tabLabelRoster');
+        var topLabel = byId('scrollTopLabel');
+
+        if (tabPlan) tabPlan.textContent = t('tabPlan');
+        if (tabMap) tabMap.textContent = t('tabMap');
+        if (tabHeroes) tabHeroes.textContent = t('tabHeroes');
+        if (tabRoster) tabRoster.textContent = t('tabRoster');
+        if (topLabel) topLabel.textContent = t('topBtn');
+
+        var legionBtns = document.querySelectorAll('.legion-btn');
+        legionBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-legion') === state.legionId);
+        });
+
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
+        });
+
+        ['plan', 'map', 'heroes', 'roster'].forEach(function (tabId) {
+          var panel = byId('panel-' + tabId);
+          if (panel) panel.classList.toggle('active', tabId === state.activeTab);
+        });
+      }
+
+      /* ====================================================================
+         5. RENDER: TAB 1 (MY PLAN)
+         ==================================================================== */
+      function renderPlanTab() {
+        renderedTabs.plan = true;
+        var legion = LEGIONS[state.legionId];
+        var legName = translateLegionName(legion.id);
+        var heading = byId('findNameHeading');
+        var subtitle = byId('findNameSubtitle');
+        var badge = byId('planLegionBadge');
+        var searchInput = byId('playerSearchInput');
+        var qLabel = byId('quickTapLabel');
+        var qChips = byId('quickTapChips');
+        var planContainer = byId('personalPlanContainer');
+        var gTitle = byId('goldenRulesTitle');
+        var gList = byId('goldenRulesList');
+
+        if (heading) heading.textContent = t('findNameHeading');
+        if (subtitle) subtitle.textContent = t('findNameSubtitle');
+        if (badge) badge.textContent = legName + ' · ' + legion.totalPlayers + ' ' + t('playersLabel');
+        if (searchInput) searchInput.setAttribute('placeholder', t('searchPlaceholder'));
+        if (qLabel) qLabel.textContent = t('quickTapLabel', { legion: legName });
+
+        if (qChips) {
+          qChips.innerHTML = legion.quickPicks.map(function (name) {
+            return '<button type="button" class="chip-btn" data-quick-name="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>';
+          }).join('');
+        }
+
+        if (gTitle) gTitle.textContent = t('goldenRulesTitle');
+        if (gList) {
+          var rules = t('goldenRules') || I18N.en.goldenRules;
+          gList.innerHTML = rules.map(function (rule, i) {
+            return '<li><span class="golden-num">' + (i + 1) + '.</span><span>' + escapeHtml(rule) + '</span></li>';
+          }).join('');
+        }
+
+        renderPrepCard();
+
+        if (!planContainer) return;
+
+        if (!state.selectedPlayer) {
+          planContainer.innerHTML =
+            '<div class="card card-dashed">' +
+              '<p style="font-weight:700; font-size:0.96rem;">' + escapeHtml(t('emptyPlanTitle')) + '</p>' +
+              '<p class="muted-text" style="margin-top:4px;">' + escapeHtml(t('emptyPlanSub')) + '</p>' +
+            '</div>';
+          return;
+        }
+
+        var p = state.selectedPlayer;
+        var meta = TEAM_META[p.teamId];
+        var steps = getTeamLocalizedSteps(p.teamId);
+        var isLeader = p.role === 'Team Leader';
+        var isLooter = p.role === 'Looter';
+        var groupLabel = translateGroupLabel(meta.groupId);
+        var teamName = translateTeamName(meta.id);
+        var partnerName = translateTeamName(meta.partnerTeam);
+
+        var metaLine = escapeHtml(translateLegionName(p.legionId)) + ' · ' + escapeHtml(groupLabel);
+        if (p.rank) metaLine += ' · ' + escapeHtml(translateRank(p.rank));
+        if (p.power) metaLine += ' · ' + escapeHtml(t('troopPower')) + ' <strong>' + formatNumber(p.power) + '</strong>';
+
+        var looterBullets = t('looterBullets') || I18N.en.looterBullets;
+        var prep = getPrepLocale();
+
+        planContainer.innerHTML =
+          '<div class="card card-strong" style="display:flex; flex-direction:column; gap:14px;">' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--border);">' +
+              '<div>' +
+                '<div class="eyebrow">' + escapeHtml(t('personalPlanEyebrow')) + '</div>' +
+                '<h3 class="section-title" style="font-size:1.5rem;">' + escapeHtml(p.name) + '</h3>' +
+                '<p class="muted-text" style="margin-top:3px;">' + metaLine + '</p>' +
+              '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+                '<span class="badge" style="background:' + meta.softBg + '; color:' + meta.color + '; border-color:' + meta.border + ';">' + escapeHtml(teamName) + '</span>' +
+                '<span class="badge badge-dark">' + escapeHtml(translateRole(p.role)) + '</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="plan-step" style="display:flex; flex-direction:column; gap:5px; font-size:0.88rem;">' +
+              '<div><strong>' + escapeHtml(t('yourTeamLeader')) + '</strong> ' + escapeHtml(p.teamLeaderName) + (isLeader ? escapeHtml(t('youAreLeader')) : '') + '</div>' +
+              '<div><strong>' + escapeHtml(t('groupRallyPartner')) + '</strong> ' + escapeHtml(partnerName) + ' — ' + escapeHtml(t('groupRallyPartnerNote')) + ' <strong>' + escapeHtml(groupLabel) + '</strong> (' + escapeHtml(teamName) + ' ' + escapeHtml(t('orWord')) + ' ' + escapeHtml(partnerName) + ').</div>' +
+            '</div>' +
+
+            (isLooter
+              ? '<div class="card-callout" style="margin:0;">' +
+                  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>' +
+                  '<div>' +
+                    '<div style="font-weight:800; font-size:0.9rem; color:var(--gold);">' + escapeHtml(t('specialLooterDuty')) + '</div>' +
+                    '<ul class="narrative-bullets" style="margin-top:6px;">' +
+                      looterBullets.map(function (b) {
+                        return '<li><span class="bullet-dot">•</span><span>' + escapeHtml(b) + '</span></li>';
+                      }).join('') +
+                    '</ul>' +
+                  '</div>' +
+                '</div>'
+              : '') +
+
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div class="plan-step">' +
+                '<div class="eyebrow">' + escapeHtml(prep.title) + '</div>' +
+                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(prep.step) + (isLeader ? ' <strong>' + escapeHtml(prep.stepLeader) + '</strong>' : '') + '</p>' +
+                '<button id="seePrepBtn" type="button" class="btn-secondary" style="margin-top:8px;">' + escapeHtml(prep.see) + '</button>' +
+              '</div>' +
+              '<div class="plan-step">' +
+                '<div class="eyebrow" style="color:' + meta.color + ';">' + escapeHtml(t('phase1Eyebrow')) + ' — ' + escapeHtml(groupLabel) + '</div>' +
+                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(steps.p1) + '</p>' +
+              '</div>' +
+              '<div class="plan-step">' +
+                '<div class="eyebrow" style="color:var(--gold);">' + escapeHtml(t('phase2Eyebrow')) + '</div>' +
+                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(steps.p2) + '</p>' +
+              '</div>' +
+              '<div class="plan-step">' +
+                '<div class="eyebrow" style="color:var(--team-b);">' + escapeHtml(t('phase3Eyebrow')) + '</div>' +
+                '<p class="body-text" style="margin-top:4px;">' + escapeHtml(isLeader ? t('phase3Leader') : (isLooter ? t('phase3Looter') : t('phase3Normal'))) + '</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<div style="border:1px solid var(--captured-red-border); background:var(--captured-red-soft); border-radius:10px; padding:12px 14px; font-size:0.86rem; display:flex; flex-direction:column; gap:8px;">' +
+              '<div class="eyebrow" style="color:var(--captured-red-dark);">' + escapeHtml(t('closeBattleTitle')) + '</div>' +
+              '<ul class="narrative-bullets">' +
+                (t('closeBattleBullets') || I18N.en.closeBattleBullets).map(function (item) {
+                  return '<li><span class="bullet-dot" style="color:var(--captured-red-dark);">•</span><span><strong>' + escapeHtml(item.lead) + '</strong> ' + escapeHtml(item.text) + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+
+            '<div style="border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.86rem; display:flex; flex-direction:column; gap:6px;">' +
+              '<div class="eyebrow">' + escapeHtml(t('foundryPlansTitle')) + '</div>' +
+              '<p><strong>' + escapeHtml(t('planLabel', { x: 'A' })) + '</strong> ' + escapeHtml(t('planA')) + '</p>' +
+              '<p><strong>' + escapeHtml(t('planLabel', { x: 'B' })) + '</strong> ' + escapeHtml(t('planB')) + '</p>' +
+              '<p><strong>' + escapeHtml(t('planLabel', { x: 'C' })) + '</strong> ' + escapeHtml(t('planC')) + '</p>' +
+              '<p style="padding-top:4px; border-top:1px solid var(--border);"><strong>' + escapeHtml(t('marchesShort')) + '</strong> ' + escapeHtml(t('marchesShortVal')) + '</p>' +
+            '</div>' +
+
+            '<div style="border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.86rem; display:flex; flex-direction:column; gap:6px;">' +
+              '<div class="eyebrow">' + escapeHtml(t('heroReminderTitle')) + '</div>' +
+              '<p><strong>' + escapeHtml(t('mainObjLabel')) + '</strong> ' + escapeHtml(isLeader ? t('leaderMainHint') : t('joinerMainHint')) + '</p>' +
+              '<p><strong>' + escapeHtml(t('sideObjLabel')) + '</strong> ' + escapeHtml(isLeader ? t('leaderSideHint') : t('joinerSideHint')) + '</p>' +
+            '</div>' +
+
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              '<button id="viewTeamOnMapBtn" type="button" class="btn-primary">' +
+                '<span>' + escapeHtml(t('seeMyTeamMap')) + '</span>' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>' +
+              '</button>' +
+              '<button id="clearPlanBtn" type="button" class="btn-secondary">' + escapeHtml(t('clearSelection')) + '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* Ignores case, accents, spaces and brackets so translated labels are easy to type */
+      function normalizeSearch(str) {
+        return String(str || '').normalize('NFKD').toLowerCase()
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[\s()（）]/g, '');
+      }
+
+      function renderSearchResults(query) {
+        var box = byId('playerSearchResults');
+        var clearBtn = byId('playerSearchClear');
+        if (!box) return;
+        var q = (query || '').trim().toLowerCase();
+        if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
+
+        if (!q) {
+          box.style.display = 'none';
+          box.innerHTML = '';
+          return;
+        }
+
+        var nq = normalizeSearch(query);
+        var nameMatches = [];
+        var otherMatches = [];
+        ALL_PLAYERS.forEach(function (p) {
+          if (p.name.toLowerCase().indexOf(q) !== -1 || (nq && normalizeSearch(p.name).indexOf(nq) !== -1)) {
+            nameMatches.push(p);
+            return;
+          }
+          var labels = [
+            p.legionName, 'Team ' + p.teamId, p.groupLabel,
+            translateLegionName(p.legionId), translateTeamName(p.teamId), translateGroupLabel(p.groupId),
+            p.teamId + t('teamPrefix'), p.teamId + '队'
+          ];
+          if (nq && labels.some(function (label) { return normalizeSearch(label).indexOf(nq) !== -1; })) {
+            otherMatches.push(p);
+          }
+        });
+        var matches = nameMatches.concat(otherMatches);
+
+        box.style.display = 'block';
+        if (!matches.length) {
+          box.innerHTML = '<div style="padding:12px 14px; font-size:0.86rem; color:var(--ink-muted);">' + escapeHtml(t('noMatchPrefix')) + ' "' + escapeHtml(query) + '". ' + escapeHtml(t('noMatchSuffix')) + ' <strong>' + escapeHtml(t('tabRoster')) + '</strong>.</div>';
+          return;
+        }
+
+        box.innerHTML = matches.slice(0, 8).map(function (p) {
+          var meta = TEAM_META[p.teamId];
+          return (
+            '<button type="button" class="search-result-item" data-pick-legion="' + escapeHtml(p.legionId) + '" data-pick-name="' + escapeHtml(p.name) + '">' +
+              '<div>' +
+                '<div style="font-weight:700; font-size:0.9rem;">' + escapeHtml(p.name) + '</div>' +
+                '<div style="font-size:0.78rem; color:var(--ink-muted);">' + escapeHtml(translateLegionName(p.legionId)) + ' · ' + escapeHtml(translateGroupLabel(meta.groupId)) + ' · ' + escapeHtml(translateRole(p.role)) + (p.rank ? ' · ' + escapeHtml(translateRank(p.rank)) : '') + '</div>' +
+              '</div>' +
+              '<span class="badge" style="background:' + meta.softBg + '; color:' + meta.color + '; border-color:' + meta.border + ';">' + escapeHtml(translateTeamName(meta.id)) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      /* ====================================================================
+         6. RENDER: TAB 2 (INTERACTIVE 960x920 BATTLE MAP)
+         ==================================================================== */
+      /* "WEST · GROUP 1" sign in the empty corner outside the wall. When zoomed in it
+         moves up beside the wall, so that the West and East views still show it. */
+      function buildGroupSign(label, side, color) {
+        var parts = label.split(' · ');
+        var zoomed = state.zoom > 1;
+        var scale = zoomed ? 1 / 1.75 : 1;
+        var w = 152;
+        var x = side === 'left' ? 8 : 952 - w * scale;
+        var y = zoomed ? 664 : 800;
+        return (
+          '<g pointer-events="none" transform="translate(' + x.toFixed(1) + ',' + y + ') scale(' + scale.toFixed(3) + ')">' +
+            '<rect width="' + w + '" height="64" rx="12" fill="' + color + '" stroke="#FFFFFF" stroke-width="2.8"/>' +
+            '<text x="' + w / 2 + '" y="25" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">' + escapeHtml(parts[0]) + '</text>' +
+            '<text x="' + w / 2 + '" y="51" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">' + escapeHtml(parts[1] || '') + '</text>' +
+          '</g>'
+        );
+      }
+
+      function buildMapSvgMarkup(isFull) {
+        var stage = BATTLE_STAGES[state.stageIndex];
+        var mapLoc = getMapLocale();
+        var viewW = 960 / state.zoom;
+        var viewH = 920 / state.zoom;
+        var vx = (state.centerX - viewW / 2).toFixed(1);
+        var vy = (state.centerY - viewH / 2).toFixed(1);
+        var viewBox = vx + ' ' + vy + ' ' + viewW.toFixed(1) + ' ' + viewH.toFixed(1);
+
+        var markers = TEAM_KEYS.map(function (tid) {
+          return '<marker id="arrow-team-' + tid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + TEAM_META[tid].color + '"/></marker>';
+        }).join('') +
+        '<marker id="arrow-loot" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/></marker>';
+
+        var proximityHalosSvg = '';
+        if (stage.id === 1) {
+          proximityHalosSvg =
+            '<g pointer-events="none">' +
+              '<circle cx="195" cy="345" r="105" fill="#0F766E" fill-opacity="0.06" stroke="#0F766E" stroke-width="2" stroke-dasharray="7 6" opacity="0.65"/>' +
+              '<text x="195" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E" opacity="0.88">' + escapeHtml(mapLoc.teleportProto) + '</text>' +
+              '<circle cx="765" cy="575" r="105" fill="#D97706" fill-opacity="0.06" stroke="#D97706" stroke-width="2" stroke-dasharray="7 6" opacity="0.65"/>' +
+              '<text x="765" y="696" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" opacity="0.88">' + escapeHtml(mapLoc.teleportProto) + '</text>' +
+            '</g>';
+        } else if (stage.id >= 2) {
+          proximityHalosSvg =
+            '<g pointer-events="none">' +
+              '<circle cx="480" cy="460" r="125" fill="#DC2626" fill-opacity="0.05" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 6" opacity="0.55"/>' +
+              '<text x="480" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" opacity="0.82">' + escapeHtml(mapLoc.centerZone) + '</text>' +
+            '</g>';
+        }
+
+        var workshopsSvg = WORKSHOP_CLUSTERS.map(function (c) {
+          var active = stage.showWorkshops;
+          var rects = c.offsets.map(function (o) {
+            return '<rect x="' + (c.cx + o[0] - 8) + '" y="' + (c.cy + o[1] - 7) + '" width="16" height="14" rx="3" fill="' + (active ? '#D97706' : '#D9D0BF') + '" stroke="#18181B" stroke-width="' + (active ? '1.8' : '0.9') + '" opacity="' + (active ? '1' : '0.55') + '"/>';
+          }).join('');
+          return '<g class="' + (active ? 'svg-pulse' : '') + '">' + rects + '</g>';
+        }).join('');
+
+        var arrowsSvg = stage.arrows.map(function (a) {
+          var vis = isTeamVisible(a.team);
+          var stroke = a.kind === 'loot' ? '#B45309' : TEAM_META[a.team].color;
+          var isReinf = a.kind === 'reinforce';
+          var d = 'M ' + a.from.x + ' ' + a.from.y + ' Q ' + a.ctrl.x + ' ' + a.ctrl.y + ' ' + a.to.x + ' ' + a.to.y;
+          var marker = a.kind === 'loot' ? 'url(#arrow-loot)' : 'url(#arrow-team-' + a.team + ')';
+          return (
+            '<g opacity="' + (vis ? '0.96' : '0.12') + '">' +
+              '<path d="' + d + '" fill="none" stroke="#FAF7F0" stroke-width="7" stroke-linecap="round" opacity="0.9"/>' +
+              '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="3.5" stroke-dasharray="' + (isReinf ? '6 6' : '10 6') + '" class="svg-march" marker-end="' + marker + '"/>' +
+            '</g>'
+          );
+        }).join('');
+
+        var buildingsSvg = BUILDINGS.map(function (b) {
+          var bLoc = getBuildingLocalized(b);
+          var unlocked = stage.phase >= b.unlockPhase;
+          var held = stage.heldBuildings.indexOf(b.id) !== -1;
+          var sel = state.selectedBuildingId === b.id;
+          var isImp = b.id === 'imperial';
+          var r = isImp ? 34 : 26;
+          var fill = held ? '#DC2626' : '#FFFFFF';
+          var strokeColor = held ? '#991B1B' : '#18181B';
+          var pillFill = sel ? '#B91C1C' : (isImp && held ? '#B91C1C' : '#18181B');
+          var pillW = calcSvgPillWidth(bLoc.name, 118);
+          var labelCenterY = isImp ? 516 : (b.y + 46);
+          var pillY = labelCenterY - 14;
+
+          var innerIcon = unlocked
+            ? '<text x="' + b.x + '" y="' + (b.y + 5) + '" text-anchor="middle" font-size="' + (isImp ? '15.5' : '14') + '" font-weight="800" fill="' + (held ? '#FFFFFF' : '#18181B') + '">+' + b.ppm + '</text>'
+            : '<g transform="translate(' + (b.x - 9) + ',' + (b.y - 10) + ')"><rect x="2.5" y="8.5" width="13" height="10" rx="2.5" fill="#57534E" stroke="#18181B" stroke-width="1.4"/><path d="M 5.5 8.5 V 5.5 A 3.5 3.5 0 0 1 12.5 5.5 V 8.5" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"/></g>';
+
+          return (
+            '<g class="map-building-node" data-building-id="' + b.id + '" style="cursor:pointer;">' +
+              (sel ? '<circle cx="' + b.x + '" cy="' + b.y + '" r="' + (r + 7) + '" fill="none" stroke="#18181B" stroke-width="3.2" stroke-dasharray="6 4"/>' : '') +
+              '<circle cx="' + b.x + '" cy="' + b.y + '" r="' + r + '" fill="' + fill + '" stroke="' + strokeColor + '" stroke-width="' + (isImp ? '3.4' : '2.5') + '" opacity="' + (unlocked ? '1' : '0.78') + '"/>' +
+              innerIcon +
+              '<rect x="' + (b.x - pillW / 2) + '" y="' + pillY + '" width="' + pillW + '" height="27" rx="7" fill="' + pillFill + '" stroke="#FBF8F1" stroke-width="1.8"/>' +
+              '<text x="' + b.x + '" y="' + (pillY + 18.5) + '" text-anchor="middle" font-size="' + (isImp ? '15.5' : '14.5') + '" font-weight="700" fill="#FFFFFF">' + escapeHtml(bLoc.name) + '</text>' +
+            '</g>'
+          );
+        }).join('');
+
+        var teamsSvg = TEAM_KEYS.map(function (tid) {
+          var pos = stage.teamPositions[tid];
+          var meta = TEAM_META[tid];
+          var vis = isTeamVisible(tid);
+          var teamLabel = translateTeamName(tid);
+          var badgeW = Math.max(84, calcSvgPillWidth(teamLabel, 84) - 6);
+          return (
+            '<g class="map-team-node" data-team-id="' + tid + '" transform="translate(' + pos.x + ',' + pos.y + ')" opacity="' + (vis ? '1' : '0.16') + '" style="cursor:pointer;">' +
+              '<rect x="' + (-badgeW / 2) + '" y="-17" width="' + badgeW + '" height="34" rx="17" fill="' + meta.color + '" stroke="#FFFFFF" stroke-width="2.8"/>' +
+              '<text x="0" y="6" text-anchor="middle" font-size="15.5" font-weight="800" fill="#FFFFFF">' + escapeHtml(teamLabel) + '</text>' +
+            '</g>'
+          );
+        }).join('');
+
+        var fsBtnHtml = isFull ? '' :
+          '<button type="button" class="map-tool-btn dark" data-map-action="fullscreen" aria-label="' + escapeHtml(t('fullScreenBtn')) + '">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>' +
+            '<span class="fs-label" style="display:none;">' + escapeHtml(t('fullScreenBtn')) + '</span>' +
+          '</button>';
+
+        var resetBtnHtml = state.zoom > 1
+          ? '<button type="button" class="map-tool-btn" data-map-action="reset" aria-label="' + escapeHtml(t('ariaResetZoom')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>'
+          : '';
+
+        return (
+          '<svg id="' + (isFull ? 'fsMapSvg' : 'inlineMapSvg') + '" class="map-svg" viewBox="' + viewBox + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + escapeHtml(t('tabMap')) + '" style="cursor:' + (state.zoom > 1 ? 'grab' : 'default') + ';">' +
+            '<defs>' +
+              '<pattern id="mountainHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">' +
+                '<line x1="0" y1="0" x2="0" y2="10" stroke="#8B7F6E" stroke-width="1.4" stroke-opacity="0.3"/>' +
+              '</pattern>' +
+              markers +
+            '</defs>' +
+            '<rect x="0" y="0" width="960" height="920" fill="#EAE2D3"/>' +
+            '<polygon points="480,32 745,122 880,295 920,460 880,625 745,798 480,888 215,798 80,625 40,460 80,295 215,122" fill="url(#mountainHatch)" stroke="#B8AC97" stroke-width="2.8"/>' +
+            '<polygon points="480,64 720,148 846,308 884,460 846,612 720,772 480,856 240,772 114,612 76,460 114,308 240,148" fill="#FAF7F0" stroke="#C8BFA9" stroke-width="2.2"/>' +
+            '<g fill="none" stroke="#DDD4C3" stroke-width="1.6" stroke-dasharray="7 7">' +
+              '<polygon points="480,165 675,235 795,460 675,685 480,755 285,685 165,460 285,235"/>' +
+              '<circle cx="480" cy="460" r="118"/>' +
+            '</g>' +
+            buildGroupSign(mapLoc.westGroup, 'left', '#0F766E') +
+            buildGroupSign(mapLoc.eastGroup, 'right', '#B45309') +
+            proximityHalosSvg +
+            workshopsSvg +
+            arrowsSvg +
+            buildingsSvg +
+            teamsSvg +
+          '</svg>' +
+          '<div class="map-floating-tools">' +
+            fsBtnHtml +
+            '<button type="button" class="map-tool-btn" data-map-action="zoom-in" aria-label="' + escapeHtml(t('ariaZoomIn')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>' +
+            '<button type="button" class="map-tool-btn" data-map-action="zoom-out" aria-label="' + escapeHtml(t('ariaZoomOut')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>' +
+            resetBtnHtml +
+          '</div>' +
+          '<div class="pan-hint" style="display:' + (state.zoom > 1 ? 'block' : 'none') + ';">' + escapeHtml(t('panHint')) + ' · ' + Math.round(state.zoom * 100) + '%</div>'
+        );
+      }
+
+      function renderMapTab() {
+        renderedTabs.map = true;
+        var stage = BATTLE_STAGES[state.stageIndex];
+        var stageLoc = getStageLocalized(state.stageIndex);
+        var ppmTotal = BUILDINGS.filter(function (b) { return stage.heldBuildings.indexOf(b.id) !== -1; })
+          .reduce(function (acc, b) { return acc + b.ppm; }, 0);
+
+        var eyebrowEl = byId('mapStageEyebrow');
+        var titleEl = byId('mapStageTitle');
+        var clockEl = byId('mapStageClock');
+        var ppmEl = byId('mapPointsBadge');
+        var trayMap = byId('trayLabelMapView');
+        var trayTeam = byId('trayLabelHighlightTeam');
+        var legendRow = byId('mapLegendRow');
+        var briefEyebrow = byId('playbookEyebrow');
+        var briefTitle = byId('stageBriefTitle');
+        var briefList = byId('stageBriefList');
+        var fsTitle = byId('fsStageTitle');
+        var fsClock = byId('fsStageClock');
+
+        if (eyebrowEl) eyebrowEl.textContent = t('stageOf', { n: state.stageIndex + 1, total: BATTLE_STAGES.length });
+        if (titleEl) titleEl.textContent = stageLoc.title;
+        if (clockEl) clockEl.textContent = stage.shortTime + ' ' + t('remaining');
+        if (ppmEl) ppmEl.textContent = signedNumber(ppmTotal) + ' ' + t('ppmLabel');
+        if (trayMap) trayMap.textContent = t('mapViewLabel');
+        if (trayTeam) trayTeam.textContent = t('highlightTeamLabel');
+        if (briefEyebrow) briefEyebrow.textContent = t('playbookEyebrow');
+        if (briefTitle) briefTitle.textContent = stageLoc.title;
+        if (briefList) {
+          briefList.innerHTML = (stageLoc.bullets || []).map(function (item) {
+            return '<li><span class="bullet-dot">•</span><span><strong>' + escapeHtml(item.lead) + '</strong> ' + escapeHtml(item.text) + '</span></li>';
+          }).join('');
+        }
+        if (fsTitle) fsTitle.textContent = stageLoc.title;
+        if (fsClock) fsClock.textContent = stage.shortTime + ' ' + t('remaining');
+
+        if (legendRow) {
+          legendRow.innerHTML =
+            '<span class="legend-item"><span class="legend-dot" style="background:var(--captured-red); border:1px solid var(--captured-red-dark);"></span>' + escapeHtml(t('legendCaptured')) + '</span>' +
+            '<span class="legend-item"><span class="legend-dot" style="background:#FFFFFF; border:1px solid var(--ink);"></span>' + escapeHtml(t('legendNeutral')) + '</span>' +
+            '<span class="legend-item"><span class="legend-dot" style="background:#D97706; border:1px solid var(--ink);"></span>' + escapeHtml(t('legendWorkshops')) + '</span>';
+        }
+
+        var prevLbl = byId('prevStageLabel');
+        var nextLbl = byId('nextStageLabel');
+        var fsPrevLbl = byId('fsPrevLabel');
+        var fsNextLbl = byId('fsNextLabel');
+        var fsCloseLbl = byId('fsCloseLabel');
+        if (prevLbl) prevLbl.textContent = t('prevBtn');
+        if (nextLbl) nextLbl.textContent = t('nextBtn');
+        if (fsPrevLbl) fsPrevLbl.textContent = t('prevBtn');
+        if (fsNextLbl) fsNextLbl.textContent = t('nextBtn');
+        if (fsCloseLbl) fsCloseLbl.textContent = t('closeBtn');
+
+        var sectorEl = byId('sectorPills');
+        if (sectorEl) {
+          sectorEl.innerHTML = SECTOR_PRESETS.map(function (s) {
+            return '<button type="button" class="segment-btn ' + (state.activeSector === s.key ? 'active' : '') + '" data-sector="' + s.key + '">' + escapeHtml(t(s.labelKey)) + '</button>';
+          }).join('');
+        }
+
+        var filterEl = byId('teamFilterPills');
+        if (filterEl) {
+          var baseFilters = [
+            { id: 'all', label: t('filterAll') },
+            { id: 'group1', label: t('group1Label') },
+            { id: 'group2', label: t('group2Label') }
+          ];
+          var html = baseFilters.map(function (f) {
+            return '<button type="button" class="filter-chip ' + (state.mapFilter === f.id ? 'active' : '') + '" data-map-filter="' + f.id + '">' + escapeHtml(f.label) + '</button>';
+          }).join('');
+
+          html += TEAM_KEYS.map(function (tid) {
+            var m = TEAM_META[tid];
+            var active = state.mapFilter === tid;
+            var style = active ? 'background:' + m.color + '; color:#FFFFFF; border-color:' + m.color + ';' : '';
+            var dotColor = active ? '#FFFFFF' : m.color;
+            return '<button type="button" class="filter-chip" style="' + style + '" data-map-filter="' + tid + '"><span class="status-dot" style="background:' + dotColor + ';"></span><span>' + escapeHtml(translateTeamName(tid)) + '</span></button>';
+          }).join('');
+          filterEl.innerHTML = html;
+        }
+
+        var stageGrid = byId('stagePillsGrid');
+        if (stageGrid) {
+          stageGrid.innerHTML = BATTLE_STAGES.map(function (s, idx) {
+            var sl = getStageLocalized(idx);
+            return (
+              '<button type="button" class="stage-pill ' + (idx === state.stageIndex ? 'active' : '') + '" data-stage-idx="' + idx + '">' +
+                '<span class="stage-pill-time">' + escapeHtml(s.shortTime) + '</span>' +
+                '<span class="stage-pill-name">' + escapeHtml(sl.pill) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        var playBtn = byId('autoPlayBtn');
+        var playLabel = byId('autoPlayLabel');
+        var fsPlayBtn = byId('fsPlayBtn');
+        var fsPlayLabel = byId('fsPlayLabel');
+        if (playBtn) playBtn.classList.toggle('btn-gold', state.isPlaying);
+        if (playLabel) playLabel.textContent = state.isPlaying ? t('pauseBtn') : t('autoPlayBtn');
+        if (fsPlayBtn) fsPlayBtn.classList.toggle('btn-gold', state.isPlaying);
+        if (fsPlayLabel) fsPlayLabel.textContent = state.isPlaying ? t('pauseBtn') : t('autoPlayBtn');
+
+        var inlineHost = byId('inlineMapHost');
+        if (inlineHost) {
+          inlineHost.style.touchAction = state.zoom > 1 ? 'none' : 'pan-y';
+          inlineHost.innerHTML = buildMapSvgMarkup(false);
+        }
+
+        var fsModal = byId('fullscreenModal');
+        var fsHost = byId('fullscreenMapHost');
+        if (fsModal) fsModal.classList.toggle('open', state.isFullScreen);
+        if (fsHost) {
+          if (state.isFullScreen) {
+            fsHost.style.touchAction = state.zoom > 1 ? 'none' : 'pan-y';
+            fsHost.innerHTML = buildMapSvgMarkup(true);
+          } else {
+            fsHost.innerHTML = '';
+          }
+        }
+
+        var b = BUILDINGS.find(function (item) { return item.id === state.selectedBuildingId; }) || BUILDINGS[5];
+        var bLoc = getBuildingLocalized(b);
+        var bHeld = stage.heldBuildings.indexOf(b.id) !== -1;
+        var insp = byId('buildingInspectorCard');
+        if (insp) {
+          insp.innerHTML =
+            '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">' +
+              '<div>' +
+                '<div class="eyebrow">' + escapeHtml(t('inspectorEyebrow')) + '</div>' +
+                '<h3 class="section-title" style="font-size:1.15rem; margin-top:3px;">' + escapeHtml(bLoc.name) + '</h3>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">' +
+                  '<span class="badge">' + escapeHtml(t('opensPhase', { n: b.unlockPhase })) + '</span>' +
+                  (bHeld ? '<span class="badge" style="background:var(--captured-red-soft); color:var(--captured-red); border-color:var(--captured-red-border);">' + escapeHtml(t('statusCaptured')) + '</span>' : '<span class="badge">' + escapeHtml(t('statusNeutral')) + '</span>') +
+                '</div>' +
+              '</div>' +
+              '<div style="text-align:right; flex-shrink:0;">' +
+                '<div style="font-weight:800; font-size:0.88rem; color:var(--captured-red);">' + signedNumber(b.ppm) + ' ' + escapeHtml(t('perMinute')) + '</div>' +
+                '<div style="font-size:0.76rem; color:var(--ink-muted); margin-top:2px;">' + escapeHtml(t('firstCapture')) + ' ' + signedNumber(b.firstControl) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="padding-top:10px; display:flex; flex-direction:column; gap:6px; font-size:0.88rem; line-height:1.5;">' +
+              '<p><strong>' + escapeHtml(t('strategicBuff')) + '</strong> ' + escapeHtml(bLoc.buff) + '</p>' +
+              '<p><strong>' + escapeHtml(t('tacticalAssignment')) + '</strong> ' + escapeHtml(bLoc.role) + '</p>' +
+            '</div>';
+        }
+      }
+
+      /* ====================================================================
+         7. RENDER: TAB 3 (HEROES & TROOPS)
+         ==================================================================== */
+      function renderHeroesTab() {
+        renderedTabs.heroes = true;
+        var host = byId('heroesContentHost');
+        if (!host) return;
+        var sonya = state.leaderUsesSonya;
+        var inf = t('infantry');
+        var lan = t('lancers');
+        var mrk = t('marksmen');
+
+        var norahInfPct = sonya ? 40 : 50;
+        var norahLanPct = sonya ? 20 : 0;
+        var norahMrkPct = sonya ? 40 : 50;
+
+        host.innerHTML =
+          '<div class="card-callout">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' +
+            '<div>' +
+              '<div style="font-weight:800; font-size:0.92rem;">' + escapeHtml(t('heroesCalloutTitle')) + '</div>' +
+              '<p class="body-text" style="margin-top:3px;">' + t('heroesCalloutBody') + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card" style="display:flex; flex-direction:column; gap:14px;">' +
+            '<div>' +
+              '<div class="eyebrow" style="color:var(--team-a);">' + escapeHtml(t('cardAEyebrow')) + '</div>' +
+              '<h2 class="section-title">' + escapeHtml(t('cardATitle')) + '</h2>' +
+              '<p class="muted-text" style="margin-top:4px;">' + t('cardASub') + '</p>' +
+            '</div>' +
+            '<div class="toggle-box">' +
+              '<div style="font-size:0.88rem; font-weight:700;">' + escapeHtml(t('sonyaQuestion')) + '</div>' +
+              '<div class="toggle-grid">' +
+                '<button id="sonyaOffBtn" type="button" class="toggle-option ' + (!sonya ? 'active' : '') + '">' + escapeHtml(t('sonyaNo')) + '</button>' +
+                '<button id="sonyaOnBtn" type="button" class="toggle-option ' + (sonya ? 'active' : '') + '">' + escapeHtml(t('sonyaYes')) + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:0.86rem; font-weight:700;">' +
+                '<span>' + escapeHtml(t('joinerNorah')) + '</span>' +
+                '<span style="color:var(--team-a);">' + norahInfPct + '% ' + escapeHtml(inf) + ' · ' + norahLanPct + '% ' + escapeHtml(lan) + ' · ' + norahMrkPct + '% ' + escapeHtml(mrk) + '</span>' +
+              '</div>' +
+              '<div class="ratio-bar" aria-label="' + escapeHtml(t('joinerNorah')) + '">' +
+                '<div class="ratio-seg seg-inf" style="width:' + norahInfPct + '%;">' + escapeHtml(inf) + ' ' + norahInfPct + '%</div>' +
+                (sonya ? '<div class="ratio-seg seg-lan" style="width:20%;">' + escapeHtml(lan) + ' 20%</div>' : '') +
+                '<div class="ratio-seg seg-mrk" style="width:' + norahMrkPct + '%;">' + escapeHtml(mrk) + ' ' + norahMrkPct + '%</div>' +
+              '</div>' +
+              '<div class="ratio-legend">' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-a);"></span>' + escapeHtml(inf) + ' ' + norahInfPct + '%</span>' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-c);"></span>' + escapeHtml(lan) + ' ' + norahLanPct + '%</span>' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-b);"></span>' + escapeHtml(mrk) + ' ' + norahMrkPct + '%</span>' +
+              '</div>' +
+              '<p class="muted-text">' + escapeHtml(sonya ? t('norahWhyOn') : t('norahWhyOff')) + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card" style="display:flex; flex-direction:column; gap:14px;">' +
+            '<div>' +
+              '<div class="eyebrow" style="color:var(--team-b);">' + escapeHtml(t('cardBEyebrow')) + '</div>' +
+              '<h2 class="section-title">' + escapeHtml(t('cardBTitle')) + '</h2>' +
+              '<p class="muted-text" style="margin-top:4px;">' + t('cardBSub') + '</p>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:0.86rem; font-weight:700;">' +
+                '<span>' + escapeHtml(t('joinerJessie')) + '</span>' +
+                '<span style="color:var(--team-b);">50% ' + escapeHtml(inf) + ' · 10% ' + escapeHtml(lan) + ' · 40% ' + escapeHtml(mrk) + '</span>' +
+              '</div>' +
+              '<div class="ratio-bar" aria-label="' + escapeHtml(t('joinerJessie')) + '">' +
+                '<div class="ratio-seg seg-inf" style="width:50%;">' + escapeHtml(inf) + ' 50%</div>' +
+                '<div class="ratio-seg seg-lan" style="width:10%; min-width:42px;">10%</div>' +
+                '<div class="ratio-seg seg-mrk" style="width:40%;">' + escapeHtml(mrk) + ' 40%</div>' +
+              '</div>' +
+              '<div class="ratio-legend">' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-a);"></span>' + escapeHtml(inf) + ' 50%</span>' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-c);"></span>' + escapeHtml(lan) + ' 10%</span>' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-b);"></span>' + escapeHtml(mrk) + ' 40%</span>' +
+              '</div>' +
+              '<p class="muted-text">' + escapeHtml(t('jessieWhy')) + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card" style="display:flex; flex-direction:column; gap:14px;">' +
+            '<div>' +
+              '<div class="eyebrow" style="color:var(--team-d);">' + escapeHtml(t('cardCEyebrow')) + '</div>' +
+              '<h2 class="section-title">' + escapeHtml(t('cardCTitle')) + '</h2>' +
+              '<p class="muted-text" style="margin-top:4px;">' + t('cardCSub') + '</p>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:0.86rem; font-weight:700;">' +
+                '<span>' + escapeHtml(t('garrisonHero')) + '</span>' +
+                '<span style="color:var(--team-d);">60% ' + escapeHtml(inf) + ' · 20% ' + escapeHtml(lan) + ' · 20% ' + escapeHtml(mrk) + '</span>' +
+              '</div>' +
+              '<div class="ratio-bar" aria-label="' + escapeHtml(t('garrisonHero')) + '">' +
+                '<div class="ratio-seg seg-inf" style="width:60%;">' + escapeHtml(inf) + ' 60%</div>' +
+                '<div class="ratio-seg seg-lan" style="width:20%;">' + escapeHtml(lan) + ' 20%</div>' +
+                '<div class="ratio-seg seg-mrk" style="width:20%;">' + escapeHtml(mrk) + ' 20%</div>' +
+              '</div>' +
+              '<div class="ratio-legend">' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-a);"></span>' + escapeHtml(inf) + ' 60%</span>' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-c);"></span>' + escapeHtml(lan) + ' 20%</span>' +
+                '<span class="legend-item"><span class="legend-dot" style="background:var(--team-b);"></span>' + escapeHtml(mrk) + ' 20%</span>' +
+              '</div>' +
+              '<p class="muted-text">' + escapeHtml(t('sergeyWhy')) + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card" style="display:flex; flex-direction:column; gap:12px;">' +
+            '<div>' +
+              '<div class="eyebrow" style="color:var(--gold);">' + escapeHtml(t('cardDEyebrow')) + '</div>' +
+              '<h2 class="section-title">' + escapeHtml(t('cardDTitle')) + '</h2>' +
+              '<p class="muted-text" style="margin-top:4px;">' + escapeHtml(t('cardDSub')) + '</p>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:8px;">' +
+              '<div class="march-row">' +
+                '<span class="march-badge" style="background:var(--team-a);">' + escapeHtml(t('march12Badge')) + '</span>' +
+                '<div class="body-text">' + t('march12Desc') + '</div>' +
+              '</div>' +
+              '<div class="march-row">' +
+                '<span class="march-badge" style="background:var(--gold);">' + escapeHtml(t('march3Badge')) + '</span>' +
+                '<div class="body-text">' + t('march3Desc') + '</div>' +
+              '</div>' +
+              '<div class="march-row">' +
+                '<span class="march-badge" style="background:var(--team-d);">' + escapeHtml(t('march46Badge')) + '</span>' +
+                '<div class="body-text">' + t('march46Desc') + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ====================================================================
+         8. RENDER: TAB 4 (ROSTER & CHAT)
+         ==================================================================== */
+      function buildRosterMessages(legion) {
+        var rLoc = getChatLocale().roster;
+        var legName = translateLegionName(legion.id);
+
+        function formatTeam(tid) {
+          var tm = legion.teams.find(function (x) { return x.id === tid; });
+          var leader = tm.players.find(function (p) { return p.role === 'Team Leader'; });
+          var members = tm.players.filter(function (p) { return p.role === 'Member'; }).map(function (p) { return p.name; });
+          var looter = tm.players.find(function (p) { return p.role === 'Looter'; });
+          var teamIcon = (tid === 'A' || tid === 'B') ? '🔷 ' : '🔶 ';
+          var lines = [
+            teamIcon + translateTeamName(tid) + ' (' + tm.players.length + '):',
+            '• 👑 ' + rLoc.leader + ': ' + (leader ? leader.name : rLoc.unassigned),
+            '• 👤 ' + rLoc.members + ': ' + members.join(', ')
+          ];
+          if (looter) lines.push('• 🎒 ' + rLoc.looter + ': ' + looter.name);
+          return lines.join('\n');
+        }
+
+        return [
+          {
+            id: legion.id + '-g1',
+            title: rLoc.titleG1.replace('{legion}', legName),
+            content: rLoc.headerG1.replace('{LEGION}', legName.toUpperCase()) + '\n\n' + formatTeam('A') + '\n\n' + formatTeam('B')
+          },
+          {
+            id: legion.id + '-g2',
+            title: rLoc.titleG2.replace('{legion}', legName),
+            content: rLoc.headerG2.replace('{LEGION}', legName.toUpperCase()) + '\n\n' + formatTeam('C') + '\n\n' + formatTeam('D')
+          }
+        ];
+      }
+
+      function getLocalizedChatMessages(legion) {
+        var strategyMsgs = getChatLocale().strategy || CHAT_I18N.en.strategy;
+        return [buildPrepChatMessage()].concat(strategyMsgs, buildRosterMessages(legion));
+      }
+
+      function renderChatMessages() {
+        var grid = byId('chatMessagesGrid');
+        var chatTitle = byId('chatSectionTitle');
+        var chatSub = byId('chatSectionSubtitle');
+        if (chatTitle) chatTitle.textContent = t('chatSectionTitle');
+        if (chatSub) chatSub.textContent = t('chatSectionSubtitle');
+        if (!grid) return;
+
+        var legion = LEGIONS[state.legionId];
+        var allMsgs = getLocalizedChatMessages(legion);
+
+        grid.innerHTML = allMsgs.map(function (msg) {
+          var chars = msg.content.length;
+          var breaks = (msg.content.match(/\n/g) || []).length;
+          var copied = state.copiedId === msg.id;
+          return (
+            '<div class="chat-card">' +
+              '<div style="display:flex; flex-direction:column; gap:10px;">' +
+                '<h3 style="font-size:1rem; font-weight:700;">' + escapeHtml(msg.title) + '</h3>' +
+                '<pre class="chat-pre">' + escapeHtml(msg.content) + '</pre>' +
+              '</div>' +
+              '<div class="chat-footer">' +
+                '<span style="font-size:0.75rem; font-weight:600; color:var(--ink-muted);">' + chars + ' / 500 ' + escapeHtml(t('charsWord')) + ' · ' + breaks + ' / 11 ' + escapeHtml(t('lineBreaksWord')) + '</span>' +
+                '<button type="button" class="btn-primary" style="min-height:40px; padding:6px 14px; font-size:0.82rem; ' + (copied ? 'background:#15803D;' : '') + '" data-copy-id="' + escapeHtml(msg.id) + '">' +
+                  '<span>' + escapeHtml(copied ? t('copiedBtn') : t('copyBtn')) + '</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderRosterTab() {
+        renderedTabs.roster = true;
+        var legion = LEGIONS[state.legionId];
+        var legName = translateLegionName(legion.id);
+        var header = byId('rosterHeaderCard');
+        var groupsEl = byId('rosterGroupsContainer');
+
+        if (header) {
+          header.innerHTML =
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">' +
+              '<div>' +
+                '<h2 class="section-title">' + escapeHtml(t('rosterTitle', { legion: legName })) + '</h2>' +
+                '<p class="muted-text" style="margin-top:2px;">' + escapeHtml(t('rosterSub')) + '</p>' +
+              '</div>' +
+              '<div style="font-size:0.82rem; text-align:left;">' +
+                '<div style="font-weight:800;">' + legion.totalPlayers + ' ' + escapeHtml(t('playersLabel')) + (legion.totalPower ? ' · ' + escapeHtml(t('totalPower')) + ' ' + formatNumber(legion.totalPower) : '') + '</div>' +
+                (legion.westPower ? '<div style="color:var(--ink-muted);">' + escapeHtml(t('group1Label')) + ': ' + formatNumber(legion.westPower) + ' · ' + escapeHtml(t('group2Label')) + ': ' + formatNumber(legion.eastPower) + '</div>' : '') +
+              '</div>' +
+            '</div>';
+        }
+
+        if (groupsEl) {
+          var groups = [
+            { title: t('g1Heading'), subtitle: t('g1Sub'), teams: ['A', 'B'] },
+            { title: t('g2Heading'), subtitle: t('g2Sub'), teams: ['C', 'D'] }
+          ];
+
+          groupsEl.innerHTML = groups.map(function (g) {
+            var groupPlayerCount = 0;
+            var cards = g.teams.map(function (tid) {
+              var team = legion.teams.find(function (tm) { return tm.id === tid; });
+              var meta = TEAM_META[tid];
+              var steps = getTeamLocalizedSteps(tid);
+              var teamCount = team.players.length;
+              groupPlayerCount += teamCount;
+              var rows = team.players.map(function (p) {
+                return (
+                  '<button type="button" class="player-row" data-pick-legion="' + escapeHtml(legion.id) + '" data-pick-name="' + escapeHtml(p.name) + '">' +
+                    '<div style="min-width:0;">' +
+                      '<div style="font-weight:700; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(p.name) + '</div>' +
+                      '<div style="font-size:0.76rem; color:var(--ink-muted);">' + escapeHtml(translateRole(p.role)) + (p.rank ? ' · ' + escapeHtml(translateRank(p.rank)) : '') + '</div>' +
+                    '</div>' +
+                    (p.power
+                      ? '<div style="font-weight:700; font-size:0.85rem; flex-shrink:0;">' + formatNumber(p.power) + '</div>'
+                      : '<span style="font-size:0.76rem; font-weight:700; color:var(--ink-muted); flex-shrink:0;">' + escapeHtml(t('viewPlanArrow')) + '</span>') +
+                  '</button>'
+                );
+              }).join('');
+
+              return (
+                '<div class="team-card">' +
+                  '<div class="team-card-head" style="background:' + meta.softBg + '; border-color:' + meta.border + '; color:' + meta.color + ';">' +
+                    '<div>' +
+                      '<div style="font-weight:800; font-size:0.95rem;">' + escapeHtml(translateTeamName(tid)) + ' <span style="font-weight:700; font-size:0.78rem; opacity:0.85;">(' + teamCount + ' ' + escapeHtml(t('playersLabel')) + ')</span></div>' +
+                      '<div style="font-size:0.76rem; font-weight:600; opacity:0.9;">' + escapeHtml(steps.p1Target) + '</div>' +
+                    '</div>' +
+                    (team.power ? '<div style="font-weight:800; font-size:0.82rem;">' + formatNumber(team.power) + ' ' + escapeHtml(t('powerWord')) + '</div>' : '') +
+                  '</div>' +
+                  rows +
+                '</div>'
+              );
+            }).join('');
+
+            return (
+              '<div style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div class="group-heading">' +
+                  '<h3 style="font-size:1.1rem; font-weight:700;">' + escapeHtml(g.title) + ' <span style="font-size:0.84rem; font-weight:700; color:var(--ink-muted);">(' + groupPlayerCount + ' ' + escapeHtml(t('playersLabel')) + ')</span></h3>' +
+                  '<span style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">' + escapeHtml(g.subtitle) + '</span>' +
+                '</div>' +
+                '<div class="two-col-grid">' + cards + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        renderChatMessages();
+      }
+
+      /* ====================================================================
+         9. STATE ACTIONS & EVENT DELEGATION
+         ==================================================================== */
+      function setAutoPlay(playing) {
+        state.isPlaying = playing;
+        if (autoPlayTimer) {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = null;
+        }
+        if (playing) {
+          autoPlayTimer = setInterval(function () {
+            state.stageIndex = (state.stageIndex + 1) % BATTLE_STAGES.length;
+            renderMapTab();
+          }, 5000);
+        }
+        renderMapTab();
+      }
+
+      function applySector(key) {
+        var preset = SECTOR_PRESETS.find(function (s) { return s.key === key; }) || SECTOR_PRESETS[0];
+        state.activeSector = preset.key;
+        state.zoom = preset.zoom;
+        var c = clampCenter(preset.cx, preset.cy, preset.zoom);
+        state.centerX = c.x;
+        state.centerY = c.y;
+        renderMapTab();
+      }
+
+      function adjustZoom(delta) {
+        state.activeSector = 'custom';
+        var nextZoom = Math.max(1, Math.min(2.6, Number((state.zoom + delta).toFixed(2))));
+        state.zoom = nextZoom;
+        if (nextZoom === 1) state.activeSector = 'full';
+        var c = clampCenter(state.centerX, state.centerY, nextZoom);
+        state.centerX = c.x;
+        state.centerY = c.y;
+        renderMapTab();
+      }
+
+      function selectPlayerByName(legionId, name) {
+        var found = ALL_PLAYERS.find(function (p) { return p.legionId === legionId && p.name === name; });
+        if (!found) return;
+        state.legionId = found.legionId;
+        state.selectedPlayer = found;
+        state.mapFilter = found.teamId;
+        state.activeTab = 'plan';
+        var input = byId('playerSearchInput');
+        if (input) input.value = '';
+        renderSearchResults('');
+        renderAll();
+        scrollToTopSmooth();
+      }
+
+      var renderedTabs = { plan: false, map: false, heroes: false, roster: false };
+
+      function ensureTabRendered(tab) {
+        if (renderedTabs[tab]) return;
+        if (tab === 'plan') renderPlanTab();
+        else if (tab === 'map') renderMapTab();
+        else if (tab === 'heroes') renderHeroesTab();
+        else if (tab === 'roster') renderRosterTab();
+      }
+
+      function renderAll() {
+        renderedTabs.plan = false;
+        renderedTabs.map = false;
+        renderedTabs.heroes = false;
+        renderedTabs.roster = false;
+        renderChrome();
+        renderLanguageModal();
+        ensureTabRendered(state.activeTab);
+      }
+
+      /* Global Click Delegation */
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        if (!target || !target.closest) return;
+
+        /* Language Switcher & Modal */
+        if (target.closest('#langSwitcherBtn')) {
+          state.langModalOpen = true;
+          renderLanguageModal();
+          return;
+        }
+        if (target.closest('#langModalCloseBtn') || target.closest('#langContinueBtn') || target.id === 'langModalBackdrop') {
+          setLanguage(state.lang, true);
+          return;
+        }
+        var langOpt = target.closest('[data-select-lang]');
+        if (langOpt) {
+          setLanguage(langOpt.getAttribute('data-select-lang'), false);
+          return;
+        }
+
+        /* Legion Switcher */
+        var legBtn = target.closest('.legion-btn');
+        if (legBtn) {
+          state.legionId = legBtn.getAttribute('data-legion') || 'legion1';
+          renderAll();
+          return;
+        }
+
+        /* Main Tabs */
+        var tabBtn = target.closest('.tab-btn');
+        if (tabBtn) {
+          state.activeTab = tabBtn.getAttribute('data-tab') || 'plan';
+          renderChrome();
+          if (state.activeTab === 'map' && renderedTabs.map) renderMapTab();
+          else ensureTabRendered(state.activeTab);
+          scrollToTopSmooth();
+          return;
+        }
+
+        /* Quick-Tap Chips */
+        var quickBtn = target.closest('[data-quick-name]');
+        if (quickBtn) {
+          selectPlayerByName(state.legionId, quickBtn.getAttribute('data-quick-name'));
+          return;
+        }
+
+        /* Search Result or Roster Player Row */
+        var pickBtn = target.closest('[data-pick-name]');
+        if (pickBtn) {
+          selectPlayerByName(pickBtn.getAttribute('data-pick-legion'), pickBtn.getAttribute('data-pick-name'));
+          return;
+        }
+
+        /* Personal Plan Action Buttons */
+        if (target.closest('#viewTeamOnMapBtn') && state.selectedPlayer) {
+          var meta = TEAM_META[state.selectedPlayer.teamId];
+          state.mapFilter = state.selectedPlayer.teamId;
+          state.activeTab = 'map';
+          applySector(meta ? meta.sectorKey : 'full');
+          renderChrome();
+          scrollToTopSmooth();
+          return;
+        }
+        if (target.closest('#seePrepBtn')) {
+          scrollToPrepCard();
+          return;
+        }
+        var prepBtn = target.closest('[data-prep-key]');
+        if (prepBtn) {
+          togglePrepTick(prepBtn.getAttribute('data-prep-key'), Number(prepBtn.getAttribute('data-prep-level')));
+          return;
+        }
+        if (target.closest('#clearPrepBtn')) {
+          prepTicks = {};
+          savePrepTicks();
+          renderPrepCard();
+          return;
+        }
+        if (target.closest('#clearPlanBtn')) {
+          state.selectedPlayer = null;
+          renderPlanTab();
+          return;
+        }
+
+        /* Map Sector Pills */
+        var secBtn = target.closest('[data-sector]');
+        if (secBtn) {
+          applySector(secBtn.getAttribute('data-sector'));
+          return;
+        }
+
+        /* Map Filter Pills */
+        var filBtn = target.closest('[data-map-filter]');
+        if (filBtn) {
+          state.mapFilter = filBtn.getAttribute('data-map-filter') || 'all';
+          renderMapTab();
+          return;
+        }
+
+        /* Map Stage Pills */
+        var stgBtn = target.closest('[data-stage-idx]');
+        if (stgBtn) {
+          setAutoPlay(false);
+          state.stageIndex = Number(stgBtn.getAttribute('data-stage-idx')) || 0;
+          renderMapTab();
+          return;
+        }
+
+        /* Map Floating Tool Buttons */
+        var toolBtn = target.closest('[data-map-action]');
+        if (toolBtn) {
+          var act = toolBtn.getAttribute('data-map-action');
+          if (act === 'fullscreen') { state.isFullScreen = true; renderMapTab(); }
+          if (act === 'zoom-in') adjustZoom(0.35);
+          if (act === 'zoom-out') adjustZoom(-0.35);
+          if (act === 'reset') applySector('full');
+          return;
+        }
+
+        /* Map Building Click */
+        var bNode = target.closest('.map-building-node');
+        if (bNode) {
+          state.selectedBuildingId = bNode.getAttribute('data-building-id') || 'imperial';
+          renderMapTab();
+          return;
+        }
+
+        /* Map Team Badge Click */
+        var tNode = target.closest('.map-team-node');
+        if (tNode) {
+          var tid = tNode.getAttribute('data-team-id');
+          state.mapFilter = state.mapFilter === tid ? 'all' : tid;
+          renderMapTab();
+          return;
+        }
+
+        /* Playback Controls (Inline & Full-Screen) */
+        if (target.closest('#prevStageBtn') || target.closest('#fsPrevBtn')) {
+          setAutoPlay(false);
+          state.stageIndex = (state.stageIndex - 1 + BATTLE_STAGES.length) % BATTLE_STAGES.length;
+          renderMapTab();
+          return;
+        }
+        if (target.closest('#nextStageBtn') || target.closest('#fsNextBtn')) {
+          setAutoPlay(false);
+          state.stageIndex = (state.stageIndex + 1) % BATTLE_STAGES.length;
+          renderMapTab();
+          return;
+        }
+        if (target.closest('#autoPlayBtn') || target.closest('#fsPlayBtn')) {
+          setAutoPlay(!state.isPlaying);
+          return;
+        }
+        if (target.closest('#closeFullscreenBtn')) {
+          state.isFullScreen = false;
+          renderMapTab();
+          return;
+        }
+
+        /* Heroes Sonya Toggle */
+        if (target.closest('#sonyaOffBtn')) {
+          state.leaderUsesSonya = false;
+          renderHeroesTab();
+          return;
+        }
+        if (target.closest('#sonyaOnBtn')) {
+          state.leaderUsesSonya = true;
+          renderHeroesTab();
+          return;
+        }
+
+        /* Copy Chat Message */
+        var copyBtn = target.closest('[data-copy-id]');
+        if (copyBtn) {
+          var cid = copyBtn.getAttribute('data-copy-id');
+          var legion = LEGIONS[state.legionId];
+          var allMsgs = getLocalizedChatMessages(legion);
+          var msg = allMsgs.find(function (m) { return m.id === cid; });
+          if (msg) copyTextSafe(msg.content, msg.id);
+          return;
+        }
+
+        /* Scroll to Top */
+        if (target.closest('#scrollTopBtn')) {
+          scrollToTopSmooth();
+          return;
+        }
+      });
+
+      /* Search Input Listeners */
+      var searchInput = byId('playerSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          renderSearchResults(e.target.value);
+        });
+      }
+      var searchClear = byId('playerSearchClear');
+      if (searchClear) {
+        searchClear.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          renderSearchResults('');
+        });
+      }
+
+      /* Drag-to-Pan on Map ONLY when Zoomed In (zoom > 1) */
+      function bindPanHost(hostId) {
+        var host = byId(hostId);
+        if (!host) return;
+        host.addEventListener('pointerdown', function (e) {
+          if (state.zoom <= 1) return;
+          if (e.target && e.target.closest && e.target.closest('button')) return;
+          dragState = {
+            host: host,
+            startX: e.clientX,
+            startY: e.clientY,
+            origCX: state.centerX,
+            origCY: state.centerY
+          };
+        });
+      }
+      bindPanHost('inlineMapHost');
+      bindPanHost('fullscreenMapHost');
+
+      window.addEventListener('pointermove', function (e) {
+        if (!dragState || state.zoom <= 1) return;
+        var rect = dragState.host.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var viewW = 960 / state.zoom;
+        var viewH = 920 / state.zoom;
+        var dx = (e.clientX - dragState.startX) * (viewW / rect.width);
+        var dy = (e.clientY - dragState.startY) * (viewH / rect.height);
+        var c = clampCenter(dragState.origCX - dx, dragState.origCY - dy, state.zoom);
+        state.centerX = c.x;
+        state.centerY = c.y;
+        state.activeSector = 'custom';
+        var svg = dragState.host.querySelector('svg.map-svg');
+        if (svg) {
+          var vx = (c.x - viewW / 2).toFixed(1);
+          var vy = (c.y - viewH / 2).toFixed(1);
+          svg.setAttribute('viewBox', vx + ' ' + vy + ' ' + viewW.toFixed(1) + ' ' + viewH.toFixed(1));
+        }
+      });
+
+      window.addEventListener('pointerup', function () { dragState = null; });
+      window.addEventListener('pointercancel', function () { dragState = null; });
+
+      /* Floating Scroll-to-Top Visibility */
+      var viewport = byId('scrollViewport');
+      var topBtn = byId('scrollTopBtn');
+      if (viewport && topBtn) {
+        viewport.addEventListener('scroll', function () {
+          topBtn.classList.toggle('visible', viewport.scrollTop > 260);
+        }, { passive: true });
+      }
+
+      /* Initial Render */
+      renderAll();
+      if (state.lang !== 'en' && !I18N[state.lang]) {
+        var initLang = state.lang;
+        loadLocale(initLang, function () {
+          if (state.lang === initLang) renderAll();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
